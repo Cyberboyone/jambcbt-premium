@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JAMB CBT Premium Direct Edition — Admin Dashboard</title>
+  <style>
+    :root {
+      --primary: #007A40;
+      --primary-dark: #005A2E;
+      --accent: #E6A100;
+      --bg: #F4F7F6;
+      --surface: #FFFFFF;
+      --text: #1E293B;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --danger: #DC2626;
+      --success: #16A34A;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background-color: var(--bg); color: var(--text); padding: 24px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid var(--border); }
+    h1 { font-size: 24px; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+    .badge-price { background: #FEF3C7; color: #92400E; padding: 4px 10px; border-radius: 99px; font-size: 13px; font-weight: bold; }
+    .card { background: var(--surface); border-radius: var(--radius); padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid var(--border); margin-bottom: 20px; }
+    .grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .stat-card { background: var(--surface); border-radius: var(--radius); padding: 18px; border: 1px solid var(--border); text-align: center; }
+    .stat-val { font-size: 28px; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 13px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; margin-top: 4px; }
+    .btn { background: var(--primary); color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.15s ease; font-size: 14px; }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #EEF2F6; color: var(--text); }
+    .btn-secondary:hover { background: #E2E8F0; }
+    .btn-danger { background: var(--danger); color: white; }
+    .btn-warning { background: var(--accent); color: white; }
+    .btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 6px; }
+    input, select, textarea { width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; margin-top: 6px; margin-bottom: 14px; }
+    label { font-size: 13px; font-weight: 600; color: var(--text); }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13.5px; }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+    th { background: #F8FAFC; color: var(--text-muted); font-size: 12px; text-transform: uppercase; font-weight: 700; }
+    .status-badge { display: inline-block; padding: 4px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; }
+    .status-available { background: #E0E7FF; color: #3730A3; }
+    .status-sold { background: #FEF3C7; color: #92400E; }
+    .status-redeemed { background: #DCFCE7; color: #166534; }
+    .status-revoked { background: #FEE2E2; color: #991B1B; }
+    .code-box { font-family: monospace; background: #F1F5F9; padding: 12px; border-radius: 8px; max-height: 180px; overflow-y: auto; font-size: 13px; line-height: 1.6; }
+    .actions-cell { display: flex; gap: 6px; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; z-index: 100; }
+    .modal { background: white; border-radius: 16px; padding: 24px; max-width: 500px; width: 90%; max-height: 90vh; overflow-y: auto; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>JAMB CBT Premium <span class="badge-price">₦1,000 Direct Edition</span></h1>
+        <p style="font-size: 13.5px; color: var(--text-muted); margin-top: 4px;">Private Solo-Founder Sales & Activation Management</p>
+      </div>
+      <div>
+        <button class="btn btn-secondary" onclick="configureSupabase()">⚙️ Supabase Settings</button>
+      </div>
+    </header>
+
+    <!-- Stats -->
+    <div class="grid-stats">
+      <div class="stat-card">
+        <div class="stat-val" id="stat-total">0</div>
+        <div class="stat-lbl">Total Generated</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="stat-available" style="color: #4F46E5;">0</div>
+        <div class="stat-lbl">Available (Unsold)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="stat-sold" style="color: #D97706;">0</div>
+        <div class="stat-lbl">Sold (Awaiting Activation)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="stat-redeemed" style="color: var(--success);">0</div>
+        <div class="stat-lbl">Active on Device</div>
+      </div>
+    </div>
+
+    <!-- Code Generation Card -->
+    <div class="card">
+      <h2 style="font-size: 18px; margin-bottom: 14px;">⚡ Generate Activation Codes</h2>
+      <div style="display: grid; grid-template-columns: 1fr 2fr auto; gap: 14px; align-items: end;">
+        <div>
+          <label>Quantity</label>
+          <input type="number" id="gen-count" min="1" max="100" value="5">
+        </div>
+        <div>
+          <label>Batch / Sales Note</label>
+          <input type="text" id="gen-note" placeholder="e.g., WhatsApp Batch Oct 2026">
+        </div>
+        <div>
+          <button class="btn" style="margin-bottom: 14px;" onclick="generateCodes()">Generate Batch</button>
+        </div>
+      </div>
+
+      <div id="new-codes-container" style="display: none; margin-top: 14px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+          <label style="color: var(--primary);">Newly Generated Codes (Copy to send via WhatsApp):</label>
+          <button class="btn btn-sm btn-secondary" onclick="copyNewCodes()">📋 Copy All</button>
+        </div>
+        <div class="code-box" id="new-codes-list"></div>
+      </div>
+    </div>
+
+    <!-- Codes Table Card -->
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h2 style="font-size: 18px;">📋 Activation Codes Database</h2>
+        <div style="display: flex; gap: 10px;">
+          <select id="filter-status" onchange="loadRecords()" style="margin: 0; width: auto;">
+            <option value="">All Statuses</option>
+            <option value="available">Available (Unsold)</option>
+            <option value="sold">Sold</option>
+            <option value="redeemed">Redeemed</option>
+            <option value="revoked">Revoked</option>
+          </select>
+          <button class="btn btn-secondary btn-sm" onclick="loadRecords()">🔄 Refresh</button>
+        </div>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Status</th>
+              <th>Customer / Note</th>
+              <th>Sold Date</th>
+              <th>Redeemed Date</th>
+              <th>Device / Resets</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="codes-tbody">
+            <tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 30px;">Loading database records...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settings-modal" style="display: flex;">
+    <div class="modal">
+      <h2 style="margin-bottom: 12px; color: var(--primary);">Supabase Connection</h2>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">
+        Enter your project URL and Service-Role Key. Stored only in your browser session for this admin window.
+      </p>
+      <label>Supabase Project URL</label>
+      <input type="text" id="cfg-url" placeholder="https://xyzcompany.supabase.co">
+      <label>Supabase Service-Role Key (Secret)</label>
+      <input type="password" id="cfg-key" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...">
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px;">
+        <button class="btn" onclick="saveSupabaseConfig()">Connect to Supabase</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let SUPABASE_URL = sessionStorage.getItem('ADMIN_SUPABASE_URL') || '';
+    let SUPABASE_KEY = sessionStorage.getItem('ADMIN_SUPABASE_KEY') || '';
+    let lastGeneratedCodes = [];
+
+    window.onload = () => {
+      if (SUPABASE_URL && SUPABASE_KEY) {
+        document.getElementById('settings-modal').style.display = 'none';
+        loadRecords();
+      }
+    };
+
+    function configureSupabase() {
+      document.getElementById('cfg-url').value = SUPABASE_URL;
+      document.getElementById('cfg-key').value = SUPABASE_KEY;
+      document.getElementById('settings-modal').style.display = 'flex';
+    }
+
+    function saveSupabaseConfig() {
+      const url = document.getElementById('cfg-url').value.trim().replace(/\/$/, '');
+      const key = document.getElementById('cfg-key').value.trim();
+      if (!url || !key) return alert('Please enter both Supabase URL and Service-Role Key.');
+      SUPABASE_URL = url;
+      SUPABASE_KEY = key;
+      sessionStorage.setItem('ADMIN_SUPABASE_URL', url);
+      sessionStorage.setItem('ADMIN_SUPABASE_KEY', key);
+      document.getElementById('settings-modal').style.display = 'none';
+      loadRecords();
+    }
+
+    async function apiRequest(endpoint, options = {}) {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/${endpoint}`, {
+        method: options.method || 'GET',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': `Bearer ${SUPABASE_KEY}`,
+          'Content-Type': 'application/json',
+          'Prefer': options.prefer || 'return=representation',
+        },
+        body: options.body ? JSON.stringify(options.body) : undefined,
+      });
+      if (!res.ok) {
+        const err = await res.text();
+        throw new Error(`API Error (${res.status}): ${err}`);
+      }
+      return res.json();
+    }
+
+    async function sha256(text) {
+      const msgUint8 = new TextEncoder().encode(text);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', msgUint8);
+      return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function generateSingleCode() {
+      const chars = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+      const arr = new Uint8Array(8);
+      crypto.getRandomValues(arr);
+      const c1 = Array.from(arr.slice(0, 4)).map(b => chars[b % chars.length]).join('');
+      const c2 = Array.from(arr.slice(4, 8)).map(b => chars[b % chars.length]).join('');
+      return `JAMB-PREM-${c1}-${c2}`;
+    }
+
+    async function generateCodes() {
+      const count = parseInt(document.getElementById('gen-count').value, 10) || 1;
+      const note = document.getElementById('gen-note').value.trim() || 'Direct sale batch';
+
+      const newCodes = [];
+      const records = [];
+
+      for (let i = 0; i < count; i++) {
+        const code = generateSingleCode();
+        const hash = await sha256(code);
+        newCodes.push(code);
+        records.push({ code_hash: hash, status: 'available', sale_ref: note });
+      }
+
+      try {
+        await apiRequest('activations', { method: 'POST', body: records });
+        lastGeneratedCodes = newCodes;
+        document.getElementById('new-codes-list').innerText = newCodes.join('\n');
+        document.getElementById('new-codes-container').style.display = 'block';
+        alert(`Successfully generated ${count} code(s)! Save them to send to paying students.`);
+        loadRecords();
+      } catch (e) {
+        alert('Failed to generate codes: ' + e.message);
+      }
+    }
+
+    function copyNewCodes() {
+      if (!lastGeneratedCodes.length) return;
+      navigator.clipboard.writeText(lastGeneratedCodes.join('\n'));
+      alert('Copied ' + lastGeneratedCodes.length + ' codes to clipboard!');
+    }
+
+    async function markSold(id, currentRef) {
+      const buyer = prompt('Enter customer name, phone number, or payment ref (₦1,000 confirmed):', currentRef || '');
+      if (!buyer) return;
+      try {
+        await apiRequest(`activations?id=eq.${id}`, {
+          method: 'PATCH',
+          body: { status: 'sold', sold_at: new Date().toISOString(), sale_ref: buyer }
+        });
+        alert('Code marked as SOLD. It can now be activated by the student!');
+        loadRecords();
+      } catch (e) {
+        alert('Error: ' + e.message);
+      }
+    }
+
+    async function resetDevice(id) {
+      const reason = prompt('Enter reason for device reset (e.g., student bought new phone):', 'Customer device change');
+      if (!reason) return;
+      try {
+        const [rec] = await apiRequest(`activations?id=eq.${id}`);
+        await apiRequest(`activations?id=eq.${id}`, {
+          method: 'PATCH',
+          body: {
+            status: 'sold',
+            installation_id: null,
+            reset_count: (rec.reset_count || 0) + 1,
+            last_reset_at: new Date().toISOString(),
+            last_reset_reason: reason,
+          }
+        });
+        alert('Device binding has been cleared! The student can now activate on their new phone.');
+        loadRecords();
+      } catch (e) {
+        alert('Error: ' + e.message);
+      }
+    }
+
+    async function revokeCode(id) {
+      if (!confirm('Are you sure you want to permanently REVOKE this code?')) return;
+      try {
+        await apiRequest(`activations?id=eq.${id}`, {
+          method: 'PATCH',
+          body: { status: 'revoked', last_reset_reason: 'Revoked by admin' }
+        });
+        alert('Code revoked.');
+        loadRecords();
+      } catch (e) {
+        alert('Error: ' + e.message);
+      }
+    }
+
+    function copyWhatsAppMessage(code) {
+      const msg = `Hello! Thanks for your ₦1,000 payment for JAMB CBT Premium Direct Edition.\n\nHere is your unique activation code:\n*${code}*\n\nHow to activate:\n1. Open JAMB CBT Premium app.\n2. Tap "Premium" at top or in Settings.\n3. Enter your activation code and tap Activate.\n\nAfter activation, all features, past questions, and study volumes work 100% offline!`;
+      navigator.clipboard.writeText(msg);
+      alert('WhatsApp message template copied to clipboard!');
+    }
+
+    async function loadRecords() {
+      const filter = document.getElementById('filter-status').value;
+      const endpoint = filter
+        ? `activations?status=eq.${filter}&order=created_at.desc&limit=100`
+        : `activations?order=created_at.desc&limit=100`;
+
+      try {
+        const records = await apiRequest(endpoint);
+        const allRecords = await apiRequest('activations?select=status');
+
+        // Update stats
+        document.getElementById('stat-total').innerText = allRecords.length;
+        document.getElementById('stat-available').innerText = allRecords.filter(r => r.status === 'available').length;
+        document.getElementById('stat-sold').innerText = allRecords.filter(r => r.status === 'sold').length;
+        document.getElementById('stat-redeemed').innerText = allRecords.filter(r => r.status === 'redeemed').length;
+
+        const tbody = document.getElementById('codes-tbody');
+        if (!records.length) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 20px;">No activation records found.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = records.map(r => `
+          <tr>
+            <td><span class="status-badge status-${r.status}">${r.status}</span></td>
+            <td><strong>${r.sale_ref || '<em>No ref</em>'}</strong></td>
+            <td>${r.sold_at ? new Date(r.sold_at).toLocaleDateString() : '-'}</td>
+            <td>${r.redeemed_at ? new Date(r.redeemed_at).toLocaleDateString() : '-'}</td>
+            <td>
+              <small>${r.installation_id ? r.installation_id.slice(0, 10) + '...' : 'None'}</small>
+              ${r.reset_count > 0 ? `<br><small style="color:var(--accent);">Resets: ${r.reset_count}</small>` : ''}
+            </td>
+            <td>
+              <div class="actions-cell">
+                ${r.status === 'available' ? `<button class="btn btn-sm" onclick="markSold('${r.id}', '${r.sale_ref || ''}')">Mark Sold</button>` : ''}
+                ${r.status === 'redeemed' ? `<button class="btn btn-sm btn-warning" onclick="resetDevice('${r.id}')">Reset Device</button>` : ''}
+                ${r.status !== 'revoked' ? `<button class="btn btn-sm btn-danger" onclick="revokeCode('${r.id}')">Revoke</button>` : ''}
+              </div>
+            </td>
+          </tr>
+        `).join('');
+      } catch (e) {
+        document.getElementById('codes-tbody').innerHTML = `<tr><td colspan="6" style="color:red; text-align:center;">Failed to load: ${e.message}</td></tr>`;
+      }
+    }
+  </script>
+</body>
+</html>

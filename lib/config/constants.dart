@@ -48,6 +48,28 @@ class AppConstants {
   // Hive Keys
   static const String profileKey = 'user_profile';
   static const String settingsKey = 'user_settings';
+  static const String entitlementKey = 'premium_entitlement';
+  static const String installationIdKey = 'device_installation_id';
+
+  // Direct Edition Configuration & Pricing
+  static const String directEditionPrice = '₦1,000';
+  static const String supportWhatsAppPhone = '+2348000000000'; // Set your WhatsApp support phone number here
+  static const String supportWhatsAppDefaultMessage =
+      'Hello! I would like to purchase an activation code for JAMB CBT Premium Direct Edition (₦1,000).';
+
+  // Supabase Configuration (Public client endpoints - no secret keys)
+  static const String supabaseUrl = String.fromEnvironment(
+    'SUPABASE_URL',
+    defaultValue: 'https://placeholder-project.supabase.co',
+  );
+  static const String supabaseAnonKey = String.fromEnvironment(
+    'SUPABASE_ANON_KEY',
+    defaultValue: 'placeholder-anon-key',
+  );
+
+  // Ed25519 Entitlement Verification Public Key (Public - safe to embed in APK)
+  static const String entitlementPublicKeyHex =
+      '94f892daf3628d89dc753e6a3eae20c65f235ab35feb4f262d1843363d8c9703';
 
   // Gameplay Settings
   static const int dailyGoalQuestions = 10;
@@ -104,15 +126,12 @@ class AppConstants {
   static const int passingScorePercentage = 45;
   static const int examDefaultMinutes = 30;
   static const int practiceMaxQuestions = 50;
-  // Timed exams are JAMB-aligned: Use of English = 60 questions / 40 min,
-  // all other subjects = 40 questions / 30 min (see Course.examQuestions/examMinutes).
 
   // App Metadata
   static const String appVersion = '1.0.1';
-  static const String appName = 'JAMB CBT';
-  static const String poweredBy = 'Powered by JAMB CBT';
+  static const String appName = 'JAMB CBT Premium';
+  static const String poweredBy = 'Powered by JAMB CBT Premium Direct Edition';
   static const String contactEmail = 'support@jambcbt.app';
-  // URL opened when the "Powered by" footer is tapped.
   static const String webUrl = 'https://siyayya.com';
 
   // --- AdMob ---

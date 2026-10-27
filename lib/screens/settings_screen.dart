@@ -5,6 +5,7 @@ import '../config/theme.dart';
 import '../providers/profile_provider.dart';
 import '../providers/settings_provider.dart';
 import '../services/backup_service.dart';
+import '../services/entitlement_service.dart';
 import '../widgets/powered_by_footer.dart';
 import '../config/routes.dart';
 
@@ -46,21 +47,29 @@ class _SettingsScreenState extends State<SettingsScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.0)),
+        shape:
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.0)),
         backgroundColor: AppColors.surface,
-        title: const Text('Overwrite All Data?', style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary)),
-        content: Text('This will permanently delete your current progress and replace it with the backup data. Continue?', style: TextStyle(color: AppColors.textSecondary)),
+        title: const Text('Overwrite All Data?',
+            style: TextStyle(
+                fontWeight: FontWeight.bold, color: AppColors.primary)),
+        content: Text(
+            'This will permanently delete your current progress and replace it with the backup data. Continue?',
+            style: TextStyle(color: AppColors.textSecondary)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel', style: TextStyle(color: AppColors.primary)),
+            child: const Text('Cancel',
+                style: TextStyle(color: AppColors.primary)),
           ),
           TextButton(
             onPressed: () {
               Navigator.pop(ctx);
               _executeRestore(code);
             },
-            child: const Text('Restore', style: TextStyle(color: AppColors.accent, fontWeight: FontWeight.bold)),
+            child: const Text('Restore',
+                style: TextStyle(
+                    color: AppColors.accent, fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -73,13 +82,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
         Provider.of<ProfileProvider>(context, listen: false).loadProfile();
         Provider.of<SettingsProvider>(context, listen: false).refresh();
         _restoreController.clear();
-        
+
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Progress successfully restored!')),
         );
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Invalid backup code. Please try again.')),
+          const SnackBar(
+              content: Text('Invalid backup code. Please try again.')),
         );
       }
     });
@@ -95,12 +105,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
     if (!RegExp(r'^[a-zA-Z0-9 _-]+$').hasMatch(newName)) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Only letters, numbers, spaces, _ and - allowed')),
+        const SnackBar(
+            content: Text('Only letters, numbers, spaces, _ and - allowed')),
       );
       return;
     }
 
-    final profileProvider = Provider.of<ProfileProvider>(context, listen: false);
+    final profileProvider =
+        Provider.of<ProfileProvider>(context, listen: false);
     profileProvider.setNickname(newName);
 
     setState(() {
@@ -112,14 +124,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     final profileProvider = Provider.of<ProfileProvider>(context);
     final settingsProvider = Provider.of<SettingsProvider>(context);
-    
+
     final profile = profileProvider.profile;
     final settings = settingsProvider.settings;
 
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text('Settings', style: TextStyle(fontWeight: FontWeight.w800, color: AppColors.primary)),
+        title: const Text('Settings',
+            style: TextStyle(
+                fontWeight: FontWeight.w800, color: AppColors.primary)),
         backgroundColor: Colors.transparent,
         elevation: 0,
       ),
@@ -130,7 +144,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
             if (profile != null) ...[
               Text(
                 'Identity',
-                style: TextStyle(color: AppColors.textMuted, fontWeight: FontWeight.bold, fontSize: 12.0),
+                style: TextStyle(
+                    color: AppColors.textMuted,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 12.0),
               ),
               const SizedBox(height: 8.0),
               Container(
@@ -144,17 +161,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   children: [
                     CircleAvatar(
                       backgroundColor: AppColors.primary.withOpacity(0.15),
-                      child: Text(profile.nickname.isNotEmpty ? profile.nickname[0].toUpperCase() : 'S', style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary)),
+                      child: Text(
+                          profile.nickname.isNotEmpty
+                              ? profile.nickname[0].toUpperCase()
+                              : 'S',
+                          style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.primary)),
                     ),
                     const SizedBox(width: 14.0),
                     Expanded(
                       child: _isEditingName
                           ? TextField(
-                              controller: _nicknameController..text = profile.nickname,
+                              controller: _nicknameController
+                                ..text = profile.nickname,
                               style: TextStyle(color: AppColors.textPrimary),
                               decoration: const InputDecoration(
                                 isDense: true,
-                                contentPadding: EdgeInsets.symmetric(vertical: 8),
+                                contentPadding:
+                                    EdgeInsets.symmetric(vertical: 8),
                               ),
                               autofocus: true,
                             )
@@ -163,18 +188,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               children: [
                                 Text(
                                   profile.nickname,
-                                  style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+                                  style: TextStyle(
+                                      fontSize: 16.0,
+                                      fontWeight: FontWeight.bold,
+                                      color: AppColors.textPrimary),
                                 ),
                                 const SizedBox(height: 2.0),
                                 Text(
                                   'Referral Code: ${profile.referralCode}',
-                                  style: TextStyle(fontSize: 12.0, color: AppColors.textSecondary),
+                                  style: TextStyle(
+                                      fontSize: 12.0,
+                                      color: AppColors.textSecondary),
                                 ),
                               ],
                             ),
                     ),
                     IconButton(
-                      icon: Icon(_isEditingName ? Icons.check_circle : Icons.edit, color: AppColors.accent),
+                      icon: Icon(
+                          _isEditingName ? Icons.check_circle : Icons.edit,
+                          color: AppColors.accent),
                       onPressed: () {
                         if (_isEditingName) {
                           _saveNewNickname();
@@ -193,7 +225,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
             Text(
               'App Configurations',
-              style: TextStyle(color: AppColors.textMuted, fontWeight: FontWeight.bold, fontSize: 12.0),
+              style: TextStyle(
+                  color: AppColors.textMuted,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 12.0),
             ),
             const SizedBox(height: 8.0),
             Container(
@@ -205,8 +240,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
               child: Column(
                 children: [
                   SwitchListTile(
-                    title: Text('Dark Mode', style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
-                    subtitle: Text('Switch between light and dark theme', style: TextStyle(fontSize: 12.0, color: AppColors.textSecondary)),
+                    title: Text('Dark Mode',
+                        style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.textPrimary)),
+                    subtitle: Text('Switch between light and dark theme',
+                        style: TextStyle(
+                            fontSize: 12.0, color: AppColors.textSecondary)),
                     value: settings.isDarkMode,
                     activeColor: AppColors.primary,
                     onChanged: (val) {
@@ -215,8 +255,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                   Divider(height: 1, color: AppColors.divider),
                   SwitchListTile(
-                    title: Text('Sound Effects', style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
-                    subtitle: Text('Play audio cues for answers', style: TextStyle(fontSize: 12.0, color: AppColors.textSecondary)),
+                    title: Text('Sound Effects',
+                        style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.textPrimary)),
+                    subtitle: Text('Play audio cues for answers',
+                        style: TextStyle(
+                            fontSize: 12.0, color: AppColors.textSecondary)),
                     value: settings.soundOn,
                     activeColor: AppColors.primary,
                     onChanged: (val) {
@@ -225,8 +270,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                   Divider(height: 1, color: AppColors.divider),
                   SwitchListTile(
-                    title: Text('Low Data Mode', style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
-                    subtitle: Text('Prompt before loading large assets', style: TextStyle(fontSize: 12.0, color: AppColors.textSecondary)),
+                    title: Text('Low Data Mode',
+                        style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.textPrimary)),
+                    subtitle: Text('Prompt before loading large assets',
+                        style: TextStyle(
+                            fontSize: 12.0, color: AppColors.textSecondary)),
                     value: settings.lowDataMode,
                     activeColor: AppColors.primary,
                     onChanged: (val) {
@@ -238,9 +288,92 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             const SizedBox(height: 24.0),
 
+            // Direct Edition Premium Activation Status Card
+            Consumer<EntitlementService>(
+              builder: (context, entitlementService, _) {
+                final isPremium = entitlementService.isPremium;
+                return Container(
+                  decoration: BoxDecoration(
+                    color: isPremium
+                        ? AppColors.correctLight
+                        : AppColors.accent.withOpacity(0.12),
+                    borderRadius: BorderRadius.circular(16.0),
+                    border: Border.all(
+                      color: isPremium
+                          ? AppColors.correct.withOpacity(0.4)
+                          : AppColors.accent.withOpacity(0.35),
+                    ),
+                  ),
+                  padding: const EdgeInsets.all(16.0),
+                  child: Row(
+                    children: [
+                      Icon(
+                        isPremium
+                            ? Icons.verified_rounded
+                            : Icons.workspace_premium_rounded,
+                        color: isPremium ? AppColors.correct : AppColors.accent,
+                        size: 26.0,
+                      ),
+                      const SizedBox(width: 14.0),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              isPremium
+                                  ? 'JAMB CBT Premium Active'
+                                  : 'JAMB CBT Premium (₦1,000)',
+                              style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.textPrimary,
+                                  fontSize: 13.5),
+                            ),
+                            const SizedBox(height: 2.0),
+                            Text(
+                              isPremium
+                                  ? 'Lifetime offline license verified on this device.'
+                                  : 'Unlock 40+ PDFs, syllabus volumes & ad-free access.',
+                              style: TextStyle(
+                                  fontSize: 11.5,
+                                  color: AppColors.textSecondary),
+                            ),
+                          ],
+                        ),
+                      ),
+                      ElevatedButton(
+                        onPressed: () {
+                          Navigator.pushNamed(context, AppRoutes.activation);
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor:
+                              isPremium ? AppColors.correct : AppColors.accent,
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 14.0, vertical: 8.0),
+                          minimumSize: Size.zero,
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8.0)),
+                        ),
+                        child: Text(
+                          isPremium ? 'Status' : 'Activate',
+                          style: const TextStyle(
+                              fontWeight: FontWeight.bold, fontSize: 12.0),
+                        ),
+                      )
+                    ],
+                  ),
+                );
+              },
+            ),
+            const SizedBox(height: 24.0),
+
             Text(
               'Progress Backup & Recovery',
-              style: TextStyle(color: AppColors.textMuted, fontWeight: FontWeight.bold, fontSize: 12.0),
+              style: TextStyle(
+                  color: AppColors.textMuted,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 12.0),
             ),
             const SizedBox(height: 8.0),
             Container(
@@ -255,10 +388,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 children: [
                   Text(
                     'Backup your offline practice metrics, Streaks, XP, and unlock milestones. Generates an encrypted string code to paste on any new device.',
-                    style: TextStyle(color: AppColors.textSecondary, fontSize: 12.0, height: 1.4),
+                    style: TextStyle(
+                        color: AppColors.textSecondary,
+                        fontSize: 12.0,
+                        height: 1.4),
                   ),
                   const SizedBox(height: 16.0),
-                  
                   SizedBox(
                     width: double.infinity,
                     height: 48.0,
@@ -268,15 +403,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       label: const Text('Generate & Copy Backup Code'),
                     ),
                   ),
-                  
                   Padding(
-                    padding: EdgeInsets.symmetric(vertical: 16.0),
+                    padding: const EdgeInsets.symmetric(vertical: 16.0),
                     child: Divider(height: 1, color: AppColors.divider),
                   ),
-
                   const Text(
                     'Restore Progress',
-                    style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary, fontSize: 14.0),
+                    style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.primary,
+                        fontSize: 14.0),
                   ),
                   const SizedBox(height: 8.0),
                   TextField(
@@ -284,7 +420,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     style: TextStyle(color: AppColors.textPrimary),
                     decoration: InputDecoration(
                       hintText: 'Paste backup code here...',
-                      hintStyle: TextStyle(fontSize: 13.0, color: AppColors.textMuted),
+                      hintStyle:
+                          TextStyle(fontSize: 13.0, color: AppColors.textMuted),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12.0),
                         borderSide: BorderSide(color: AppColors.border),
@@ -295,9 +432,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12.0),
-                        borderSide: const BorderSide(color: AppColors.primary, width: 2.0),
+                        borderSide: const BorderSide(
+                            color: AppColors.primary, width: 2.0),
                       ),
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 12.0),
+                      contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 14.0, vertical: 12.0),
                     ),
                     maxLines: 2,
                   ),
@@ -307,7 +446,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     height: 48.0,
                     child: OutlinedButton(
                       onPressed: _restoreProgress,
-                      child: const Text('Restore from Code', style: TextStyle(color: AppColors.accent, fontWeight: FontWeight.bold)),
+                      child: const Text('Restore from Code',
+                          style: TextStyle(
+                              color: AppColors.accent,
+                              fontWeight: FontWeight.bold)),
                     ),
                   ),
                 ],
@@ -326,10 +468,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   backgroundColor: AppColors.xpLight,
                   child: Icon(Icons.emoji_events_rounded, color: AppColors.xp),
                 ),
-                title: Text('Achievements', style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
-                subtitle: Text('View your badges and milestones', style: TextStyle(fontSize: 12.0, color: AppColors.textSecondary)),
-                trailing: Icon(Icons.chevron_right_rounded, color: AppColors.textMuted),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.0)),
+                title: Text('Achievements',
+                    style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.textPrimary)),
+                subtitle: Text('View your badges and milestones',
+                    style: TextStyle(
+                        fontSize: 12.0, color: AppColors.textSecondary)),
+                trailing: Icon(Icons.chevron_right_rounded,
+                    color: AppColors.textMuted),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16.0)),
                 onTap: () {
                   Navigator.pushNamed(context, AppRoutes.badges);
                 },
@@ -346,12 +495,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
               child: ListTile(
                 leading: CircleAvatar(
                   backgroundColor: AppColors.coinsLight,
-                  child: Icon(Icons.monetization_on_rounded, color: AppColors.coins),
+                  child: Icon(Icons.monetization_on_rounded,
+                      color: AppColors.coins),
                 ),
-                title: Text('Coin Shop', style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
-                subtitle: Text('Spend coins on hints and streak freezes', style: TextStyle(fontSize: 12.0, color: AppColors.textSecondary)),
-                trailing: Icon(Icons.chevron_right_rounded, color: AppColors.textMuted),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.0)),
+                title: Text('Coin Shop',
+                    style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.textPrimary)),
+                subtitle: Text('Spend coins on hints and streak freezes',
+                    style: TextStyle(
+                        fontSize: 12.0, color: AppColors.textSecondary)),
+                trailing: Icon(Icons.chevron_right_rounded,
+                    color: AppColors.textMuted),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16.0)),
                 onTap: () {
                   Navigator.pushNamed(context, AppRoutes.shop);
                 },
@@ -368,12 +525,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
               child: ListTile(
                 leading: CircleAvatar(
                   backgroundColor: AppColors.correctLight,
-                  child: Icon(Icons.card_giftcard_rounded, color: AppColors.correct),
+                  child: Icon(Icons.card_giftcard_rounded,
+                      color: AppColors.correct),
                 ),
-                title: Text('Invite Friends', style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
-                subtitle: Text('Share your code and earn 20 bonus coins', style: TextStyle(fontSize: 12.0, color: AppColors.textSecondary)),
-                trailing: Icon(Icons.chevron_right_rounded, color: AppColors.textMuted),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.0)),
+                title: Text('Invite Friends',
+                    style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.textPrimary)),
+                subtitle: Text('Share your code and earn 20 bonus coins',
+                    style: TextStyle(
+                        fontSize: 12.0, color: AppColors.textSecondary)),
+                trailing: Icon(Icons.chevron_right_rounded,
+                    color: AppColors.textMuted),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16.0)),
                 onTap: () {
                   Navigator.pushNamed(context, AppRoutes.invite);
                 },
@@ -381,46 +546,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             const SizedBox(height: 24.0),
 
-            if (!settings.adsRemoved) ...[
-              Container(
-                decoration: BoxDecoration(
-                  color: AppColors.secondary.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(16.0),
-                  border: Border.all(color: AppColors.secondary.withOpacity(0.3), width: 1),
-                ),
-                padding: const EdgeInsets.all(16.0),
-                child: Row(
-                  children: [
-                    const Icon(Icons.workspace_premium_rounded, color: AppColors.secondary, size: 24.0),
-                    const SizedBox(width: 14.0),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('Remove Ads Forever', style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
-                          SizedBox(height: 2.0),
-                          Text('Unlock Premium study without interruptions.', style: TextStyle(fontSize: 11.5, color: AppColors.textSecondary)),
-                        ],
-                      ),
-                    ),
-                    TextButton(
-                      onPressed: () {
-                        settingsProvider.setAdsRemoved(true);
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Premium Mode Activated (Simulation)')),
-                        );
-                      },
-                      child: const Text('Unlock', style: TextStyle(color: AppColors.accent, fontWeight: FontWeight.bold)),
-                    )
-                  ],
-                ),
-              ),
-              const SizedBox(height: 24.0),
-            ],
-
             Container(
               decoration: BoxDecoration(
-                border: Border.all(color: AppColors.destructive.withOpacity(0.3)),
+                border:
+                    Border.all(color: AppColors.destructive.withOpacity(0.3)),
                 color: AppColors.destructive.withOpacity(0.05),
                 borderRadius: BorderRadius.circular(16.0),
               ),
@@ -428,36 +557,58 @@ class _SettingsScreenState extends State<SettingsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Danger Zone', style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.destructive)),
+                  const Text('Danger Zone',
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.destructive)),
                   const SizedBox(height: 4.0),
-                  Text('Clears all profiles and offline caching progress from this device.', style: TextStyle(fontSize: 11.5, color: AppColors.textSecondary)),
+                  Text(
+                      'Clears all profiles and offline caching progress from this device.',
+                      style: TextStyle(
+                          fontSize: 11.5, color: AppColors.textSecondary)),
                   const SizedBox(height: 12.0),
                   TextButton(
                     onPressed: () {
                       showDialog(
                         context: context,
                         builder: (context) => AlertDialog(
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.0)),
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(20.0)),
                           backgroundColor: AppColors.surface,
-                          title: const Text('Reset All Data?', style: TextStyle(color: AppColors.destructive, fontWeight: FontWeight.bold)),
-                          content: const Text('This action is irreversible. All offline progress will be lost.'),
+                          title: const Text('Reset All Data?',
+                              style: TextStyle(
+                                  color: AppColors.destructive,
+                                  fontWeight: FontWeight.bold)),
+                          content: const Text(
+                              'This action is irreversible. All offline progress will be lost.'),
                           actions: [
-                            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel', style: TextStyle(color: AppColors.primary))),
+                            TextButton(
+                                onPressed: () => Navigator.pop(context),
+                                child: const Text('Cancel',
+                                    style:
+                                        TextStyle(color: AppColors.primary))),
                             TextButton(
                               onPressed: () {
                                 Navigator.pop(context);
                                 profileProvider.resetProfile().then((_) {
-                                  Navigator.pushReplacementNamed(context, AppRoutes.splash);
+                                  Navigator.pushReplacementNamed(
+                                      context, AppRoutes.splash);
                                 });
                               },
-                              child: const Text('Reset', style: TextStyle(color: AppColors.destructive, fontWeight: FontWeight.bold)),
+                              child: const Text('Reset',
+                                  style: TextStyle(
+                                      color: AppColors.destructive,
+                                      fontWeight: FontWeight.bold)),
                             ),
                           ],
                         ),
                       );
                     },
-                    style: TextButton.styleFrom(foregroundColor: AppColors.destructive, padding: EdgeInsets.zero),
-                    child: const Text('Delete All Progress Data', style: TextStyle(fontWeight: FontWeight.bold)),
+                    style: TextButton.styleFrom(
+                        foregroundColor: AppColors.destructive,
+                        padding: EdgeInsets.zero),
+                    child: const Text('Delete All Progress Data',
+                        style: TextStyle(fontWeight: FontWeight.bold)),
                   ),
                 ],
               ),

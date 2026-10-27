@@ -10,4 +10,7 @@ class AppRoutes {
   static const String about = '/about';
   static const String shop = '/shop';
   static const String badges = '/badges';
+  static const String activation = '/activation';
+  static const String materials = '/materials';
+  static const String pdfViewer = '/pdf_viewer';
 }

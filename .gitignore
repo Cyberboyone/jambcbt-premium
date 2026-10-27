@@ -49,3 +49,8 @@ job_log*.txt
 *.ps1
 build_log.txt
 keystore_secrets.txt
+
+# Secrets & Environment
+.env
+*.env
+backend/admin/generated_codes_*.txt

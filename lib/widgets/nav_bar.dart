@@ -24,15 +24,16 @@ class NavBar extends StatelessWidget {
         ),
       ),
       padding: EdgeInsets.only(
-        top: 14.0,
-        bottom: MediaQuery.of(context).padding.bottom + 8.0,
+        top: 10.0,
+        bottom: MediaQuery.of(context).padding.bottom + 6.0,
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
           _buildNavItem(0, Icons.home_rounded, 'Home'),
-          _buildNavItem(1, Icons.quiz_rounded, 'Practice'),
-          _buildNavItem(2, Icons.leaderboard_rounded, 'Ranks'),
+          _buildNavItem(1, Icons.auto_stories_rounded, 'Library'),
+          _buildNavItem(2, Icons.quiz_rounded, 'Practice'),
+          _buildNavItem(3, Icons.leaderboard_rounded, 'Ranks'),
         ],
       ),
     );
@@ -48,7 +49,7 @@ class NavBar extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+        padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 6.0),
         decoration: isActive
             ? BoxDecoration(
                 color: AppColors.primary.withOpacity(0.1),
@@ -60,15 +61,15 @@ class NavBar extends StatelessWidget {
           children: [
             Icon(
               icon,
-              size: 22.0,
+              size: 21.0,
               color: isActive ? activeColor : inactiveColor,
             ),
-            const SizedBox(height: 4.0),
+            const SizedBox(height: 3.0),
             Text(
               label,
               style: TextStyle(
                 color: isActive ? activeColor : inactiveColor,
-                fontSize: 11.0,
+                fontSize: 10.5,
                 fontWeight: FontWeight.w700,
               ),
             ),

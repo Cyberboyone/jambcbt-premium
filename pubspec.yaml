@@ -1,5 +1,5 @@
 name: jamb_cbt
-description: A complete CBT practice app for the Nigerian UTME (JAMB) — 10 subjects, 200 original syllabus-aligned questions each, offline-first with local Hive storage.
+description: JAMB CBT Premium Direct Edition — Offline UTME practice, syllabus volumes, past questions and Post-UTME preparation.
 version: 1.0.1+3
 
 environment:
@@ -36,8 +36,12 @@ dependencies:
   # Media & animations
   audioplayers: ^6.0.0
 
-  # Ads (AdMob)
+  # Ads (AdMob - suppressed when Premium is active)
   google_mobile_ads: ^5.0.0
+
+  # Cryptography for Ed25519 Entitlement Verification
+  ed25519_edwards: ^0.3.2
+  crypto: ^3.0.8
 
 dev_dependencies:
   flutter_test:
@@ -62,3 +66,6 @@ flutter:
     - assets/icon.png
     - assets/questions/
     - assets/sounds/
+    - assets/materials/volumes/
+    - assets/materials/past_questions/
+    - assets/materials/post_utme/
