@@ -211,7 +211,7 @@ void main() {
         isFalse,
       );
 
-      final emptyClaims = const Entitlement(
+      const emptyClaims = Entitlement(
         productId: 'jamb_cbt_premium',
         entitlementType: 'lifetime',
         activationId: '',
@@ -232,14 +232,14 @@ void main() {
     });
 
     test('AppConstants production public key format is valid', () {
-      final pubKeyHex = AppConstants.entitlementPublicKeyHex;
+      const pubKeyHex = AppConstants.entitlementPublicKeyHex;
       expect(pubKeyHex.length, equals(64));
       final bytes = hexToBytes(pubKeyHex);
       expect(bytes.length, equals(32));
     });
 
     test('Entitlement serialization and deserialization roundtrip', () {
-      final original = const Entitlement(
+      const original = Entitlement(
         productId: 'jamb_cbt_premium',
         entitlementType: 'lifetime',
         activationId: 'test-act-id',

@@ -488,7 +488,7 @@ class _ActivationScreenState extends State<ActivationScreen> {
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.phonelink_erase_rounded,
+                    Icon(Icons.phonelink_erase_rounded,
                         color: AppColors.textMuted, size: 22.0),
                     const SizedBox(width: 12.0),
                     Expanded(
