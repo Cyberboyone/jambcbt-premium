@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:ed25519_edwards/ed25519_edwards.dart' as ed;
@@ -22,6 +23,8 @@ class EntitlementService extends ChangeNotifier {
   Entitlement? get currentEntitlement => _currentEntitlement;
 
   /// Initializes the service during app launch and verifies persisted entitlements offline.
+  /// Never relies solely on a local boolean flag — always cryptographically re-verifies
+  /// the stored signed entitlement payload against this installation's ID and public key.
   Future<void> init() async {
     if (_initialized) return;
 
@@ -45,7 +48,7 @@ class EntitlementService extends ChangeNotifier {
           _isPremium = false;
           _currentEntitlement = null;
           debugPrint(
-              '[EntitlementService] Stored entitlement failed cryptographic validation.');
+              '[EntitlementService] Stored entitlement failed cryptographic validation. Failing closed.');
         }
       } else {
         _isPremium = false;
@@ -54,6 +57,7 @@ class EntitlementService extends ChangeNotifier {
     } catch (e) {
       debugPrint(
           '[EntitlementService] Error during startup entitlement verification: $e');
+      // Fail closed on error:
       _isPremium = false;
       _currentEntitlement = null;
     }
@@ -63,23 +67,60 @@ class EntitlementService extends ChangeNotifier {
   }
 
   /// Cryptographically verifies an Ed25519-signed entitlement.
+  /// Returns false (fails closed) if any claim is missing, altered, or fails signature check.
   bool verifyEntitlement(
-      Entitlement entitlement, String expectedInstallationId) {
-    try {
-      // 1. Verify product and lifetime status
-      if (entitlement.productId != 'jamb_cbt_premium') return false;
-      if (entitlement.entitlementType != 'lifetime') return false;
+    Entitlement? entitlement,
+    String expectedInstallationId, {
+    String? publicKeyHex,
+  }) {
+    if (entitlement == null) return false;
 
-      // 2. Verify binding to THIS device installation
-      if (entitlement.installationId != expectedInstallationId) {
+    try {
+      // 1. Verify product identifier matches exactly
+      if (entitlement.productId != 'jamb_cbt_premium') {
+        debugPrint(
+            '[EntitlementService] Product ID mismatch: ${entitlement.productId}');
+        return false;
+      }
+
+      // 2. Verify entitlement type represents lifetime access
+      if (entitlement.entitlementType != 'lifetime') {
+        debugPrint(
+            '[EntitlementService] Entitlement type is not lifetime: ${entitlement.entitlementType}');
+        return false;
+      }
+
+      // 3. Verify required non-empty claims
+      if (entitlement.activationId.trim().isEmpty ||
+          entitlement.installationId.trim().isEmpty ||
+          entitlement.issuedAt <= 0 ||
+          entitlement.version < 1) {
+        debugPrint(
+            '[EntitlementService] Missing or invalid required entitlement claims.');
+        return false;
+      }
+
+      // 4. Verify binding to THIS device installation
+      if (expectedInstallationId.trim().isEmpty ||
+          entitlement.installationId != expectedInstallationId) {
         debugPrint('[EntitlementService] Installation ID mismatch!');
         return false;
       }
 
-      // 3. Verify signature
-      final canonicalPayload = entitlement.toCanonicalJson();
-      final signatureBytes = _hexToBytes(entitlement.signatureHex);
-      final publicKeyBytes = _hexToBytes(AppConstants.entitlementPublicKeyHex);
+      // 5. Decode public key and signature
+      final keyToUse = publicKeyHex ?? AppConstants.entitlementPublicKeyHex;
+      final cleanSig =
+          entitlement.signatureHex.replaceAll(RegExp(r'[^0-9a-fA-F]'), '');
+      final cleanPubKey = keyToUse.replaceAll(RegExp(r'[^0-9a-fA-F]'), '');
+
+      if (cleanSig.length != 128 || cleanPubKey.length != 64) {
+        debugPrint(
+            '[EntitlementService] Invalid signature or public key hex length.');
+        return false;
+      }
+
+      final signatureBytes = _hexToBytes(cleanSig);
+      final publicKeyBytes = _hexToBytes(cleanPubKey);
 
       if (signatureBytes.length != 64 || publicKeyBytes.length != 32) {
         debugPrint(
@@ -87,6 +128,8 @@ class EntitlementService extends ChangeNotifier {
         return false;
       }
 
+      // 6. Verify deterministic canonical JSON payload with public key only
+      final canonicalPayload = entitlement.toCanonicalJson();
       final pubKey = ed.PublicKey(publicKeyBytes);
       final msgBytes = Uint8List.fromList(utf8.encode(canonicalPayload));
 
@@ -99,6 +142,7 @@ class EntitlementService extends ChangeNotifier {
   }
 
   /// Verifies and commits a newly received server entitlement into persistent offline storage.
+  /// If verification fails, it fails closed and does NOT persist or grant premium.
   Future<bool> storeVerifiedEntitlement(Entitlement entitlement) async {
     final installationId = await InstallationIdService().getInstallationId();
     final isValid = verifyEntitlement(entitlement, installationId);

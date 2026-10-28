@@ -150,24 +150,21 @@ serve(async (req) => {
     const payloadBytes = new TextEncoder().encode(payloadCanonicalJson);
 
     // 6. Sign entitlement with Ed25519 private key
-    let signatureHex = "";
-    if (privateKeyHex && privateKeyHex.length >= 64) {
-      const privKeyBytes = hexToBytes(privateKeyHex.slice(0, 64));
-      const sigBytes = await ed25519.sign(payloadBytes, privKeyBytes);
-      signatureHex = bytesToHex(sigBytes);
-    } else {
-      console.warn("ENTITLEMENT_PRIVATE_KEY_HEX not set in secrets! Generating HMAC fallback.");
-      // In development fallback if key not yet deployed
-      const keyBuffer = await crypto.subtle.importKey(
-        "raw",
-        new TextEncoder().encode(supabaseServiceKey.slice(0, 32)),
-        { name: "HMAC", hash: "SHA-256" },
-        false,
-        ["sign"]
+    if (!privateKeyHex || privateKeyHex.length < 64) {
+      console.error("ENTITLEMENT_PRIVATE_KEY_HEX is missing or invalid in server secrets!");
+      return new Response(
+        JSON.stringify({
+          success: false,
+          error: "server_misconfiguration",
+          message: "Server cryptographic key is not configured. Please contact administrator.",
+        }),
+        { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
-      const sigBuf = await crypto.subtle.sign("HMAC", keyBuffer, payloadBytes);
-      signatureHex = bytesToHex(new Uint8Array(sigBuf));
     }
+
+    const privKeyBytes = hexToBytes(privateKeyHex.slice(0, 64));
+    const sigBytes = await ed25519.sign(payloadBytes, privKeyBytes);
+    const signatureHex = bytesToHex(sigBytes);
 
     return new Response(
       JSON.stringify({

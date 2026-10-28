@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ed25519_edwards/ed25519_edwards.dart' as ed;
+import 'package:jamb_cbt/config/constants.dart';
 import 'package:jamb_cbt/models/entitlement.dart';
 import 'package:jamb_cbt/services/entitlement_service.dart';
 
@@ -14,122 +15,227 @@ Uint8List hexToBytes(String hex) {
   return result;
 }
 
-String bytesToHex(Uint8List bytes) {
+String bytesToHex(List<int> bytes) {
   return bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
 }
 
 void main() {
   group('Cryptographic Entitlement Tests', () {
-    const testPrivKeyHex =
-        'b1a147771f15ee883b4ef20ebfa94a5e2a4bfdfb7b41e9003af4cb82fdd1ba6c';
+    // Generate an ephemeral keypair in memory for safe unit testing
+    // (Never hardcode production private keys in test files!)
+    late ed.KeyPair testKeyPair;
+    late String testPubKeyHex;
     const testInstallationId = 'test-device-uuid-12345';
 
-    test('Valid Ed25519 signature verifies successfully', () {
-      final entitlementWithoutSig = const Entitlement(
-        productId: 'jamb_cbt_premium',
-        entitlementType: 'lifetime',
-        activationId: 'act-uuid-999',
-        installationId: testInstallationId,
-        issuedAt: 1740657600,
-        version: 1,
+    setUpAll(() {
+      testKeyPair = ed.generateKey();
+      testPubKeyHex = bytesToHex(testKeyPair.publicKey.bytes);
+    });
+
+    Entitlement createSignedEntitlement({
+      String productId = 'jamb_cbt_premium',
+      String entitlementType = 'lifetime',
+      String activationId = 'act-uuid-999',
+      String installationId = testInstallationId,
+      int issuedAt = 1740657600,
+      int version = 1,
+      ed.PrivateKey? signingKey,
+    }) {
+      final base = Entitlement(
+        productId: productId,
+        entitlementType: entitlementType,
+        activationId: activationId,
+        installationId: installationId,
+        issuedAt: issuedAt,
+        version: version,
         signatureHex: '',
       );
 
-      // Sign the canonical payload using RFC 8032 key generated from seed
-      final canonicalJson = entitlementWithoutSig.toCanonicalJson();
-      final privKey = ed.newKeyFromSeed(hexToBytes(testPrivKeyHex));
+      final canonicalJson = base.toCanonicalJson();
+      final key = signingKey ?? testKeyPair.privateKey;
       final sigBytes =
-          ed.sign(privKey, Uint8List.fromList(utf8.encode(canonicalJson)));
+          ed.sign(key, Uint8List.fromList(utf8.encode(canonicalJson)));
       final sigHex = bytesToHex(sigBytes);
 
-      final signedEntitlement = Entitlement(
-        productId: entitlementWithoutSig.productId,
-        entitlementType: entitlementWithoutSig.entitlementType,
-        activationId: entitlementWithoutSig.activationId,
-        installationId: entitlementWithoutSig.installationId,
-        issuedAt: entitlementWithoutSig.issuedAt,
-        version: entitlementWithoutSig.version,
+      return Entitlement(
+        productId: productId,
+        entitlementType: entitlementType,
+        activationId: activationId,
+        installationId: installationId,
+        issuedAt: issuedAt,
+        version: version,
         signatureHex: sigHex,
       );
+    }
+
+    test('Valid Ed25519 signature verifies successfully', () {
+      final signedEntitlement = createSignedEntitlement();
 
       final isValid = EntitlementService.instance.verifyEntitlement(
         signedEntitlement,
         testInstallationId,
+        publicKeyHex: testPubKeyHex,
       );
 
       expect(isValid, isTrue);
     });
 
-    test('Tampered entitlement payload is rejected', () {
-      final valid = const Entitlement(
-        productId: 'jamb_cbt_premium',
-        entitlementType: 'lifetime',
-        activationId: 'act-uuid-999',
-        installationId: testInstallationId,
-        issuedAt: 1740657600,
-        version: 1,
-        signatureHex: '',
-      );
+    test('Tampered activationId payload is rejected', () {
+      final signedEntitlement = createSignedEntitlement();
 
-      final canonicalJson = valid.toCanonicalJson();
-      final privKey = ed.newKeyFromSeed(hexToBytes(testPrivKeyHex));
-      final sigBytes =
-          ed.sign(privKey, Uint8List.fromList(utf8.encode(canonicalJson)));
-      final sigHex = bytesToHex(sigBytes);
-
-      // Attacker attempts to change activationId
-      final tamperedEntitlement = Entitlement(
-        productId: 'jamb_cbt_premium',
-        entitlementType: 'lifetime',
-        activationId: 'act-uuid-tampered',
-        installationId: testInstallationId,
-        issuedAt: 1740657600,
-        version: 1,
-        signatureHex: sigHex,
+      // Attacker attempts to tamper with activationId without a valid signature
+      final tampered = Entitlement(
+        productId: signedEntitlement.productId,
+        entitlementType: signedEntitlement.entitlementType,
+        activationId: 'tampered-uuid-hacked',
+        installationId: signedEntitlement.installationId,
+        issuedAt: signedEntitlement.issuedAt,
+        version: signedEntitlement.version,
+        signatureHex: signedEntitlement.signatureHex,
       );
 
       final isValid = EntitlementService.instance.verifyEntitlement(
-        tamperedEntitlement,
+        tampered,
         testInstallationId,
+        publicKeyHex: testPubKeyHex,
+      );
+
+      expect(isValid, isFalse);
+    });
+
+    test('Tampered issuedAt timestamp is rejected', () {
+      final signedEntitlement = createSignedEntitlement();
+
+      final tampered = Entitlement(
+        productId: signedEntitlement.productId,
+        entitlementType: signedEntitlement.entitlementType,
+        activationId: signedEntitlement.activationId,
+        installationId: signedEntitlement.installationId,
+        issuedAt: 9999999999,
+        version: signedEntitlement.version,
+        signatureHex: signedEntitlement.signatureHex,
+      );
+
+      final isValid = EntitlementService.instance.verifyEntitlement(
+        tampered,
+        testInstallationId,
+        publicKeyHex: testPubKeyHex,
+      );
+
+      expect(isValid, isFalse);
+    });
+
+    test('Invalid / corrupted signature is rejected', () {
+      final signedEntitlement = createSignedEntitlement();
+
+      // Corrupt the signature hex
+      final corruptedSig = '00' * 64;
+      final tampered = Entitlement(
+        productId: signedEntitlement.productId,
+        entitlementType: signedEntitlement.entitlementType,
+        activationId: signedEntitlement.activationId,
+        installationId: signedEntitlement.installationId,
+        issuedAt: signedEntitlement.issuedAt,
+        version: signedEntitlement.version,
+        signatureHex: corruptedSig,
+      );
+
+      final isValid = EntitlementService.instance.verifyEntitlement(
+        tampered,
+        testInstallationId,
+        publicKeyHex: testPubKeyHex,
+      );
+
+      expect(isValid, isFalse);
+    });
+
+    test('Entitlement signed with an untrusted private key is rejected', () {
+      // Generate an unauthorized foreign keypair
+      final foreignKeyPair = ed.generateKey();
+      final signedWithForeign =
+          createSignedEntitlement(signingKey: foreignKeyPair.privateKey);
+
+      final isValid = EntitlementService.instance.verifyEntitlement(
+        signedWithForeign,
+        testInstallationId,
+        publicKeyHex: testPubKeyHex,
       );
 
       expect(isValid, isFalse);
     });
 
     test('Entitlement bound to another installation is rejected', () {
-      final valid = const Entitlement(
-        productId: 'jamb_cbt_premium',
-        entitlementType: 'lifetime',
-        activationId: 'act-uuid-999',
-        installationId: 'device-A',
-        issuedAt: 1740657600,
-        version: 1,
-        signatureHex: '',
-      );
+      final signedForDeviceA =
+          createSignedEntitlement(installationId: 'device-installation-A');
 
-      final canonicalJson = valid.toCanonicalJson();
-      final privKey = ed.newKeyFromSeed(hexToBytes(testPrivKeyHex));
-      final sigBytes =
-          ed.sign(privKey, Uint8List.fromList(utf8.encode(canonicalJson)));
-      final sigHex = bytesToHex(sigBytes);
-
-      final entitlementForDeviceA = Entitlement(
-        productId: 'jamb_cbt_premium',
-        entitlementType: 'lifetime',
-        activationId: 'act-uuid-999',
-        installationId: 'device-A',
-        issuedAt: 1740657600,
-        version: 1,
-        signatureHex: sigHex,
-      );
-
-      // Testing verification on Device B
+      // Attempting to verify on Device B
       final isValid = EntitlementService.instance.verifyEntitlement(
-        entitlementForDeviceA,
-        'device-B', // Different device
+        signedForDeviceA,
+        'device-installation-B',
+        publicKeyHex: testPubKeyHex,
       );
 
       expect(isValid, isFalse);
+    });
+
+    test('Wrong product ID is rejected', () {
+      final wrongProduct =
+          createSignedEntitlement(productId: 'other_unauthorized_app');
+
+      final isValid = EntitlementService.instance.verifyEntitlement(
+        wrongProduct,
+        testInstallationId,
+        publicKeyHex: testPubKeyHex,
+      );
+
+      expect(isValid, isFalse);
+    });
+
+    test('Non-lifetime entitlement type is rejected', () {
+      final subscriptionEntitlement =
+          createSignedEntitlement(entitlementType: 'monthly_subscription');
+
+      final isValid = EntitlementService.instance.verifyEntitlement(
+        subscriptionEntitlement,
+        testInstallationId,
+        publicKeyHex: testPubKeyHex,
+      );
+
+      expect(isValid, isFalse);
+    });
+
+    test('Null or malformed entitlement fails closed', () {
+      expect(
+        EntitlementService.instance.verifyEntitlement(null, testInstallationId,
+            publicKeyHex: testPubKeyHex),
+        isFalse,
+      );
+
+      final emptyClaims = const Entitlement(
+        productId: 'jamb_cbt_premium',
+        entitlementType: 'lifetime',
+        activationId: '',
+        installationId: '',
+        issuedAt: 0,
+        version: 0,
+        signatureHex: '',
+      );
+
+      expect(
+        EntitlementService.instance.verifyEntitlement(
+          emptyClaims,
+          testInstallationId,
+          publicKeyHex: testPubKeyHex,
+        ),
+        isFalse,
+      );
+    });
+
+    test('AppConstants production public key format is valid', () {
+      final pubKeyHex = AppConstants.entitlementPublicKeyHex;
+      expect(pubKeyHex.length, equals(64));
+      final bytes = hexToBytes(pubKeyHex);
+      expect(bytes.length, equals(32));
     });
 
     test('Entitlement serialization and deserialization roundtrip', () {

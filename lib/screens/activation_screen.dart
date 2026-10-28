@@ -309,18 +309,41 @@ class _ActivationScreenState extends State<ActivationScreen> {
                     border: Border.all(
                         color: AppColors.destructive.withOpacity(0.3)),
                   ),
-                  child: Row(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(Icons.error_outline_rounded,
-                          color: AppColors.destructive, size: 22.0),
-                      const SizedBox(width: 10.0),
-                      Expanded(
-                        child: Text(
-                          _errorMessage!,
-                          style: const TextStyle(
-                              color: AppColors.destructive,
-                              fontSize: 12.5,
-                              height: 1.3),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Icon(Icons.error_outline_rounded,
+                              color: AppColors.destructive, size: 22.0),
+                          const SizedBox(width: 10.0),
+                          Expanded(
+                            child: Text(
+                              _errorMessage!,
+                              style: const TextStyle(
+                                  color: AppColors.destructive,
+                                  fontSize: 12.5,
+                                  height: 1.3),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8.0),
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: TextButton.icon(
+                          onPressed: () => _openWhatsApp(
+                            customMessage:
+                                'Hello! I need help with my JAMB CBT Premium activation. Error: $_errorMessage',
+                          ),
+                          icon: const Icon(Icons.chat_rounded,
+                              size: 15, color: AppColors.primary),
+                          label: const Text('Contact WhatsApp Support',
+                              style: TextStyle(
+                                  fontSize: 12.0,
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.primary)),
                         ),
                       ),
                     ],

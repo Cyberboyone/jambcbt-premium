@@ -103,29 +103,32 @@ async function cmdGenerate(count = 1, note = 'Batch generation') {
     generatedList.push(code);
     dbRecords.push({
       code_hash: hash,
-      status: 'available',
       sale_ref: note,
     });
   }
 
   try {
-    const inserted = await supabaseRequest('activations', {
+    const result = await supabaseRequest('rpc/admin_insert_codes', {
       method: 'POST',
-      body: dbRecords,
+      body: {
+        p_admin_user_id: '00000000-0000-0000-0000-000000000000', // CLI service role identifier
+        p_codes: dbRecords,
+        p_batch_note: note,
+      },
     });
 
-    console.log(`\x1b[32m[SUCCESS]\x1b[0m Successfully inserted ${inserted.length} code(s) into database with status 'available'.\n`);
+    console.log(`\x1b[32m[SUCCESS]\x1b[0m Successfully inserted ${result.count || num} code(s) into database with status 'available'.\n`);
     console.log('--- GENERATED CODES (Save and deliver only upon ₦1,000 payment confirmation) ---');
     generatedList.forEach((c, idx) => {
       console.log(`${(idx + 1).toString().padStart(2, ' ')}. ${c}`);
     });
     console.log('--------------------------------------------------------------------------------\n');
 
-    // Also write to a local log file for convenient admin reference
+    // Also write to a local log file for convenient admin reference (git-ignored)
     const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
     const outFile = path.resolve(__dirname, `generated_codes_${timestamp}.txt`);
     fs.writeFileSync(outFile, generatedList.join('\n'), 'utf8');
-    console.log(`Plaintext codes saved to: ${outFile}`);
+    console.log(`Plaintext codes saved to: ${outFile} (kept locally, ignored by git)`);
   } catch (err) {
     console.error('\x1b[31m[ERROR]\x1b[0m Failed to save codes:', err.message);
   }
@@ -141,29 +144,26 @@ async function cmdSell(code, buyerNote = 'Confirmed ₦1000 payment') {
   console.log(`\nMarking code ${code.toUpperCase()} as SOLD...`);
 
   try {
-    const updated = await supabaseRequest(`activations?code_hash=eq.${hash}`, {
-      method: 'PATCH',
-      body: {
-        status: 'sold',
-        sold_at: new Date().toISOString(),
-        sale_ref: buyerNote,
-      },
-    });
-
-    if (!updated || updated.length === 0) {
+    const records = await supabaseRequest(`activations?code_hash=eq.${hash}&select=id,status`);
+    if (!records || records.length === 0) {
       console.error('\x1b[31m[ERROR]\x1b[0m Code not found in database. Make sure you generated it first.');
       return;
     }
 
-    // Log action
-    await supabaseRequest('activation_logs', {
+    const rec = records[0];
+    const result = await supabaseRequest('rpc/admin_mark_code_sold', {
       method: 'POST',
       body: {
-        activation_id: updated[0].id,
-        action: 'marked_sold',
-        details: { note: buyerNote },
+        p_admin_user_id: '00000000-0000-0000-0000-000000000000',
+        p_activation_id: rec.id,
+        p_buyer_ref: buyerNote,
       },
     });
+
+    if (!result || !result.success) {
+      console.error('\x1b[31m[ERROR]\x1b[0m ' + (result?.message || 'Failed to mark sold.'));
+      return;
+    }
 
     console.log(`\x1b[32m[SUCCESS]\x1b[0m Code ${code.toUpperCase()} is now SOLD and eligible for student activation!`);
     console.log(`Customer Reference: ${buyerNote}`);
@@ -176,15 +176,19 @@ async function cmdSell(code, buyerNote = 'Confirmed ₦1000 payment') {
 
 // COMMAND 3: List codes
 async function cmdList(filterStatus) {
-  let endpoint = 'activations?select=*&order=created_at.desc&limit=50';
-  if (filterStatus) {
-    endpoint = `activations?status=eq.${filterStatus.toLowerCase()}&select=*&order=created_at.desc&limit=50`;
-  }
-
   console.log(`\nFetching codes ${filterStatus ? `with status '${filterStatus}'` : ''}...`);
 
   try {
-    const records = await supabaseRequest(endpoint);
+    const records = await supabaseRequest('rpc/admin_list_codes', {
+      method: 'POST',
+      body: {
+        p_status: filterStatus ? filterStatus.toLowerCase() : null,
+        p_search: null,
+        p_limit: 50,
+        p_offset: 0,
+      },
+    });
+
     if (!records || records.length === 0) {
       console.log('No activation codes found.');
       return;
@@ -217,40 +221,30 @@ async function cmdReset(code, reason = 'Customer changed device') {
   console.log(`\nResetting device binding for code ${code.toUpperCase()}...`);
 
   try {
-    const existing = await supabaseRequest(`activations?code_hash=eq.${hash}`);
-    if (!existing || existing.length === 0) {
+    const records = await supabaseRequest(`activations?code_hash=eq.${hash}&select=id`);
+    if (!records || records.length === 0) {
       console.error('\x1b[31m[ERROR]\x1b[0m Code not found.');
       return;
     }
 
-    const current = existing[0];
-    const newResetCount = (current.reset_count || 0) + 1;
-
-    const updated = await supabaseRequest(`activations?id=eq.${current.id}`, {
-      method: 'PATCH',
-      body: {
-        status: 'sold', // Returns status to sold so new installation can redeem
-        installation_id: null, // Clear device binding
-        reset_count: newResetCount,
-        last_reset_at: new Date().toISOString(),
-        last_reset_reason: reason,
-      },
-    });
-
-    // Log admin audit
-    await supabaseRequest('activation_logs', {
+    const rec = records[0];
+    const result = await supabaseRequest('rpc/admin_reset_device_binding', {
       method: 'POST',
       body: {
-        activation_id: current.id,
-        action: 'reset_device',
-        installation_id: current.installation_id,
-        details: { reason, previous_device: current.installation_id, reset_count: newResetCount },
+        p_admin_user_id: '00000000-0000-0000-0000-000000000000',
+        p_activation_id: rec.id,
+        p_reason: reason,
       },
     });
+
+    if (!result || !result.success) {
+      console.error('\x1b[31m[ERROR]\x1b[0m ' + (result?.message || 'Failed to reset device binding.'));
+      return;
+    }
 
     console.log(`\x1b[32m[SUCCESS]\x1b[0m Device binding reset successfully.`);
     console.log(`Code ${code.toUpperCase()} can now be activated on the customer's new phone.`);
-    console.log(`Total resets on this code: ${newResetCount}\n`);
+    console.log(`Total resets on this code: ${result.reset_count}\n`);
   } catch (err) {
     console.error('\x1b[31m[ERROR]\x1b[0m Failed to reset code:', err.message);
   }
@@ -266,27 +260,26 @@ async function cmdRevoke(code, reason = 'Revoked by administrator') {
   console.log(`\nRevoking code ${code.toUpperCase()}...`);
 
   try {
-    const updated = await supabaseRequest(`activations?code_hash=eq.${hash}`, {
-      method: 'PATCH',
-      body: {
-        status: 'revoked',
-        last_reset_reason: `REVOKED: ${reason}`,
-      },
-    });
-
-    if (!updated || updated.length === 0) {
+    const records = await supabaseRequest(`activations?code_hash=eq.${hash}&select=id`);
+    if (!records || records.length === 0) {
       console.error('\x1b[31m[ERROR]\x1b[0m Code not found.');
       return;
     }
 
-    await supabaseRequest('activation_logs', {
+    const rec = records[0];
+    const result = await supabaseRequest('rpc/admin_revoke_code', {
       method: 'POST',
       body: {
-        activation_id: updated[0].id,
-        action: 'revoked',
-        details: { reason },
+        p_admin_user_id: '00000000-0000-0000-0000-000000000000',
+        p_activation_id: rec.id,
+        p_reason: reason,
       },
     });
+
+    if (!result || !result.success) {
+      console.error('\x1b[31m[ERROR]\x1b[0m ' + (result?.message || 'Failed to revoke code.'));
+      return;
+    }
 
     console.log(`\x1b[32m[SUCCESS]\x1b[0m Code ${code.toUpperCase()} has been REVOKED and can no longer be used.\n`);
   } catch (err) {
