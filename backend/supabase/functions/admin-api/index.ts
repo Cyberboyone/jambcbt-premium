@@ -3,7 +3,6 @@
 // Enforces Supabase Auth session verification AND server-side admin role authorization.
 // The browser NEVER receives or handles the service_role key or private signing key.
 
-import { serve } from "https://deno.land/std@0.177.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.0";
 
 const corsHeaders = {
@@ -42,7 +41,7 @@ function generateSecureCode(): string {
   return `JAMB-PREM-${c1}-${c2}`;
 }
 
-serve(async (req) => {
+Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
   }

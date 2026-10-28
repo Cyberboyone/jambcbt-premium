@@ -1,7 +1,6 @@
 // Supabase Edge Function: redeem-activation
 // Atomically validates activation codes and returns Ed25519-signed entitlements
 
-import { serve } from "https://deno.land/std@0.177.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.0";
 import * as ed25519 from "https://esm.sh/@noble/ed25519@2.0.0";
 
@@ -35,7 +34,7 @@ async function sha256Hex(message: string): Promise<string> {
   return bytesToHex(new Uint8Array(hashBuffer));
 }
 
-serve(async (req) => {
+Deno.serve(async (req) => {
   // Handle CORS preflight
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
