@@ -3,6 +3,11 @@
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 import * as ed25519 from "npm:@noble/ed25519@2.0.0";
+import { sha512 } from "npm:@noble/hashes@1.3.3/sha512";
+
+// Configure SHA-512 for noble-ed25519 v2 (noble v2 requires sha512Sync/sha512Async to be provided)
+ed25519.etc.sha512Sync = (...m: Uint8Array[]) => sha512(ed25519.etc.concatBytes(...m));
+ed25519.etc.sha512Async = (...m: Uint8Array[]) => Promise.resolve(ed25519.etc.sha512Sync(...m));
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -174,13 +179,14 @@ Deno.serve(async (req) => {
       }),
       { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
-  } catch (err) {
+  } catch (err: any) {
     console.error("Unhandled error:", err);
     return new Response(
       JSON.stringify({
         success: false,
         error: "server_error",
-        message: "An unexpected error occurred while processing activation.",
+        message: err?.message || "An unexpected error occurred while processing activation.",
+        detail: String(err),
       }),
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
