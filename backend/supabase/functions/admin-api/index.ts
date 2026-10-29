@@ -3,7 +3,7 @@
 // Enforces Supabase Auth session verification AND server-side admin role authorization.
 // The browser NEVER receives or handles the service_role key or private signing key.
 
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.0";
+import { createClient } from "npm:@supabase/supabase-js@2";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",

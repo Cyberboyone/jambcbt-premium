@@ -934,7 +934,7 @@ class _PracticeTab extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const Icon(Icons.chevron_right_rounded,
+                    Icon(Icons.chevron_right_rounded,
                         color: AppColors.textMuted),
                   ],
                 ),
@@ -986,7 +986,7 @@ class _PracticeTab extends StatelessWidget {
                 ],
               ),
             ),
-            const Icon(Icons.arrow_forward_ios_rounded,
+            Icon(Icons.arrow_forward_ios_rounded,
                 color: AppColors.textMuted, size: 16.0),
           ],
         ),
@@ -1067,7 +1067,7 @@ class _PracticeTab extends StatelessWidget {
                     subtitle: Text(course.name,
                         style: TextStyle(
                             fontSize: 12.0, color: AppColors.textSecondary)),
-                    trailing: const Icon(Icons.chevron_right_rounded,
+                    trailing: Icon(Icons.chevron_right_rounded,
                         color: AppColors.textMuted),
                     tileColor: AppColors.card,
                     shape: RoundedRectangleBorder(

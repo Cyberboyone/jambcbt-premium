@@ -60,11 +60,11 @@ class AppConstants {
   // Supabase Configuration (Public client endpoints - no secret keys)
   static const String supabaseUrl = String.fromEnvironment(
     'SUPABASE_URL',
-    defaultValue: 'https://placeholder-project.supabase.co',
+    defaultValue: 'https://jqprjftgswmealibxizi.supabase.co',
   );
   static const String supabaseAnonKey = String.fromEnvironment(
     'SUPABASE_ANON_KEY',
-    defaultValue: 'placeholder-anon-key',
+    defaultValue: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpxcHJqZnRnc3dtZWFsaWJ4aXppIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMwOTUzNDIsImV4cCI6MjEwODY3MTM0Mn0.gCyo443N5X7FKMQqCfMl5iddXhc3SJcZEd5gTCOdxlc',
   );
 
   // Ed25519 Entitlement Verification Public Key (Public - safe to embed in APK)
@@ -262,3 +262,4 @@ class AppConstants {
     return 1.0;
   }
 }
+

@@ -133,10 +133,10 @@
 
       <form onsubmit="handleLogin(event)">
         <label>Supabase Project URL</label>
-        <input type="url" id="login-url" placeholder="https://your-project.supabase.co" required>
+        <input type="url" id="login-url" value="https://jqprjftgswmealibxizi.supabase.co" required>
 
         <label>Supabase Anon Key (Public Key)</label>
-        <input type="text" id="login-anon-key" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." required>
+        <input type="text" id="login-anon-key" value="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpxcHJqZnRnc3dtZWFsaWJ4aXppIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMwOTUzNDIsImV4cCI6MjEwODY3MTM0Mn0.gCyo443N5X7FKMQqCfMl5iddXhc3SJcZEd5gTCOdxlc" required>
 
         <label>Administrator Email</label>
         <input type="email" id="login-email" value="muhammadmusab372@gmail.com" required>
@@ -361,18 +361,23 @@
 
     // Load saved client configuration from localStorage (URLs and anon keys only - NO secrets)
     window.onload = async () => {
-      const savedUrl = localStorage.getItem('JAMB_ADMIN_URL') || '';
-      const savedAnonKey = localStorage.getItem('JAMB_ADMIN_ANON_KEY') || '';
+      const defaultUrl = 'https://jqprjftgswmealibxizi.supabase.co';
+      const defaultAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpxcHJqZnRnc3dtZWFsaWJ4aXppIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMwOTUzNDIsImV4cCI6MjEwODY3MTM0Mn0.gCyo443N5X7FKMQqCfMl5iddXhc3SJcZEd5gTCOdxlc';
 
-      if (savedUrl) document.getElementById('login-url').value = savedUrl;
-      if (savedAnonKey) document.getElementById('login-anon-key').value = savedAnonKey;
+      const savedUrl = localStorage.getItem('JAMB_ADMIN_URL') || defaultUrl;
+      const savedAnonKey = localStorage.getItem('JAMB_ADMIN_ANON_KEY') || defaultAnonKey;
 
-      if (savedUrl && savedAnonKey) {
-        initSupabase(savedUrl, savedAnonKey);
+      document.getElementById('login-url').value = savedUrl;
+      document.getElementById('login-anon-key').value = savedAnonKey;
+
+      initSupabase(savedUrl, savedAnonKey);
+      try {
         const { data } = await supabaseClient.auth.getSession();
         if (data?.session) {
           onSessionAuthenticated(data.session);
         }
+      } catch (err) {
+        console.warn('Auto-session check:', err);
       }
     };
 

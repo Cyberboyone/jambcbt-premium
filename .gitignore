@@ -60,3 +60,6 @@ keystore_secrets.txt
 *signing_key*
 backend/admin/generated_codes_*.txt
 backend/admin/.env
+
+android/.kotlin/
+backend/supabase/.temp/

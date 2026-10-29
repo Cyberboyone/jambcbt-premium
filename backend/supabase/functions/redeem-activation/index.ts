@@ -1,8 +1,8 @@
 // Supabase Edge Function: redeem-activation
 // Atomically validates activation codes and returns Ed25519-signed entitlements
 
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.0";
-import * as ed25519 from "https://esm.sh/@noble/ed25519@2.0.0";
+import { createClient } from "npm:@supabase/supabase-js@2";
+import * as ed25519 from "npm:@noble/ed25519@2.0.0";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
