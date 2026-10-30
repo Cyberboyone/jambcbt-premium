@@ -71,6 +71,22 @@ python3 validate.py   # checks 200 questions/subject, 4 options, valid indices
 
 To add/edit questions, edit the relevant `tools/gen_*.py` and re-run it.
 
+## Reading materials
+
+Bundled PDFs are served two ways: **past questions / Post-UTME / illustrated volumes** open in
+a pdfrx PDF viewer (continuous scroll, pinch zoom, search, resume), while **pure-text syllabus
+volumes** are converted to structured JSON and rendered by a native reflowable reader with
+search, table of contents, adjustable text size and sepia/dark themes.
+
+```bash
+python tools/convert_materials.py   # volumes -> assets/materials/content/*.json
+python tools/compress_materials.py  # validated PDF size reduction
+```
+
+See [`docs/READING_MATERIALS.md`](docs/READING_MATERIALS.md) for the conversion rules, the
+JSON schema, size results and how to add a new material. Audits live in
+`tools/materials_report.md` and `tools/compression_report.md`.
+
 ## Building the app
 
 ```bash

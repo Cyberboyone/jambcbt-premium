@@ -32,6 +32,9 @@ dependencies:
   # PDF & Printing
   printing: ^5.12.0
   pdf: ^3.11.1
+  # In-app PDF reader (PDFium): continuous scroll, zoom, text search/selection.
+  # Pinned below 2.5.0 to avoid the material_ui migration.
+  pdfrx: 2.4.8
 
   # Media & animations
   audioplayers: ^6.0.0
@@ -69,3 +72,4 @@ flutter:
     - assets/materials/volumes/
     - assets/materials/past_questions/
     - assets/materials/post_utme/
+    - assets/materials/content/

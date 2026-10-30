@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jamb_cbt/models/study_material.dart';
 import 'package:jamb_cbt/services/study_materials_service.dart';
@@ -72,6 +74,17 @@ void main() {
       expect(freePreviews.isNotEmpty, isTrue);
       expect(
           freePreviews.any((m) => m.title.contains('Use of English')), isTrue);
+    });
+
+    test('Every catalog entry points at a PDF that actually exists', () {
+      for (final material in service.getAllMaterials()) {
+        expect(material.assetPath, endsWith('.pdf'), reason: material.id);
+        expect(
+          File(material.assetPath).existsSync(),
+          isTrue,
+          reason: '${material.id} -> ${material.assetPath} is not bundled',
+        );
+      }
     });
   });
 }

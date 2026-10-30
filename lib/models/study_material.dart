@@ -17,6 +17,11 @@ class StudyMaterial {
   final String fileSize;
   final String tag;
 
+  /// Bundled JSON reading content for materials converted to native text.
+  ///
+  /// When set, the app opens the native reader instead of the PDF viewer.
+  final String? contentPath;
+
   const StudyMaterial({
     required this.id,
     required this.title,
@@ -28,6 +33,7 @@ class StudyMaterial {
     this.isPremiumOnly = true,
     this.fileSize = '1 MB',
     this.tag = 'JAMB',
+    this.contentPath,
   });
 
   String get categoryDisplay {
@@ -40,4 +46,7 @@ class StudyMaterial {
         return 'Post-UTME';
     }
   }
+
+  /// Whether the material opens in the native reader instead of the PDF viewer.
+  bool get hasNativeContent => contentPath != null;
 }

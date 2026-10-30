@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import '../config/theme.dart';
+import '../config/constants.dart';
 import '../config/routes.dart';
 import '../models/study_material.dart';
 import '../services/study_materials_service.dart';
 import '../services/entitlement_service.dart';
 import 'pdf_viewer_screen.dart';
+import 'material_reader_screen.dart';
 
 class StudyMaterialsScreen extends StatefulWidget {
   const StudyMaterialsScreen({super.key});
@@ -237,9 +240,17 @@ class _StudyMaterialsScreenState extends State<StudyMaterialsScreen>
     );
   }
 
+  int? _savedPage(StudyMaterial material) {
+    if (!Hive.isBoxOpen(AppConstants.settingsBox)) return null;
+    final value =
+        Hive.box(AppConstants.settingsBox).get('material_page_${material.id}');
+    return value is int && value > 1 ? value : null;
+  }
+
   Widget _buildMaterialTile(BuildContext context, StudyMaterial material) {
     final isPremium = EntitlementService.instance.isPremium;
     final isLocked = material.isPremiumOnly && !isPremium;
+    final resumePage = _savedPage(material);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12.0),
@@ -286,6 +297,21 @@ class _StudyMaterialsScreenState extends State<StudyMaterialsScreen>
                     color: AppColors.textPrimary),
               ),
             ),
+            if (material.hasNativeContent)
+              Container(
+                margin: const EdgeInsets.only(left: 6.0),
+                padding: const EdgeInsets.symmetric(
+                    horizontal: 6.0, vertical: 2.0),
+                decoration: BoxDecoration(
+                  color: AppColors.correctLight,
+                  borderRadius: BorderRadius.circular(6.0),
+                ),
+                child: const Text('READER',
+                    style: TextStyle(
+                        color: AppColors.correct,
+                        fontSize: 8.5,
+                        fontWeight: FontWeight.bold)),
+              ),
             if (!material.isPremiumOnly)
               Container(
                 padding:
@@ -336,18 +362,35 @@ class _StudyMaterialsScreenState extends State<StudyMaterialsScreen>
                       color: AppColors.primary,
                       fontWeight: FontWeight.bold),
                 ),
+                if (resumePage != null && resumePage > 1) ...[
+                  const SizedBox(width: 8.0),
+                  Text('•', style: TextStyle(color: AppColors.textMuted)),
+                  const SizedBox(width: 8.0),
+                  Text(
+                    'Continue p. $resumePage',
+                    style: const TextStyle(
+                        fontSize: 10.5,
+                        color: AppColors.correct,
+                        fontWeight: FontWeight.bold),
+                  ),
+                ],
               ],
             ),
           ],
         ),
         trailing: Icon(Icons.chevron_right_rounded, color: AppColors.textMuted),
         onTap: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => PdfViewerScreen(material: material),
-            ),
-          );
+          final route = material.hasNativeContent
+              ? MaterialPageRoute(
+                  builder: (_) => MaterialReaderScreen(material: material),
+                )
+              : MaterialPageRoute(
+                  builder: (_) => PdfViewerScreen(material: material),
+                );
+          Navigator.push(context, route).then((_) {
+            // Refresh so the "Continue p. N" hint reflects the new position.
+            if (mounted) setState(() {});
+          });
         },
       ),
     );

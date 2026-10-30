@@ -18,6 +18,8 @@ class StudyMaterialsService {
         subject: 'Use of English',
         assetPath:
             'assets/materials/volumes/JAMB_Use_of_English_Volume_I_Comprehension_Cloze_and_Register.pdf',
+        contentPath:
+            'assets/materials/content/jamb_use_of_english_volume_i_comprehension_cloze_and_register.json',
         category: MaterialCategory.volume,
         fileSize: '1.8 MB',
         tag: 'English',
@@ -30,6 +32,8 @@ class StudyMaterialsService {
         subject: 'Use of English',
         assetPath:
             'assets/materials/volumes/JAMB_Use_of_English_Volume_II_Lexis_and_Interpretation.pdf',
+        contentPath:
+            'assets/materials/content/jamb_use_of_english_volume_ii_lexis_and_interpretation.json',
         category: MaterialCategory.volume,
         fileSize: '1.4 MB',
         tag: 'English',
@@ -41,6 +45,8 @@ class StudyMaterialsService {
         subject: 'Use of English',
         assetPath:
             'assets/materials/volumes/JAMB_Use_of_English_Volume_III_Idioms_Phrasal_Verbs_and_Grammar.pdf',
+        contentPath:
+            'assets/materials/content/jamb_use_of_english_volume_iii_idioms_phrasal_verbs_and_grammar.json',
         category: MaterialCategory.volume,
         fileSize: '1.2 MB',
         tag: 'English',
@@ -52,6 +58,8 @@ class StudyMaterialsService {
         subject: 'Use of English',
         assetPath:
             'assets/materials/volumes/JAMB_Use_of_English_Volume_IV_Structure_Concord_and_Reported_Speech.pdf',
+        contentPath:
+            'assets/materials/content/jamb_use_of_english_volume_iv_structure_concord_and_reported_speech.json',
         category: MaterialCategory.volume,
         fileSize: '0.7 MB',
         tag: 'English',
@@ -63,6 +71,8 @@ class StudyMaterialsService {
         subject: 'Use of English',
         assetPath:
             'assets/materials/volumes/JAMB_Use_of_English_Volume_V_Spelling_Usage_and_Oral_English.pdf',
+        contentPath:
+            'assets/materials/content/jamb_use_of_english_volume_v_spelling_usage_and_oral_english.json',
         category: MaterialCategory.volume,
         fileSize: '0.6 MB',
         tag: 'English',
@@ -75,6 +85,8 @@ class StudyMaterialsService {
         subject: 'Literature in English',
         assetPath:
             'assets/materials/volumes/JAMB_The_Lekki_Headmaster_Complete_Literature_Guide.pdf',
+        contentPath:
+            'assets/materials/content/jamb_the_lekki_headmaster_complete_literature_guide.json',
         category: MaterialCategory.volume,
         fileSize: '0.3 MB',
         tag: 'Literature',
@@ -86,6 +98,8 @@ class StudyMaterialsService {
         subject: 'Biology',
         assetPath:
             'assets/materials/volumes/JAMB_Biology_Volume_I_Cell_Biology_and_Diversity_of_Life.pdf',
+        contentPath:
+            'assets/materials/content/jamb_biology_volume_i_cell_biology_and_diversity_of_life.json',
         category: MaterialCategory.volume,
         fileSize: '0.6 MB',
         tag: 'Biology',
@@ -97,6 +111,8 @@ class StudyMaterialsService {
         subject: 'Biology',
         assetPath:
             'assets/materials/volumes/JAMB_Biology_Volume_II_Animal_Diversity_Nutrition_and_Digestion.pdf',
+        contentPath:
+            'assets/materials/content/jamb_biology_volume_ii_animal_diversity_nutrition_and_digestion.json',
         category: MaterialCategory.volume,
         fileSize: '0.6 MB',
         tag: 'Biology',
@@ -108,6 +124,8 @@ class StudyMaterialsService {
         subject: 'Biology',
         assetPath:
             'assets/materials/volumes/JAMB_Biology_Volume_III_Support_Transport_Excretion_Respiration_and_Plant_Reproduction.pdf',
+        contentPath:
+            'assets/materials/content/jamb_biology_volume_iii_support_transport_excretion_respiration_and_plant_reproduction.json',
         category: MaterialCategory.volume,
         fileSize: '0.8 MB',
         tag: 'Biology',
@@ -119,6 +137,8 @@ class StudyMaterialsService {
         subject: 'Biology',
         assetPath:
             'assets/materials/volumes/JAMB_Biology_Volume_IV_Animal_Reproduction_Coordination_Agriculture_and_Health.pdf',
+        contentPath:
+            'assets/materials/content/jamb_biology_volume_iv_animal_reproduction_coordination_agriculture_and_health.json',
         category: MaterialCategory.volume,
         fileSize: '0.6 MB',
         tag: 'Biology',
@@ -130,6 +150,8 @@ class StudyMaterialsService {
         subject: 'Biology',
         assetPath:
             'assets/materials/volumes/JAMB_Biology_Volume_V_Ecology_Heredity_and_Evolution.pdf',
+        contentPath:
+            'assets/materials/content/jamb_biology_volume_v_ecology_heredity_and_evolution.json',
         category: MaterialCategory.volume,
         fileSize: '0.9 MB',
         tag: 'Biology',
@@ -141,6 +163,8 @@ class StudyMaterialsService {
         subject: 'Chemistry',
         assetPath:
             'assets/materials/volumes/JAMB_Chemistry_Volume_I_Foundations_of_Chemistry.pdf',
+        contentPath:
+            'assets/materials/content/jamb_chemistry_volume_i_foundations_of_chemistry.json',
         category: MaterialCategory.volume,
         fileSize: '1.1 MB',
         tag: 'Chemistry',
@@ -152,6 +176,8 @@ class StudyMaterialsService {
         subject: 'Chemistry',
         assetPath:
             'assets/materials/volumes/JAMB_Chemistry_Volume_II_Reactions_Quantitative_and_Physical_Chemistry.pdf',
+        contentPath:
+            'assets/materials/content/jamb_chemistry_volume_ii_reactions_quantitative_and_physical_chemistry.json',
         category: MaterialCategory.volume,
         fileSize: '1.0 MB',
         tag: 'Chemistry',
@@ -163,6 +189,8 @@ class StudyMaterialsService {
         subject: 'Chemistry',
         assetPath:
             'assets/materials/volumes/JAMB_Chemistry_Volume_III_Inorganic_and_Organic_Chemistry.pdf',
+        contentPath:
+            'assets/materials/content/jamb_chemistry_volume_iii_inorganic_and_organic_chemistry.json',
         category: MaterialCategory.volume,
         fileSize: '1.5 MB',
         tag: 'Chemistry',
@@ -175,7 +203,7 @@ class StudyMaterialsService {
         assetPath:
             'assets/materials/volumes/JAMB_Physics_Volume_I_Measurement_and_Mechanics.pdf',
         category: MaterialCategory.volume,
-        fileSize: '14.8 MB',
+        fileSize: '1.7 MB',
         tag: 'Physics',
       ),
       const StudyMaterial(
@@ -186,7 +214,7 @@ class StudyMaterialsService {
         assetPath:
             'assets/materials/volumes/JAMB_Physics_Volume_II_Thermal_Physics_and_Matter.pdf',
         category: MaterialCategory.volume,
-        fileSize: '7.8 MB',
+        fileSize: '0.9 MB',
         tag: 'Physics',
       ),
       const StudyMaterial(
@@ -197,7 +225,7 @@ class StudyMaterialsService {
         assetPath:
             'assets/materials/volumes/JAMB_Physics_Volume_III_Waves_Sound_Light_and_Optics.pdf',
         category: MaterialCategory.volume,
-        fileSize: '13.5 MB',
+        fileSize: '1.6 MB',
         tag: 'Physics',
       ),
       const StudyMaterial(
@@ -223,7 +251,7 @@ class StudyMaterialsService {
         subject: 'Use of English',
         assetPath: 'assets/materials/past_questions/use-of-english.pdf',
         category: MaterialCategory.pastQuestion,
-        fileSize: '1.0 MB',
+        fileSize: '0.9 MB',
         tag: 'English',
         isPremiumOnly: false, // Free preview for all students
       ),
@@ -264,7 +292,7 @@ class StudyMaterialsService {
         subject: 'Physics',
         assetPath: 'assets/materials/past_questions/physics.pdf',
         category: MaterialCategory.pastQuestion,
-        fileSize: '1.1 MB',
+        fileSize: '1.2 MB',
         tag: 'Physics',
       ),
       const StudyMaterial(
@@ -329,7 +357,7 @@ class StudyMaterialsService {
         assetPath:
             'assets/materials/past_questions/Principles-of-Accounts-JAMB-Past-Questions.pdf',
         category: MaterialCategory.pastQuestion,
-        fileSize: '0.3 MB',
+        fileSize: '0.2 MB',
         tag: 'Accounts',
       ),
 
@@ -345,7 +373,7 @@ class StudyMaterialsService {
         assetPath:
             'assets/materials/post_utme/UNILAG General paper Updated 2019.pdf',
         category: MaterialCategory.postUtme,
-        fileSize: '2.5 MB',
+        fileSize: '1.0 MB',
         tag: 'UNILAG',
       ),
       const StudyMaterial(
@@ -358,7 +386,7 @@ class StudyMaterialsService {
         assetPath:
             'assets/materials/post_utme/UNILAG-Post-UTME-Past-Questions-2.pdf',
         category: MaterialCategory.postUtme,
-        fileSize: '1.8 MB',
+        fileSize: '0.2 MB',
         tag: 'UNILAG',
       ),
       const StudyMaterial(
@@ -370,7 +398,7 @@ class StudyMaterialsService {
         assetPath:
             'assets/materials/post_utme/UI Post-UTME  Questions FULL.pdf',
         category: MaterialCategory.postUtme,
-        fileSize: '4.2 MB',
+        fileSize: '2.3 MB',
         tag: 'UI',
       ),
       const StudyMaterial(
@@ -382,7 +410,7 @@ class StudyMaterialsService {
         assetPath:
             'assets/materials/post_utme/UNILORIN POST UTME GENERAL PAPER-3-1.pdf',
         category: MaterialCategory.postUtme,
-        fileSize: '2.0 MB',
+        fileSize: '0.4 MB',
         tag: 'UNILORIN',
       ),
       const StudyMaterial(
@@ -393,7 +421,7 @@ class StudyMaterialsService {
         institution: 'University of Ilorin (UNILORIN)',
         assetPath: 'assets/materials/post_utme/UNILORIN ENGLISH Papers.pdf',
         category: MaterialCategory.postUtme,
-        fileSize: '1.2 MB',
+        fileSize: '0.1 MB',
         tag: 'UNILORIN',
       ),
       const StudyMaterial(
@@ -405,7 +433,7 @@ class StudyMaterialsService {
         institution: 'Obafemi Awolowo University (OAU)',
         assetPath: 'assets/materials/post_utme/OAUPOST-UTMEpastquestions-1.pdf',
         category: MaterialCategory.postUtme,
-        fileSize: '3.1 MB',
+        fileSize: '1.5 MB',
         tag: 'OAU',
       ),
       const StudyMaterial(
@@ -417,7 +445,7 @@ class StudyMaterialsService {
         assetPath:
             'assets/materials/post_utme/ABU Past Question Science,  Medicine and Engineering.pdf',
         category: MaterialCategory.postUtme,
-        fileSize: '2.8 MB',
+        fileSize: '1.4 MB',
         tag: 'ABU',
       ),
       const StudyMaterial(
@@ -429,7 +457,7 @@ class StudyMaterialsService {
         assetPath:
             'assets/materials/post_utme/BUK POST UTME PAST QUESTIONS .pdf',
         category: MaterialCategory.postUtme,
-        fileSize: '2.2 MB',
+        fileSize: '0.5 MB',
         tag: 'BUK',
       ),
       const StudyMaterial(
@@ -441,7 +469,7 @@ class StudyMaterialsService {
         assetPath:
             'assets/materials/post_utme/DELSU PAST QUESTIONS AND ANSWERS FOR SOCIAL SCIENCE.pdf',
         category: MaterialCategory.postUtme,
-        fileSize: '1.9 MB',
+        fileSize: '11.0 MB',
         tag: 'DELSU',
       ),
       const StudyMaterial(
@@ -453,7 +481,7 @@ class StudyMaterialsService {
         assetPath:
             'assets/materials/post_utme/FUTA-POst-UTME-Physics-Questions.pdf',
         category: MaterialCategory.postUtme,
-        fileSize: '1.5 MB',
+        fileSize: '0.7 MB',
         tag: 'FUTA',
       ),
       const StudyMaterial(
@@ -465,20 +493,32 @@ class StudyMaterialsService {
         assetPath:
             'assets/materials/post_utme/Uniben-Post-Utme-Past-Quesitons.pdf',
         category: MaterialCategory.postUtme,
-        fileSize: '3.0 MB',
+        fileSize: '1.6 MB',
         tag: 'UNIBEN',
       ),
       const StudyMaterial(
-        id: 'putme_unn_med',
-        title: 'UNN Post-UTME Medical Sciences PQ',
-        subtitle:
-            'University of Nigeria Nsukka Medicine & Health Sciences Test',
-        subject: 'Medical Sciences',
-        institution: 'University of Nigeria Nsukka (UNN)',
-        assetPath: 'assets/materials/post_utme/UNN past questions [MED].pdf',
+        id: 'putme_unilorin_mth',
+        title: 'UNILORIN Post-UTME Mathematics Papers',
+        subtitle: 'University of Ilorin Quantitative Reasoning & Maths Drills',
+        subject: 'Mathematics',
+        institution: 'University of Ilorin (UNILORIN)',
+        assetPath: 'assets/materials/post_utme/Unilorin maths questions .pdf',
         category: MaterialCategory.postUtme,
-        fileSize: '2.4 MB',
-        tag: 'UNN',
+        fileSize: '0.1 MB',
+        tag: 'UNILORIN',
+      ),
+      const StudyMaterial(
+        id: 'putme_futa_eng',
+        title: 'FUTA Post-UTME English Questions & Answers',
+        subtitle:
+            'Federal University of Technology Akure Use of English Screening',
+        subject: 'Use of English',
+        institution: 'FUTA',
+        assetPath:
+            'assets/materials/post_utme/FUTA-Post-UTME-English-Questions.pdf',
+        category: MaterialCategory.postUtme,
+        fileSize: '0.5 MB',
+        tag: 'FUTA',
       ),
       const StudyMaterial(
         id: 'putme_uniport',
@@ -490,7 +530,7 @@ class StudyMaterialsService {
         assetPath:
             'assets/materials/post_utme/UNIPORT SURE GUIDE_Compressed.pdf',
         category: MaterialCategory.postUtme,
-        fileSize: '3.6 MB',
+        fileSize: '15.4 MB',
         tag: 'UNIPORT',
       ),
     ];
