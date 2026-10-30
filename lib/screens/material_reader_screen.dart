@@ -493,13 +493,13 @@ class _MaterialReaderScreenState extends State<MaterialReaderScreen> {
             ),
             IconButton(
               tooltip: 'Contents',
-              icon: const Icon(Icons.format_list_bulleted_rounded,
+              icon: Icon(Icons.format_list_bulleted_rounded,
                   color: AppColors.textSecondary),
               onPressed: _openToc,
             ),
             PopupMenuButton<_ReaderAction>(
               tooltip: 'Reading options',
-              icon: const Icon(Icons.text_fields_rounded,
+              icon: Icon(Icons.text_fields_rounded,
                   color: AppColors.textSecondary),
               color: AppColors.surface,
               onSelected: (action) {
@@ -786,11 +786,9 @@ class _MaterialReaderScreenState extends State<MaterialReaderScreen> {
               ? Text(
                   block.text,
                   style: baseStyle,
-                  textAlign: baseStyle.textAlign ?? TextAlign.start,
                 )
               : Text.rich(
                   TextSpan(children: spans),
-                  textAlign: baseStyle.textAlign ?? TextAlign.start,
                 ),
         );
     }
@@ -829,13 +827,13 @@ class _MaterialReaderScreenState extends State<MaterialReaderScreen> {
         );
       case BlockType.li:
         return TextStyle(
-          fontSize: _fontSize,
+          fontSize: _fontSize.toDouble(),
           height: _lineHeight,
           color: palette.text,
         );
       case BlockType.p:
         return TextStyle(
-          fontSize: _fontSize,
+          fontSize: _fontSize.toDouble(),
           height: _lineHeight,
           color: palette.text,
           fontWeight: FontWeight.w400,
@@ -1012,7 +1010,7 @@ class _MaterialReaderScreenState extends State<MaterialReaderScreen> {
     );
   }
 
-  Widget _buildError(Object error, _Palette palette) {
+  Widget _buildError(Object? error, _Palette palette) {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24.0),

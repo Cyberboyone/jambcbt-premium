@@ -5,7 +5,6 @@ import 'package:pdfrx/pdfrx.dart';
 import 'package:printing/printing.dart';
 import '../config/constants.dart';
 import '../config/theme.dart';
-import '../config/routes.dart';
 import '../models/study_material.dart';
 import '../services/entitlement_service.dart';
 import '../widgets/material_locked_gate.dart';
@@ -240,14 +239,14 @@ class _PdfViewerScreenState extends State<PdfViewerScreen> {
             ),
             IconButton(
               tooltip: 'Jump to page',
-              icon: const Icon(Icons.menu_book_rounded,
-                  color: AppColors.textSecondary),
+              icon:
+                  Icon(Icons.menu_book_rounded, color: AppColors.textSecondary),
               onPressed: _jumpToPage,
             ),
             if (!material.isPremiumOnly)
               IconButton(
                 tooltip: 'Share',
-                icon: const Icon(Icons.ios_share_rounded,
+                icon: Icon(Icons.ios_share_rounded,
                     color: AppColors.textSecondary),
                 onPressed: _sharePdf,
               ),
