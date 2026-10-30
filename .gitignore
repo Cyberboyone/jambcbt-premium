@@ -63,3 +63,7 @@ backend/admin/.env
 
 android/.kotlin/
 backend/supabase/.temp/
+
+# Python tooling (tools/*.py)
+__pycache__/
+*.pyc
