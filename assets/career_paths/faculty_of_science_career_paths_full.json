@@ -1,0 +1,1297 @@
+{
+  "faculty": "Faculty of Science",
+  "country": "Nigeria",
+  "version": "2.1",
+  "currency": "NGN",
+  "salary_note": "Salary figures are indicative 2026 estimates in Naira per month, drawn from public graduate salary guides and company reports. They vary by employer, city and experience. Verify before publishing to students.",
+  "general_entry_requirements": "Five O'Level credits including English Language and Mathematics, plus UTME (JAMB) score and the university's post-UTME screening.",
+  "national_service": "Graduates under 30 are required to complete the NYSC programme, which is usually one year after graduation.",
+  "intro": "Science graduates in Nigeria work across health, research, education, industry, technology, agriculture, the environment and government. This guide sets out each course, its duration and entry requirements, career paths with indicative salaries, professional registration where it applies, further study, and advice.",
+  "courses": [
+    {
+      "id": "sci-biochemistry",
+      "course": "Biochemistry",
+      "department": "Biochemistry",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Chemistry, Biology and Physics, or equivalent; UTME subjects typically include Chemistry, Biology and English.",
+      "overview": "Biochemistry studies the chemical processes inside living things, including metabolism, enzymes, molecular genetics and nutrition. It links biology and chemistry and is a common route into health and research work.",
+      "career_paths": [
+        {
+          "title": "Clinical or Medical Laboratory Scientist",
+          "sectors": [
+            "Teaching hospitals",
+            "Diagnostic laboratories"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 300,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "Professional registration with MLSCN may be required.",
+          "notes": "Runs tests on blood, urine and other samples."
+        },
+        {
+          "title": "Research Scientist",
+          "sectors": [
+            "Universities",
+            "NIMR and research institutes",
+            "Pharmaceutical companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 250,000",
+            "experienced": "300,000 - 700,000"
+          },
+          "requirements": "MSc or PhD for most lead roles.",
+          "notes": "Pay rises sharply with postgraduate qualifications."
+        },
+        {
+          "title": "Quality Control Analyst",
+          "sectors": [
+            "Food and beverage companies",
+            "Pharmaceutical manufacturers"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 500,000"
+          },
+          "requirements": "Familiarity with GMP and NAFDAC standards.",
+          "notes": "Checks that products meet safety and quality standards."
+        }
+      ],
+      "skills": [
+        "Laboratory technique",
+        "Data recording and analysis",
+        "Attention to detail",
+        "Report writing"
+      ],
+      "further_study": "MSc or PhD in Biochemistry, Pharmacology or Molecular Biology.",
+      "advice": [
+        "Get comfortable in the lab early. Volunteer for research assistant roles in your second and third years.",
+        "Learn basic statistics and Excel or R, as data skills appear in nearly every biochemistry job.",
+        "If you want clinical work, check the registration requirements for your target role before graduating."
+      ]
+    },
+    {
+      "id": "sci-microbiology",
+      "course": "Microbiology",
+      "department": "Microbiology",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Biology, Chemistry and one of Physics or Agricultural Science; UTME subjects typically include Biology, Chemistry and English.",
+      "overview": "Microbiology is the study of bacteria, viruses, fungi and other microorganisms, and their effects on health, food, agriculture and the environment.",
+      "career_paths": [
+        {
+          "title": "Medical Microbiologist",
+          "sectors": [
+            "Teaching and general hospitals",
+            "Public health laboratories",
+            "NCDC"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 300,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "MLSCN registration may be required for laboratory practice.",
+          "notes": "Identifies infections and advises on infection control."
+        },
+        {
+          "title": "Food Microbiologist",
+          "sectors": [
+            "Food processing companies",
+            "Breweries",
+            "NAFDAC-regulated firms"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 500,000"
+          },
+          "requirements": "Knowledge of food safety standards is an advantage.",
+          "notes": "Tests food and drink for harmful organisms and spoilage."
+        },
+        {
+          "title": "Public Health Officer",
+          "sectors": [
+            "State and federal health ministries",
+            "WHO and UNICEF country offices",
+            "NGOs"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 250,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "MPH for senior programme roles.",
+          "notes": "Works on disease surveillance and vaccination programmes."
+        }
+      ],
+      "skills": [
+        "Aseptic technique",
+        "Lab safety",
+        "Microscopy",
+        "Epidemiological thinking"
+      ],
+      "further_study": "MSc or PhD in Medical Microbiology or Virology. MPH for policy roles.",
+      "advice": [
+        "Take practical classes seriously. Lab biosafety and aseptic technique are checked in interviews.",
+        "Look for NCDC or state health ministry internships during your final years.",
+        "Keep a record of the lab techniques you have used. It strengthens your CV."
+      ]
+    },
+    {
+      "id": "sci-zoology",
+      "course": "Zoology",
+      "department": "Zoology",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Biology, Chemistry and Physics or Agricultural Science; UTME subjects typically include Biology, Chemistry and English.",
+      "overview": "Zoology covers animal biology, from anatomy and behaviour to ecology and conservation. It is a strong foundation for wildlife, fisheries and environmental work.",
+      "career_paths": [
+        {
+          "title": "Wildlife Conservation Officer",
+          "sectors": [
+            "National park services",
+            "State forestry and wildlife agencies",
+            "Conservation NGOs"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 220,000",
+            "experienced": "250,000 - 450,000"
+          },
+          "requirements": "Government entry is through civil service recruitment.",
+          "notes": "Field-based work monitoring species and managing protected areas."
+        },
+        {
+          "title": "Fisheries Officer",
+          "sectors": [
+            "Federal and state fisheries departments",
+            "Aquaculture farms",
+            "Fish processing companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 220,000",
+            "experienced": "250,000 - 450,000"
+          },
+          "requirements": "Government entry through civil service recruitment.",
+          "notes": "Supports fish stock management and aquaculture development."
+        },
+        {
+          "title": "Environmental Impact Assessment Officer",
+          "sectors": [
+            "Consulting firms",
+            "Oil and gas companies",
+            "Federal Ministry of Environment"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "180,000 - 300,000",
+            "experienced": "350,000 - 700,000"
+          },
+          "requirements": "Postgraduate training is an advantage.",
+          "notes": "Assesses how projects affect animals and ecosystems."
+        }
+      ],
+      "skills": [
+        "Field survey methods",
+        "Species identification",
+        "GIS and mapping basics",
+        "Scientific writing"
+      ],
+      "further_study": "MSc in Ecology, Conservation Biology or Fisheries Management. PhD for university research.",
+      "advice": [
+        "Learn GPS and basic GIS software. Field roles are much easier to get with these skills.",
+        "Be ready for outdoor work and remote postings.",
+        "Build a portfolio of field observations and project reports to show employers."
+      ]
+    },
+    {
+      "id": "sci-botany",
+      "course": "Botany",
+      "department": "Plant Science and Biotechnology",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Biology, Chemistry and Agricultural Science or Physics; UTME subjects typically include Biology, Chemistry and English.",
+      "overview": "Botany studies plants: their structure, growth, genetics, classification and uses. It is closely tied to agriculture, food security and the conservation of plant resources.",
+      "career_paths": [
+        {
+          "title": "Agronomist",
+          "sectors": [
+            "Agricultural ministries",
+            "Seed and fertiliser companies",
+            "Commercial farms"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 250,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "Agricultural certifications are an advantage.",
+          "notes": "Advises farmers on crop production, soil health and pest control."
+        },
+        {
+          "title": "Plant Breeder or Geneticist",
+          "sectors": [
+            "IITA",
+            "National agricultural research institutes",
+            "Seed companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 650,000"
+          },
+          "requirements": "MSc or PhD normally required.",
+          "notes": "Develops improved crop varieties."
+        },
+        {
+          "title": "Pharmacognosist",
+          "sectors": [
+            "Herbal and pharmaceutical companies",
+            "Research institutes"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 250,000",
+            "experienced": "300,000 - 500,000"
+          },
+          "requirements": "Postgraduate training is an advantage.",
+          "notes": "Studies medicinal plants and their active compounds."
+        }
+      ],
+      "skills": [
+        "Plant identification",
+        "Experimental design",
+        "Soil and crop science basics",
+        "Data analysis"
+      ],
+      "further_study": "MSc or PhD in Plant Breeding, Crop Science or Pharmacognosy.",
+      "advice": [
+        "Learn real farm practice, not only theory. Agricultural employers value hands-on experience.",
+        "Learn herbarium and plant identification methods, as they are useful across many roles.",
+        "Consider courses in agribusiness or farm management if you want to work with commercial farms."
+      ]
+    },
+    {
+      "id": "sci-chemistry",
+      "course": "Chemistry",
+      "department": "Chemistry",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Chemistry, Physics and Biology or Agricultural Science; UTME subjects typically include Chemistry, Physics or Mathematics, and English.",
+      "overview": "Chemistry is the study of matter and the reactions that change it. Graduates work in industry, research, quality control, environmental analysis and teaching.",
+      "career_paths": [
+        {
+          "title": "Analytical Chemist",
+          "sectors": [
+            "Water and food testing laboratories",
+            "Oil and gas companies",
+            "Pharmaceutical companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "180,000 - 300,000",
+            "experienced": "350,000 - 700,000"
+          },
+          "requirements": "Instrumental analysis skills (chromatography, spectroscopy).",
+          "notes": "Measures the composition of substances using laboratory instruments."
+        },
+        {
+          "title": "Process or Production Chemist",
+          "sectors": [
+            "Cement, paint and soap manufacturers",
+            "Petrochemical plants",
+            "Fertiliser companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "180,000 - 300,000",
+            "experienced": "350,000 - 650,000"
+          },
+          "requirements": "Plant safety training is valued.",
+          "notes": "Controls chemical processes in factories."
+        },
+        {
+          "title": "Chemistry Teacher or Lecturer",
+          "sectors": [
+            "Secondary schools",
+            "Colleges of education",
+            "Universities"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "100,000 - 180,000",
+            "experienced": "200,000 - 350,000"
+          },
+          "requirements": "PGDE or B.Ed and TRCN registration for schools; postgraduate degree for lecturing.",
+          "notes": "Public school salaries follow government pay scales."
+        }
+      ],
+      "skills": [
+        "Laboratory safety",
+        "Instrumental analysis",
+        "Safe chemical handling",
+        "Technical writing"
+      ],
+      "further_study": "MSc or PhD in Analytical, Organic, Inorganic or Industrial Chemistry.",
+      "advice": [
+        "Learn lab instruments well. Analytical and quality roles test this directly.",
+        "Industrial placements are valuable. Ask your department about links with local factories.",
+        "Keep your lab notebooks well organised. They are useful evidence in interviews."
+      ]
+    },
+    {
+      "id": "sci-physics",
+      "course": "Physics",
+      "department": "Physics",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Physics, Chemistry and one other science; UTME subjects typically include Physics, Mathematics and English.",
+      "overview": "Physics explains how matter, energy and forces behave. Physics graduates are known for strong analytical and problem-solving skills, which apply in many sectors.",
+      "career_paths": [
+        {
+          "title": "Electronics or Instrumentation Engineer",
+          "sectors": [
+            "Telecoms companies",
+            "Power utilities (DisCos and GenCos)",
+            "Manufacturing firms"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 350,000",
+            "experienced": "400,000 - 800,000"
+          },
+          "requirements": "COREN registration is usually needed for engineering titles.",
+          "notes": "Works on electronic systems, sensors and control equipment."
+        },
+        {
+          "title": "Renewable Energy Specialist",
+          "sectors": [
+            "Solar energy companies",
+            "Off-grid power providers",
+            "Development agencies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "Solar installation certifications add value.",
+          "notes": "Designs and maintains solar and other renewable systems."
+        },
+        {
+          "title": "Data Analyst or Software Developer",
+          "sectors": [
+            "Fintech companies",
+            "Banks",
+            "Tech startups"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 350,000",
+            "experienced": "450,000 - 900,000"
+          },
+          "requirements": "Python or SQL skills and a portfolio.",
+          "notes": "Physics training in mathematics and modelling transfers well to coding and data roles."
+        }
+      ],
+      "skills": [
+        "Mathematical modelling",
+        "Circuit and systems knowledge",
+        "Programming",
+        "Problem solving"
+      ],
+      "further_study": "MSc or PhD in Applied Physics, Electronics, Materials Science or Renewable Energy.",
+      "advice": [
+        "Learn Python early. It opens doors in almost every physics-related career.",
+        "Solar and power-sector jobs are growing. Certifications in solar installation can add to your degree.",
+        "Form study groups and ask for help early, as physics is demanding."
+      ]
+    },
+    {
+      "id": "sci-mathematics",
+      "course": "Mathematics",
+      "department": "Mathematics",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English and Mathematics plus Physics or Further Mathematics; UTME subjects typically include Mathematics, Physics or Chemistry, and English.",
+      "overview": "Mathematics develops abstract reasoning, modelling and problem-solving. Graduates work in finance, data, education, actuarial science and research.",
+      "career_paths": [
+        {
+          "title": "Actuary",
+          "sectors": [
+            "Insurance companies",
+            "Pension fund administrators",
+            "Banks"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 400,000",
+            "experienced": "500,000 - 1,200,000"
+          },
+          "requirements": "Professional exams from the Actuarial Society of Nigeria.",
+          "notes": "Assesses financial and insurance risk."
+        },
+        {
+          "title": "Data Scientist or Statistician",
+          "sectors": [
+            "National Bureau of Statistics",
+            "Telecoms companies",
+            "Research organisations"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "180,000 - 320,000",
+            "experienced": "400,000 - 800,000"
+          },
+          "requirements": "Python or R skills; postgraduate study for senior roles.",
+          "notes": "Analyses large datasets to support decisions."
+        },
+        {
+          "title": "Mathematics Teacher",
+          "sectors": [
+            "Secondary schools",
+            "Colleges of education",
+            "Universities"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "100,000 - 180,000",
+            "experienced": "200,000 - 350,000"
+          },
+          "requirements": "PGDE or B.Ed and TRCN registration for schools.",
+          "notes": "Public school salaries follow government pay scales."
+        }
+      ],
+      "skills": [
+        "Statistical methods",
+        "Programming (Python or R)",
+        "Logical reasoning",
+        "Clear communication of results"
+      ],
+      "further_study": "MSc in Statistics, Actuarial Science, Operations Research or Data Science.",
+      "advice": [
+        "Actuarial exams are long. Start preparing during your final year if you choose this route.",
+        "Learn to explain technical results in plain language.",
+        "Practise on real datasets, such as NBS publications, to build a portfolio."
+      ]
+    },
+    {
+      "id": "sci-computer-science",
+      "course": "Computer Science",
+      "department": "Computer Science",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics and Physics or Further Mathematics; UTME subjects typically include Mathematics, Physics and English.",
+      "overview": "Computer Science covers programming, software, algorithms, networks and data systems. It is one of the most flexible science courses for employment in Nigeria and abroad.",
+      "career_paths": [
+        {
+          "title": "Software Developer",
+          "sectors": [
+            "Fintech and software companies",
+            "Banks",
+            "Startups"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "250,000 - 400,000",
+            "experienced": "500,000 - 1,000,000"
+          },
+          "requirements": "Strong portfolio and programming interview skills.",
+          "notes": "Builds web, mobile and desktop applications."
+        },
+        {
+          "title": "Cybersecurity Analyst",
+          "sectors": [
+            "Banks",
+            "Telecoms companies",
+            "Government agencies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "250,000 - 400,000",
+            "experienced": "500,000 - 900,000"
+          },
+          "requirements": "CompTIA Security+ or similar certification is valued.",
+          "notes": "Protects systems and data from attacks."
+        },
+        {
+          "title": "Network Engineer",
+          "sectors": [
+            "MTN, Airtel and other telecoms operators",
+            "ISPs",
+            "Corporate IT departments"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 350,000",
+            "experienced": "400,000 - 750,000"
+          },
+          "requirements": "CCNA or equivalent certification.",
+          "notes": "Designs and maintains computer networks."
+        }
+      ],
+      "skills": [
+        "Programming",
+        "Version control such as Git",
+        "Problem solving",
+        "Teamwork and communication"
+      ],
+      "further_study": "MSc in Software Engineering, Cybersecurity or Artificial Intelligence.",
+      "advice": [
+        "Build projects you can show. A GitHub profile is often more persuasive than grades.",
+        "Learn one area deeply, such as web development, data or security.",
+        "Practise problem solving regularly for technical interviews."
+      ]
+    },
+    {
+      "id": "sci-statistics",
+      "course": "Statistics",
+      "department": "Statistics",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English and Mathematics plus a science subject; UTME subjects typically include Mathematics, Economics or Physics, and English.",
+      "overview": "Statistics is the science of collecting, analysing and interpreting data. It underpins research, government planning, health studies and business decisions.",
+      "career_paths": [
+        {
+          "title": "Statistician",
+          "sectors": [
+            "National Bureau of Statistics",
+            "Central Bank of Nigeria",
+            "Research institutes"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "180,000 - 300,000",
+            "experienced": "350,000 - 700,000"
+          },
+          "requirements": "R or Python skills are expected.",
+          "notes": "Designs surveys and analyses national and sector data."
+        },
+        {
+          "title": "Biostatistician",
+          "sectors": [
+            "Clinical research organisations",
+            "Public health agencies",
+            "Universities"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 350,000",
+            "experienced": "400,000 - 800,000"
+          },
+          "requirements": "MSc in Biostatistics is usually preferred.",
+          "notes": "Analyses health and clinical trial data."
+        },
+        {
+          "title": "Market Research Analyst",
+          "sectors": [
+            "Marketing agencies",
+            "FMCG companies",
+            "Telecoms companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 550,000"
+          },
+          "requirements": "Survey tools and Excel proficiency.",
+          "notes": "Measures customer behaviour and market trends."
+        }
+      ],
+      "skills": [
+        "R or Python",
+        "Survey design",
+        "Data visualisation",
+        "Writing reports for non-specialists"
+      ],
+      "further_study": "MSc in Biostatistics, Applied Statistics or Data Science.",
+      "advice": [
+        "Learn R or Python well. Employers expect both analysis and visualisation skills.",
+        "Practise presenting results clearly in tables and short summaries.",
+        "Look for internships with the NBS, NGOs or health research projects."
+      ]
+    },
+    {
+      "id": "sci-industrial-chemistry",
+      "course": "Industrial Chemistry",
+      "department": "Industrial Chemistry",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Chemistry, Physics and Biology or Agricultural Science; UTME subjects typically include Chemistry, Physics or Mathematics, and English.",
+      "overview": "Industrial Chemistry applies chemical principles to large-scale manufacturing, including petrochemicals, polymers, pharmaceuticals, fertilisers and consumer products.",
+      "career_paths": [
+        {
+          "title": "Petroleum or Petrochemical Process Officer",
+          "sectors": [
+            "NNPC and subsidiaries",
+            "Refineries",
+            "Oil service companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "250,000 - 800,000",
+            "experienced": "600,000 - 1,500,000"
+          },
+          "requirements": "Industrial training experience and process safety knowledge.",
+          "notes": "Monitors and improves refining and processing operations. Oil and gas graduate trainee pay is among the highest in the sector."
+        },
+        {
+          "title": "Production Manager",
+          "sectors": [
+            "Breweries",
+            "Soap and detergent makers",
+            "Paint manufacturers"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 350,000",
+            "experienced": "450,000 - 900,000"
+          },
+          "requirements": "Several years of production experience.",
+          "notes": "Oversees production schedules, staff and quality."
+        },
+        {
+          "title": "Health, Safety and Environment (HSE) Officer",
+          "sectors": [
+            "Oil and gas companies",
+            "Manufacturing plants",
+            "Construction firms"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 400,000",
+            "experienced": "400,000 - 800,000"
+          },
+          "requirements": "NEBOSH or OSHA certification is strongly valued.",
+          "notes": "Ensures plants meet safety and environmental rules."
+        }
+      ],
+      "skills": [
+        "Process control",
+        "Chemical safety",
+        "Plant operations knowledge",
+        "Project management"
+      ],
+      "further_study": "MSc in Chemical Engineering, Petroleum Chemistry or Process Safety.",
+      "advice": [
+        "Industrial placements are often the strongest route into oil, gas and manufacturing jobs. Apply early.",
+        "Safety certifications such as NEBOSH can significantly improve your job prospects.",
+        "Learn spreadsheet and basic process simulation tools."
+      ]
+    },
+    {
+      "id": "sci-biotechnology",
+      "course": "Biotechnology",
+      "department": "Biotechnology",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Biology, Chemistry and Physics or Agricultural Science; UTME subjects typically include Biology, Chemistry and English.",
+      "overview": "Biotechnology uses living systems and biological processes to make products and solve problems in health, agriculture, food and the environment.",
+      "career_paths": [
+        {
+          "title": "Agricultural Biotechnologist",
+          "sectors": [
+            "IITA",
+            "National biotechnology agencies",
+            "Seed companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "MSc or PhD for research leadership.",
+          "notes": "Works on tissue culture and disease-resistant crops."
+        },
+        {
+          "title": "Pharmaceutical Production Scientist",
+          "sectors": [
+            "Local pharmaceutical manufacturers",
+            "Vaccine and biologics companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "180,000 - 320,000",
+            "experienced": "350,000 - 650,000"
+          },
+          "requirements": "GMP training.",
+          "notes": "Supports production of vaccines, enzymes and biological medicines."
+        },
+        {
+          "title": "Bioinformatician",
+          "sectors": [
+            "Genomics centres",
+            "Research institutes",
+            "Health data companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 380,000",
+            "experienced": "400,000 - 800,000"
+          },
+          "requirements": "Python or R and bioinformatics tools.",
+          "notes": "Analyses biological data using computing tools."
+        }
+      ],
+      "skills": [
+        "Molecular biology techniques",
+        "Bioinformatics tools",
+        "Regulatory awareness",
+        "Lab documentation"
+      ],
+      "further_study": "MSc or PhD in Biotechnology, Genomics or Bioinformatics.",
+      "advice": [
+        "Learn basic Python or R. It makes a big difference in bioinformatics roles.",
+        "Know the biosafety rules for genetically modified organisms in Nigeria.",
+        "Join research projects at university biotech or genomics centres."
+      ]
+    },
+    {
+      "id": "sci-geology",
+      "course": "Geology",
+      "department": "Geology",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Physics, Chemistry and Biology or Geography; UTME subjects typically include Physics, Chemistry or Geography, and English.",
+      "overview": "Geology studies the earth's rocks, minerals, structure and history. It is central to mining, petroleum, water resources and civil engineering.",
+      "career_paths": [
+        {
+          "title": "Petroleum Geologist",
+          "sectors": [
+            "Oil and gas companies",
+            "Exploration firms",
+            "NNPC"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "300,000 - 500,000",
+            "experienced": "600,000 - 1,200,000"
+          },
+          "requirements": "Fieldwork experience and GIS skills.",
+          "notes": "Locates and assesses oil and gas reserves."
+        },
+        {
+          "title": "Mining Geologist",
+          "sectors": [
+            "Mining companies",
+            "Ministry of Solid Minerals Development"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 350,000",
+            "experienced": "400,000 - 800,000"
+          },
+          "requirements": "Field mapping and mineral identification skills.",
+          "notes": "Explores for solid minerals and assesses deposits."
+        },
+        {
+          "title": "Hydrogeologist",
+          "sectors": [
+            "State water boards",
+            "Consulting firms",
+            "Development agencies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 550,000"
+          },
+          "requirements": "Groundwater modelling skills are an advantage.",
+          "notes": "Studies groundwater and water supply."
+        }
+      ],
+      "skills": [
+        "Field mapping",
+        "GIS software",
+        "Rock and mineral identification",
+        "Report writing"
+      ],
+      "further_study": "MSc or PhD in Petroleum Geology, Hydrogeology or Geophysics.",
+      "advice": [
+        "Field camp is central to geology training. Employers often ask about your fieldwork.",
+        "Learn GIS software. It is widely used in mining, oil and water projects.",
+        "Take first aid and site safety training early."
+      ]
+    },
+    {
+      "id": "sci-biology",
+      "course": "Biological Sciences (General Biology)",
+      "department": "Biology",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Biology, Chemistry and Physics or Agricultural Science; UTME subjects Biology, Chemistry, English and Mathematics or Physics.",
+      "overview": "General Biology covers the structure, function, evolution and ecology of living organisms. It is a broad foundation for teaching, research, health and environmental careers, and students often specialise later through postgraduate study.",
+      "career_paths": [
+        {
+          "title": "Secondary School Biology Teacher",
+          "sectors": [
+            "Public and private secondary schools",
+            "Colleges of education"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "70,000 - 130,000",
+            "experienced": "130,000 - 250,000"
+          },
+          "requirements": "PGDE or B.Ed and TRCN registration.",
+          "notes": "Public school pay follows state SUBEB or federal scales."
+        },
+        {
+          "title": "Research Assistant or Research Officer",
+          "sectors": [
+            "Universities",
+            "Research institutes",
+            "NIMR"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 220,000",
+            "experienced": "250,000 - 450,000"
+          },
+          "requirements": "MSc or PhD for independent research roles.",
+          "notes": "Research pay follows institute or university scales."
+        },
+        {
+          "title": "Biodiversity or Conservation Officer",
+          "sectors": [
+            "National park services",
+            "Conservation NGOs",
+            "Environmental consultancies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 220,000",
+            "experienced": "250,000 - 450,000"
+          },
+          "requirements": "Field survey training; GIS skills are an advantage.",
+          "notes": "Surveys species and habitats and supports conservation planning."
+        }
+      ],
+      "skills": [
+        "Microscopy and lab techniques",
+        "Field identification",
+        "Scientific writing",
+        "Data analysis"
+      ],
+      "further_study": "MSc or PhD in a specialised biology field such as Ecology, Genetics, Parasitology or Physiology.",
+      "advice": [
+        "General biology is broad, so choose a specialisation during your final year and build skills in it.",
+        "Teaching is a common route. Pair your degree with a PGDE or B.Ed to qualify for public schools.",
+        "Volunteer on research projects or conservation field trips early to strengthen your postgraduate applications."
+      ]
+    },
+    {
+      "id": "sci-environmental-science",
+      "course": "Environmental Science",
+      "department": "Environmental Science",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Biology, Chemistry and Physics or Geography; UTME subjects Biology, Chemistry, English and Mathematics or Geography.",
+      "overview": "Environmental Science studies pollution, natural resources, climate, waste and ecosystems, and how human activity affects them. It prepares students for environmental monitoring, impact assessment, compliance and sustainability work.",
+      "career_paths": [
+        {
+          "title": "Environmental Officer",
+          "sectors": [
+            "Federal Ministry of Environment",
+            "State environmental protection agencies",
+            "Oil and gas companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "Civil service recruitment for government posts; NEBOSH or environmental certification is valued by industry.",
+          "notes": "Monitors compliance with environmental laws and inspects industrial sites."
+        },
+        {
+          "title": "Environmental Consultant (EIA Specialist)",
+          "sectors": [
+            "Environmental consultancies",
+            "Engineering firms",
+            "Development projects"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "180,000 - 320,000",
+            "experienced": "350,000 - 750,000"
+          },
+          "requirements": "Report writing and GIS skills; EIA training is an advantage.",
+          "notes": "Prepares environmental impact assessments for projects and advises on mitigation."
+        },
+        {
+          "title": "Waste Management or Sustainability Officer",
+          "sectors": [
+            "Waste management firms",
+            "Manufacturing companies",
+            "Municipal agencies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "130,000 - 250,000",
+            "experienced": "280,000 - 500,000"
+          },
+          "requirements": "ISO 14001 knowledge is valued.",
+          "notes": "Designs recycling, waste reduction and sustainability programmes."
+        }
+      ],
+      "skills": [
+        "Environmental sampling and analysis",
+        "GIS and remote sensing",
+        "Impact assessment methods",
+        "Regulatory knowledge"
+      ],
+      "further_study": "MSc in Environmental Management, Environmental Engineering or Climate Change. Professional certifications such as NEBOSH or ISO auditor training are useful.",
+      "advice": [
+        "Learn GIS and remote sensing. Environmental consultancies use them on almost every project.",
+        "Know Nigeria's environmental laws, including the EIA requirements, as they often come up at interview.",
+        "NEBOSH certification is valued by oil, gas and manufacturing employers, so consider it early."
+      ]
+    },
+    {
+      "id": "sci-geography-environmental-management",
+      "course": "Geography and Environmental Management",
+      "department": "Geography",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Geography and a science subject; UTME subjects typically include Geography, English, and Mathematics or Economics.",
+      "overview": "Geography combines physical landscapes, human settlement, climate and resources with spatial analysis. Students learn GIS, mapping and planning, which apply to urban planning, disaster management and environmental work.",
+      "career_paths": [
+        {
+          "title": "GIS Analyst",
+          "sectors": [
+            "Consulting firms",
+            "Oil and gas companies",
+            "Government mapping agencies",
+            "Telecoms network planners"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 350,000",
+            "experienced": "400,000 - 800,000"
+          },
+          "requirements": "ArcGIS or QGIS skills and a portfolio of maps.",
+          "notes": "Produces maps and spatial analysis for planning and operations."
+        },
+        {
+          "title": "Urban or Regional Planning Officer",
+          "sectors": [
+            "State ministries of physical planning",
+            "Local government planning departments",
+            "Development agencies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 220,000",
+            "experienced": "250,000 - 450,000"
+          },
+          "requirements": "Civil service recruitment; planning certification is an advantage.",
+          "notes": "Supports land use planning, development control and urban growth management."
+        },
+        {
+          "title": "Disaster Risk Management Officer",
+          "sectors": [
+            "National Emergency Management Agency (NEMA)",
+            "State emergency agencies",
+            "International NGOs"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 550,000"
+          },
+          "requirements": "Emergency management training; GIS for hazard mapping is valued.",
+          "notes": "Plans flood, erosion and emergency response work, and maps risk areas."
+        }
+      ],
+      "skills": [
+        "GIS mapping (ArcGIS or QGIS)",
+        "Remote sensing basics",
+        "Spatial analysis",
+        "Field surveys"
+      ],
+      "further_study": "MSc in GIS, Urban Planning, Disaster Management or Environmental Management.",
+      "advice": [
+        "Learn QGIS if you cannot access ArcGIS. It is free and widely used in Nigerian projects.",
+        "Build a map portfolio from your own projects. GIS employers hire on what you can produce.",
+        "Flood and erosion risk is a major issue in Nigeria, so work in disaster management is a growing area."
+      ]
+    },
+    {
+      "id": "sci-food-science",
+      "course": "Food Science and Technology",
+      "department": "Food Science and Technology",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Biology, Chemistry and Physics or Agricultural Science; UTME subjects Chemistry, Biology, English and Mathematics or Physics.",
+      "overview": "Food Science covers the chemistry, microbiology, processing, preservation and safety of food. It supports the food, beverage and agro-processing industries, as well as regulators and quality control.",
+      "career_paths": [
+        {
+          "title": "Food Technologist or Product Developer",
+          "sectors": [
+            "Food and beverage manufacturers",
+            "Flour mills",
+            "Snack and beverage companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "Food safety certification such as HACCP or ISO 22000 is valued.",
+          "notes": "Develops new products and improves processing lines."
+        },
+        {
+          "title": "Food Quality or Safety Officer",
+          "sectors": [
+            "NAFDAC",
+            "Food processing plants",
+            "Export firms"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 500,000"
+          },
+          "requirements": "NAFDAC or agency recruitment for regulators; HACCP training for industry.",
+          "notes": "Checks food products against safety and labelling standards."
+        },
+        {
+          "title": "Agro-Processing Plant Supervisor",
+          "sectors": [
+            "Cassava, palm oil and grain processing plants",
+            "Agro-allied companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 260,000",
+            "experienced": "300,000 - 550,000"
+          },
+          "requirements": "Plant safety training is an advantage.",
+          "notes": "Supervises processing operations and production quality."
+        }
+      ],
+      "skills": [
+        "Food chemistry",
+        "Food microbiology",
+        "Food safety systems (HACCP)",
+        "Process control"
+      ],
+      "further_study": "MSc in Food Science, Food Technology or Food Safety. Certifications in HACCP and ISO 22000 are widely recognised.",
+      "advice": [
+        "Learn HACCP early. Food manufacturers and regulators use it as a baseline for hiring.",
+        "Plant visits and industrial training are essential. Ask about placements in beverage, flour and processing companies.",
+        "Pay attention to NAFDAC regulations on labelling and product registration, as they come up in interviews."
+      ]
+    },
+    {
+      "id": "sci-nutrition-dietetics",
+      "course": "Nutrition and Dietetics",
+      "department": "Nutrition and Dietetics",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Biology, Chemistry and Physics or Agricultural Science; UTME subjects Biology, Chemistry, English and Mathematics or Physics.",
+      "overview": "Nutrition and Dietetics studies how food and nutrients affect health, and how diets can be planned for individuals and communities. It leads to clinical dietetics, public health nutrition and food programme work.",
+      "career_paths": [
+        {
+          "title": "Clinical Dietitian",
+          "sectors": [
+            "Teaching and general hospitals",
+            "Specialist clinics",
+            "Private hospitals"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 200,000",
+            "experienced": "210,000 - 400,000"
+          },
+          "requirements": "Professional registration and supervised clinical training; federal hospitals use CONHESS scales.",
+          "notes": "Plans therapeutic diets for patients with conditions such as diabetes and kidney disease."
+        },
+        {
+          "title": "Public Health Nutritionist",
+          "sectors": [
+            "State ministries of health",
+            "NGOs",
+            "UNICEF and WFP programmes"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "MPH or MSc in Nutrition is valued for programme roles.",
+          "notes": "Works on malnutrition, feeding programmes and community nutrition education."
+        },
+        {
+          "title": "Food Service or Nutrition Consultant",
+          "sectors": [
+            "Catering firms",
+            "Schools and institutions",
+            "Wellness companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 250,000",
+            "experienced": "250,000 - 500,000"
+          },
+          "requirements": "Nutrition qualification and food safety certification.",
+          "notes": "Designs menus and nutrition plans for institutions and clients."
+        }
+      ],
+      "skills": [
+        "Nutritional assessment",
+        "Diet planning",
+        "Health communication",
+        "Food composition analysis"
+      ],
+      "further_study": "MSc or PhD in Nutrition, Public Health Nutrition or Dietetics. Professional dietetics registration is needed for clinical practice.",
+      "advice": [
+        "Clinical dietetics is regulated, so check registration requirements before graduating.",
+        "Learn food composition tables and nutrition assessment software. Clinical and public health roles use them daily.",
+        "Community nutrition programmes in Nigeria are a major employer, so seek placements with NGOs or state health agencies."
+      ]
+    },
+    {
+      "id": "sci-geophysics",
+      "course": "Geophysics",
+      "department": "Physics or Geology (Geophysics)",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Physics, Chemistry and Geography or Further Mathematics; UTME subjects Physics, Mathematics, Chemistry or Geography, and English.",
+      "overview": "Geophysics applies physics to study the earth's interior, using seismic, gravity, magnetic and electrical methods. It is central to oil and gas exploration, mineral prospecting and groundwater surveys.",
+      "career_paths": [
+        {
+          "title": "Exploration Geophysicist",
+          "sectors": [
+            "Oil and gas exploration companies",
+            "Seismic survey firms",
+            "NNPC"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "300,000 - 600,000",
+            "experienced": "700,000 - 1,500,000"
+          },
+          "requirements": "Seismic processing software skills; MSc in Geophysics is common for exploration roles.",
+          "notes": "Interprets seismic data to locate hydrocarbon prospects. Field and offshore work often pays more."
+        },
+        {
+          "title": "Groundwater or Environmental Geophysicist",
+          "sectors": [
+            "State water boards",
+            "Consulting firms",
+            "Development agencies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 550,000"
+          },
+          "requirements": "Electrical resistivity and GIS skills.",
+          "notes": "Surveys aquifers and subsurface conditions for water supply and construction."
+        },
+        {
+          "title": "Mineral Exploration Geophysicist",
+          "sectors": [
+            "Mining companies",
+            "Ministry of Solid Minerals Development"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 380,000",
+            "experienced": "400,000 - 800,000"
+          },
+          "requirements": "Magnetic and gravity survey experience.",
+          "notes": "Maps mineral deposits using geophysical surveys."
+        }
+      ],
+      "skills": [
+        "Seismic and gravity data processing",
+        "Programming (Python or MATLAB)",
+        "Geological interpretation",
+        "Field survey methods"
+      ],
+      "further_study": "MSc or PhD in Geophysics, Petroleum Geophysics or Hydrogeophysics.",
+      "advice": [
+        "Learn Python and seismic processing tools. Exploration employers test computing skills as well as geology.",
+        "Field survey experience is valued highly. Look for placements with survey firms or mining companies.",
+        "Oil and gas geophysics is cyclical. Build skills in groundwater and mining too, to keep options open."
+      ]
+    },
+    {
+      "id": "sci-marine-biology",
+      "course": "Marine Biology and Oceanography",
+      "department": "Marine Biology",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Biology, Chemistry and Physics or Geography; UTME subjects Biology, Chemistry, English and Mathematics or Geography.",
+      "overview": "Marine Biology studies life in seas, lagoons and estuaries, along with the physical and chemical conditions of water bodies. It supports fisheries, coastal management, pollution monitoring and marine conservation.",
+      "career_paths": [
+        {
+          "title": "Coastal or Marine Resource Officer",
+          "sectors": [
+            "Federal Ministry of Environment",
+            "Nigerian Maritime Administration and Safety Agency (NIMASA)",
+            "Coastal development projects"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "130,000 - 240,000",
+            "experienced": "260,000 - 480,000"
+          },
+          "requirements": "Civil service recruitment for government posts.",
+          "notes": "Manages coastal resources, marine habitats and pollution control."
+        },
+        {
+          "title": "Marine Pollution or Water Quality Analyst",
+          "sectors": [
+            "Oil and gas operators",
+            "Environmental consultancies",
+            "Water utilities"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "180,000 - 320,000",
+            "experienced": "350,000 - 700,000"
+          },
+          "requirements": "Water sampling and analytical chemistry skills; NEBOSH is valued by oil and gas employers.",
+          "notes": "Monitors water quality and oil spill impacts around operations."
+        },
+        {
+          "title": "Aquatic Research Scientist",
+          "sectors": [
+            "NIFFR",
+            "Universities",
+            "Marine research programmes"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "170,000 - 240,000",
+            "experienced": "285,000 - 450,000"
+          },
+          "requirements": "MSc or PhD for research leadership.",
+          "notes": "Studies marine species, fish stocks and ecosystems."
+        }
+      ],
+      "skills": [
+        "Water sampling and analysis",
+        "Species identification",
+        "Boat and field safety",
+        "Data analysis"
+      ],
+      "further_study": "MSc or PhD in Marine Biology, Oceanography, Fisheries Science or Coastal Management.",
+      "advice": [
+        "Learn boat and field safety early. Marine fieldwork requires certification and strong safety habits.",
+        "Oil spill and water quality work is well-paid in the Niger Delta. Certifications such as NEBOSH help you compete.",
+        "Build a sampling and data portfolio from your field projects to show prospective employers."
+      ]
+    },
+    {
+      "id": "sci-statistics-data-science",
+      "course": "Data Science (Science Stream)",
+      "department": "Statistics and Computing",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics and Physics or Further Mathematics; UTME subjects Mathematics, Physics or Economics, and English.",
+      "overview": "Data Science combines statistics, programming and domain knowledge to extract insight from data. Many Science graduates move into data roles, and this course gives a structured route into them.",
+      "career_paths": [
+        {
+          "title": "Data Analyst",
+          "sectors": [
+            "Banks",
+            "Telecoms companies",
+            "E-commerce businesses",
+            "Health data companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "180,000 - 350,000",
+            "experienced": "400,000 - 800,000"
+          },
+          "requirements": "SQL, Python or R, and Excel; a public portfolio of projects.",
+          "notes": "Analyses business data and builds dashboards. Fintech and telecoms pay well."
+        },
+        {
+          "title": "Machine Learning Engineer",
+          "sectors": [
+            "Tech companies",
+            "Fintech startups",
+            "AI and analytics firms"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "250,000 - 450,000",
+            "experienced": "500,000 - 1,000,000"
+          },
+          "requirements": "Strong Python and machine learning portfolio; postgraduate study helps.",
+          "notes": "Builds and deploys predictive models."
+        },
+        {
+          "title": "Business Intelligence Analyst",
+          "sectors": [
+            "Banks",
+            "Retail chains",
+            "Consulting firms"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "180,000 - 320,000",
+            "experienced": "350,000 - 650,000"
+          },
+          "requirements": "Power BI or Tableau skills.",
+          "notes": "Builds reports and dashboards that support management decisions."
+        }
+      ],
+      "skills": [
+        "Python or R",
+        "SQL",
+        "Statistics and machine learning",
+        "Data visualisation"
+      ],
+      "further_study": "MSc in Data Science, Machine Learning or Artificial Intelligence.",
+      "advice": [
+        "Publish projects on GitHub or Kaggle. Data employers hire on demonstrated work.",
+        "Learn SQL alongside Python. It is used in almost every data role in Nigeria.",
+        "Practise explaining results to non-technical people. Many data jobs depend on it."
+      ]
+    }
+  ],
+  "general_advice": [
+    "Choose a course because you are interested in it. Science degrees take sustained effort.",
+    "Your first and second years build the foundation. Strong grades in core courses help with postgraduate applications and some jobs.",
+    "Learn Excel, Python and R. They are useful across nearly all science careers.",
+    "Start a CV and online profile from your second year, listing lab skills, projects, internships and certifications.",
+    "Join professional bodies and student associations linked to your course for networking and events.",
+    "Do industrial training or internships whenever possible. Practical experience is often the deciding factor for employers.",
+    "Learn to write clearly. Reports and proposals appear in almost every science career.",
+    "Plan for NYSC early and treat your posting as part of your career development."
+  ],
+  "disclaimer": "Salary figures are indicative estimates and change over time, with the naira's exchange rate and employer pay scales both affecting them. Entry requirements, professional registration rules and recruitment processes also change. Check current details with employers, professional bodies and regulators before making decisions."
+}

@@ -1,0 +1,332 @@
+{
+  "faculty": "Faculty of Arts",
+  "country": "Nigeria",
+  "version": "2.1",
+  "currency": "NGN",
+  "salary_note": "Salary figures are indicative 2026 estimates in Naira per month. Arts careers have less published pay data than professional fields, so many ranges are estimates from similar roles. Teaching and civil service pay follows state and federal scales. Freelance and creative work varies widely. Verify before publishing to students.",
+  "general_entry_requirements": "Five O'Level credits including English Language and Mathematics, plus UTME (JAMB) score and the university's post-UTME screening. Arts programmes usually also value Literature in English, Government, History or a foreign language.",
+  "national_service": "Graduates under 30 are required to complete the NYSC programme, usually one year after graduation.",
+  "intro": "Arts graduates in Nigeria work in media, publishing, education, government, diplomacy, public relations, heritage, translation and the creative industries. The faculty builds strong skills in writing, critical thinking, communication and understanding of people and cultures, which employers across many sectors value. This guide sets out each course, its duration and entry requirements, career paths with indicative salaries, professional requirements, further study and advice.",
+  "courses": [
+    {
+      "id": "arts-english",
+      "course": "English Language and Literature",
+      "department": "English",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English Language, Literature in English and Mathematics or Government; UTME subjects typically include English, Literature in English, Government and any arts subject.",
+      "overview": "English covers language structure, literary analysis, creative writing, and the history and cultural context of English-language texts. It develops reading, writing and argument skills that transfer to many professions.",
+      "career_paths": [
+        {
+          "title": "Secondary School English Teacher",
+          "sectors": [
+            "Public and private secondary schools",
+            "Colleges of education"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "70,000 - 130,000",
+            "experienced": "130,000 - 250,000"
+          },
+          "requirements": "PGDE or B.Ed and TRCN registration.",
+          "notes": "Public school pay follows state SUBEB or federal scales."
+        },
+        {
+          "title": "Editor or Proofreader",
+          "sectors": [
+            "Publishing houses",
+            "Newspapers and magazines",
+            "Academic journals"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "130,000 - 250,000",
+            "experienced": "250,000 - 450,000"
+          },
+          "requirements": "Strong editing portfolio; style guide knowledge (such as APA or MLA).",
+          "notes": "Reviews, corrects and prepares written material for publication."
+        },
+        {
+          "title": "Content Writer or Copywriter",
+          "sectors": [
+            "Advertising agencies",
+            "Digital media companies",
+            "Corporate communications departments"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "100,000 - 250,000",
+            "experienced": "250,000 - 500,000"
+          },
+          "requirements": "Writing portfolio; SEO and content management system skills are an advantage.",
+          "notes": "Writes articles, web content, scripts and marketing copy. Freelance rates vary widely."
+        },
+        {
+          "title": "Translator or Interpreter",
+          "sectors": [
+            "Government agencies",
+            "International organisations",
+            "Courts and legal firms"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "140,000 - 300,000",
+            "experienced": "300,000 - 500,000"
+          },
+          "requirements": "Certification in translation or a second language strengthens your profile.",
+          "notes": "Professional translation often requires additional language certification. Freelance work is common."
+        }
+      ],
+      "skills": [
+        "Academic and creative writing",
+        "Editing",
+        "Critical reading",
+        "Research and referencing"
+      ],
+      "further_study": "MA or MSc in English, Applied Linguistics, Creative Writing or Translation Studies. PhD for lecturing and research.",
+      "advice": [
+        "Build a portfolio of your writing, including essays, articles, blog posts or short creative pieces. Writing jobs are won on samples.",
+        "Learn basic digital skills such as content management systems, simple design tools and social media analytics.",
+        "Improve your writing for different audiences. Clear, plain English is valued more than complicated language."
+      ]
+    },
+    {
+      "id": "arts-history",
+      "course": "History and International Studies",
+      "department": "History",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English Language, History or Government, and Mathematics; UTME subjects typically include History or Government, English, and Literature in English or Economics.",
+      "overview": "History studies the past through documents, artefacts and interpretation. Students learn research methods, source analysis and historical argument, which apply to heritage, archives, research and public policy.",
+      "career_paths": [
+        {
+          "title": "Archivist or Records Officer",
+          "sectors": [
+            "National Archives",
+            "State archives",
+            "Corporate records departments",
+            "Universities"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "100,000 - 200,000",
+            "experienced": "200,000 - 400,000"
+          },
+          "requirements": "Civil service recruitment for government posts; records management training is an advantage.",
+          "notes": "Manages, preserves and provides access to historical records."
+        },
+        {
+          "title": "Museum or Heritage Officer",
+          "sectors": [
+            "National Commission for Museums and Monuments (NCMM)",
+            "State museums",
+            "Heritage organisations"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "100,000 - 200,000",
+            "experienced": "200,000 - 400,000"
+          },
+          "requirements": "Museum studies or heritage management training is an advantage.",
+          "notes": "Curates exhibitions, manages collections and supports heritage projects."
+        },
+        {
+          "title": "Research Officer or Policy Analyst",
+          "sectors": [
+            "Think tanks",
+            "Government ministries",
+            "Development NGOs"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "Research and report writing skills; MSc preferred for senior roles.",
+          "notes": "Researches background and context for policy and programme decisions."
+        },
+        {
+          "title": "Secondary School History or Social Studies Teacher",
+          "sectors": [
+            "Public and private secondary schools"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "70,000 - 130,000",
+            "experienced": "130,000 - 250,000"
+          },
+          "requirements": "PGDE or B.Ed and TRCN registration.",
+          "notes": "Public school pay follows state SUBEB or federal scales."
+        }
+      ],
+      "skills": [
+        "Archival research",
+        "Source analysis",
+        "Academic writing",
+        "Presentation skills"
+      ],
+      "further_study": "MA or MSc in History, Archival Studies, Museum Studies or International Relations. PhD for academic careers.",
+      "advice": [
+        "Learn to use archives and digital research databases. Research and heritage jobs depend on finding and evaluating sources.",
+        "Volunteer at a museum, archive or heritage organisation to build experience and contacts.",
+        "Combine history with another skill, such as digital tools, data or languages, to widen your options."
+      ]
+    },
+    {
+      "id": "arts-mass-communication",
+      "course": "Mass Communication",
+      "department": "Mass Communication",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English Language, Mathematics and Government or Literature in English; UTME subjects typically include English, Government or Literature, and Economics or any arts subject.",
+      "overview": "Mass Communication covers journalism, broadcasting, public relations, advertising and digital media. It trains students to produce, manage and analyse media content for audiences across print, radio, television and online platforms.",
+      "career_paths": [
+        {
+          "title": "Journalist or Reporter",
+          "sectors": [
+            "Newspapers and magazines",
+            "Online news platforms",
+            "Radio and television stations"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "80,000 - 150,000",
+            "experienced": "180,000 - 400,000"
+          },
+          "requirements": "Membership of the Nigerian Union of Journalists (NUJ) is common for practising journalists.",
+          "notes": "Pay varies widely by outlet. Senior broadcast and foreign correspondent roles pay the most."
+        },
+        {
+          "title": "Public Relations Officer",
+          "sectors": [
+            "Corporate organisations",
+            "Government ministries and agencies",
+            "PR agencies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 300,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "PR campaign experience; professional certification is an advantage.",
+          "notes": "Manages an organisation's public image, media relations and communication campaigns."
+        },
+        {
+          "title": "Broadcast Producer or Presenter",
+          "sectors": [
+            "Radio and television stations",
+            "Production houses",
+            "Streaming and digital platforms"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "100,000 - 200,000",
+            "experienced": "250,000 - 500,000"
+          },
+          "requirements": "Production portfolio; broadcasting is regulated by the National Broadcasting Commission (NBC).",
+          "notes": "Plans, produces and presents programmes."
+        },
+        {
+          "title": "Digital Content or Social Media Manager",
+          "sectors": [
+            "Brands and companies",
+            "Media houses",
+            "Startups and creators' agencies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 250,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "Analytics skills and a portfolio of published content.",
+          "notes": "Plans and manages online content and audience engagement."
+        }
+      ],
+      "skills": [
+        "News writing and reporting",
+        "Video and audio production",
+        "Social media tools",
+        "Interviewing"
+      ],
+      "further_study": "MSc in Mass Communication, Journalism, Public Relations or Digital Media. Professional certifications in PR or journalism are useful.",
+      "advice": [
+        "Build a portfolio of published articles, videos, podcasts or social media work. Media employers hire on evidence of what you can produce.",
+        "Learn video editing and basic data journalism skills. Most media jobs now expect multimedia capabilities.",
+        "Practise ethical reporting and fact checking from the start. Credibility is essential in journalism and PR."
+      ]
+    },
+    {
+      "id": "arts-french",
+      "course": "French Language and Literature",
+      "department": "Modern Languages",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English Language, Mathematics and French (or a willingness to study it); UTME subjects typically include French or Literature in English, English, and Government or Economics.",
+      "overview": "French covers language, literature, translation and culture of French-speaking countries. Graduates with French are valued in diplomacy, education, translation, tourism and international business.",
+      "career_paths": [
+        {
+          "title": "French Teacher",
+          "sectors": [
+            "Secondary schools",
+            "Colleges of education",
+            "Language centres"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "70,000 - 130,000",
+            "experienced": "130,000 - 250,000"
+          },
+          "requirements": "PGDE or B.Ed and TRCN registration.",
+          "notes": "Language centres and private schools may pay differently from public schools."
+        },
+        {
+          "title": "Translator or Interpreter",
+          "sectors": [
+            "International organisations",
+            "Embassies and consulates",
+            "Translation agencies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "140,000 - 300,000",
+            "experienced": "300,000 - 500,000"
+          },
+          "requirements": "DELF or DALF certification and translation training are valued.",
+          "notes": "Freelance interpretation rates vary by assignment."
+        },
+        {
+          "title": "Foreign Service or Diplomatic Officer",
+          "sectors": [
+            "Federal Ministry of Foreign Affairs",
+            "International organisations"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 400,000",
+            "experienced": "400,000 - 800,000"
+          },
+          "requirements": "Competitive federal recruitment and training; French is useful for postings in francophone countries.",
+          "notes": "Postings abroad usually include allowances, so total pay can be higher than the base figures."
+        },
+        {
+          "title": "Tourism or International Business Officer",
+          "sectors": [
+            "Hospitality and tourism firms",
+            "Trading companies with francophone links",
+            "Airlines"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 250,000",
+            "experienced": "250,000 - 500,000"
+          },
+          "requirements": "Customer service experience; French proficiency is a major advantage.",
+          "notes": "Uses language skills in customer service, sales and cross-border relations."
+        }
+      ],
+      "skills": [
+        "Spoken and written French",
+        "Translation",
+        "Intercultural communication",
+        "Literary analysis"
+      ],
+      "further_study": "MA in French, Translation Studies or Applied Linguistics. DELF or DALF certificates are internationally recognised.",
+      "advice": [
+        "Work towards a recognised French proficiency certificate, such as DELF or DALF. Employers take these as evidence of real ability.",
+        "Spend time in a French-speaking environment if you can, through exchange programmes, language centres or online practice.",
+        "Combine French with a second skill, such as translation technology, business or digital communication."
+      ]
+    }
+  ],
+  "general_advice": [
+    "Arts graduates are valued for communication and critical thinking. Show these through the work you produce, not only through your grades.",
+    "Build a portfolio early. Writing samples, presentations, recordings and published pieces are often more persuasive than a CV alone.",
+    "Learn at least one digital tool relevant to your field, such as content management systems, design software or data tools.",
+    "Gain experience through internships with media houses, museums, publishers and government offices.",
+    "Read widely across genres and sources. It strengthens your writing and your understanding of current affairs.",
+    "Join professional associations and student societies for networking, competitions and mentorship.",
+    "If you want to teach, plan for TRCN registration and consider a second subject to improve your employability.",
+    "Plan for NYSC early and treat your posting as part of your career development."
+  ],
+  "disclaimer": "Salary figures are indicative estimates and change over time. Teaching and civil service pay follow published state and federal scales, and private media, PR and freelance rates vary widely. Recruitment processes and professional registration rules also change. Check current requirements with the relevant employers, professional bodies and regulators before making decisions."
+}

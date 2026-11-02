@@ -1,0 +1,335 @@
+{
+  "faculty": "Faculty of Agriculture",
+  "country": "Nigeria",
+  "version": "2.1",
+  "currency": "NGN",
+  "salary_note": "Salary figures are indicative 2026 estimates in Naira per month. Government agricultural posts follow federal and state scales, while agribusiness, NGO and donor-funded roles vary widely. Many agriculture job titles have little published pay data, so some ranges are estimates from similar roles. Verify before publishing to students.",
+  "general_entry_requirements": "Five O'Level credits including English Language, Mathematics, Biology or Agricultural Science, and Chemistry; UTME subjects typically include Biology, Chemistry or Agricultural Science, and English.",
+  "national_service": "Graduates under 30 are required to complete the NYSC programme, usually one year after graduation.",
+  "intro": "Agriculture graduates in Nigeria work in farming, agribusiness, food processing, research, extension services, government and development programmes. Agriculture is central to food security, employment and export growth, so graduates with practical skills are in steady demand. This guide sets out each course, its duration and entry requirements, career paths with indicative salaries, professional requirements, further study and advice.",
+  "courses": [
+    {
+      "id": "agri-crop-science",
+      "course": "Crop Science (Agronomy)",
+      "department": "Crop Production",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Biology and Chemistry, plus Agricultural Science or Physics; UTME subjects Biology, Chemistry, English and Agricultural Science or Mathematics.",
+      "overview": "Crop Science studies how crops are grown, managed and improved. It covers soil fertility, crop physiology, pest and disease management, seed production and sustainable farming systems.",
+      "career_paths": [
+        {
+          "title": "Agronomist",
+          "sectors": [
+            "Commercial farms",
+            "Seed and agrochemical companies",
+            "Agricultural development projects"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "100,000 - 180,000",
+            "experienced": "180,000 - 600,000"
+          },
+          "requirements": "Agricultural certifications and field experience are valued.",
+          "notes": "Advises farmers on planting, fertiliser use, pest control and yield improvement. Senior agronomy managers at large companies pay the most."
+        },
+        {
+          "title": "Agricultural Extension Officer",
+          "sectors": [
+            "State Agricultural Development Programmes (ADPs)",
+            "Federal Ministry of Agriculture and Food Security",
+            "NGOs"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "90,000 - 160,000",
+            "experienced": "160,000 - 320,000"
+          },
+          "requirements": "Civil service or ADP recruitment; for government posts, a professional certificate may be required.",
+          "notes": "Transfers improved farming methods to farmers in the field. Donor-funded project posts can pay more."
+        },
+        {
+          "title": "Seed Production or Quality Officer",
+          "sectors": [
+            "National Seed Service",
+            "Seed companies",
+            "Research institutes"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 200,000",
+            "experienced": "250,000 - 400,000"
+          },
+          "requirements": "Seed certification training is an advantage.",
+          "notes": "Oversees seed multiplication, certification and quality control."
+        },
+        {
+          "title": "Research Officer",
+          "sectors": [
+            "IITA",
+            "National agricultural research institutes",
+            "Universities"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "170,000 - 220,000",
+            "experienced": "240,000 - 400,000"
+          },
+          "requirements": "MSc or PhD for senior research roles.",
+          "notes": "Conducts field trials and studies on crop varieties and farming systems. Research institute pay follows federal scales."
+        }
+      ],
+      "skills": [
+        "Soil and plant nutrition",
+        "Pest and disease identification",
+        "Field trial design",
+        "Farm record keeping"
+      ],
+      "further_study": "MSc or PhD in Crop Science, Plant Breeding, Soil Science or Agronomy.",
+      "advice": [
+        "Spend time on real farms during your industrial training. Agricultural employers value hands-on experience above classroom knowledge.",
+        "Learn basic GIS and farm record keeping software. Modern farms and development projects use them to track yields and inputs.",
+        "Consider a short course in seed certification or agrochemical safety, as both are in demand."
+      ]
+    },
+    {
+      "id": "agri-animal-science",
+      "course": "Animal Science",
+      "department": "Animal Science",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Biology and Chemistry, plus Agricultural Science or Physics; UTME subjects Biology, Chemistry, English and Agricultural Science or Mathematics.",
+      "overview": "Animal Science covers the breeding, nutrition, health and management of livestock such as poultry, cattle, goats, sheep and pigs. It is central to meat, egg and dairy production in Nigeria.",
+      "career_paths": [
+        {
+          "title": "Livestock Production Manager",
+          "sectors": [
+            "Poultry farms",
+            "Commercial livestock farms",
+            "Feed mills"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 300,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "Practical farm experience; animal health and biosecurity knowledge.",
+          "notes": "Manages breeding, feeding, housing and productivity on farms. Managers of large commercial farms earn the most."
+        },
+        {
+          "title": "Animal Nutritionist",
+          "sectors": [
+            "Feed manufacturers",
+            "Poultry and livestock companies",
+            "Research institutes"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "Feed formulation software skills; MSc advantageous for senior roles.",
+          "notes": "Formulates feed rations to improve animal health and growth."
+        },
+        {
+          "title": "Livestock Extension or Development Officer",
+          "sectors": [
+            "State livestock departments",
+            "Development NGOs",
+            "Federal Ministry of Livestock Development"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "90,000 - 160,000",
+            "experienced": "160,000 - 320,000"
+          },
+          "requirements": "Civil service or project recruitment.",
+          "notes": "Supports smallholder livestock farmers with training and inputs."
+        },
+        {
+          "title": "Animal Breeding or Genetics Specialist",
+          "sectors": [
+            "Breeding centres",
+            "Research institutes",
+            "Genetics companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 250,000",
+            "experienced": "300,000 - 500,000"
+          },
+          "requirements": "MSc in Animal Breeding or Genetics is usually expected.",
+          "notes": "Works on improved breeds and performance recording."
+        }
+      ],
+      "skills": [
+        "Livestock husbandry",
+        "Feed formulation",
+        "Animal health basics",
+        "Farm data recording"
+      ],
+      "further_study": "MSc or PhD in Animal Nutrition, Animal Breeding or Livestock Production. Veterinary medicine is a separate degree, registered with the Veterinary Council of Nigeria.",
+      "advice": [
+        "Learn feed formulation and farm record keeping. Feed and livestock businesses hire people who can control costs.",
+        "Disease prevention is a major part of livestock work. Learn biosecurity and vaccination schedules during your training.",
+        "Check the difference between animal science and veterinary medicine early, as they lead to different careers and licensing."
+      ]
+    },
+    {
+      "id": "agri-agricultural-economics",
+      "course": "Agricultural Economics and Extension",
+      "department": "Agricultural Economics",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Economics and one of Agricultural Science, Biology or Commerce; UTME subjects typically include Economics, Mathematics, Agricultural Science or Biology, and English.",
+      "overview": "This course applies economic principles to farming, markets, food supply and rural development. It also covers agricultural extension, which connects research with farmers, and agribusiness management.",
+      "career_paths": [
+        {
+          "title": "Agribusiness Manager",
+          "sectors": [
+            "Agro-allied companies",
+            "Commodity trading firms",
+            "Food processing companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 300,000",
+            "experienced": "400,000 - 800,000"
+          },
+          "requirements": "Commercial and procurement experience; business management training is an advantage.",
+          "notes": "Manages procurement, sales and operations for agricultural businesses."
+        },
+        {
+          "title": "Agricultural Policy Analyst",
+          "sectors": [
+            "Federal and state ministries of agriculture",
+            "Development agencies",
+            "Think tanks"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "170,000 - 240,000",
+            "experienced": "285,000 - 600,000"
+          },
+          "requirements": "Civil service or donor-funded recruitment; statistical software skills.",
+          "notes": "Analyses food prices, farm incomes and the effects of agricultural policies."
+        },
+        {
+          "title": "Agricultural Finance or Credit Officer",
+          "sectors": [
+            "Bank of Agriculture",
+            "Development finance institutions",
+            "Microfinance banks"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 350,000",
+            "experienced": "400,000 - 650,000"
+          },
+          "requirements": "Credit analysis skills; CIBN certification is an advantage.",
+          "notes": "Assesses agricultural loans and supports farmers' access to finance."
+        },
+        {
+          "title": "Value Chain or Market Development Officer",
+          "sectors": [
+            "NGOs",
+            "International development programmes",
+            "Cooperatives"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 250,000",
+            "experienced": "250,000 - 450,000"
+          },
+          "requirements": "Field experience with farmers and markets; project reporting skills.",
+          "notes": "Improves links between farmers, processors and markets."
+        }
+      ],
+      "skills": [
+        "Farm budgeting",
+        "Market analysis",
+        "Excel and statistical software",
+        "Community engagement"
+      ],
+      "further_study": "MSc in Agricultural Economics, Agribusiness Management or Development Economics.",
+      "advice": [
+        "Learn Excel and basic statistics. Farm budgeting and market analysis roles depend on them.",
+        "Visit farmers and markets during your studies. Understanding how produce moves from farm to market strengthens interviews.",
+        "Follow agricultural trade and food price news, as they shape hiring in agribusiness and government."
+      ]
+    },
+    {
+      "id": "agri-fisheries-aquaculture",
+      "course": "Fisheries and Aquaculture",
+      "department": "Fisheries and Aquaculture",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Biology and Chemistry, plus Agricultural Science or Physics; UTME subjects Biology, Chemistry, English and Agricultural Science or Mathematics.",
+      "overview": "Fisheries and Aquaculture covers the biology, management and farming of fish and other aquatic organisms, including fish ponds, hatcheries, water quality and fish processing.",
+      "career_paths": [
+        {
+          "title": "Aquaculture Farm Manager",
+          "sectors": [
+            "Commercial fish farms",
+            "Hatcheries",
+            "Aquaculture projects"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 300,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "Practical pond and hatchery experience.",
+          "notes": "Manages stocking, feeding, water quality and harvesting."
+        },
+        {
+          "title": "Fisheries Officer",
+          "sectors": [
+            "State fisheries departments",
+            "Federal Ministry of Agriculture and Food Security",
+            "National Inland Waterways Authority"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 220,000",
+            "experienced": "250,000 - 450,000"
+          },
+          "requirements": "Civil service recruitment.",
+          "notes": "Manages fish stocks, licences and fishing regulations."
+        },
+        {
+          "title": "Fish Processing or Quality Officer",
+          "sectors": [
+            "Fish processing companies",
+            "Food manufacturers",
+            "Export firms"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 500,000"
+          },
+          "requirements": "Food safety and hygiene certification is an advantage.",
+          "notes": "Controls hygiene, quality and processing standards."
+        },
+        {
+          "title": "Fisheries Research Scientist",
+          "sectors": [
+            "National Institute for Freshwater Fisheries Research (NIFFR)",
+            "Universities",
+            "Research institutes"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "170,000 - 240,000",
+            "experienced": "285,000 - 450,000"
+          },
+          "requirements": "MSc or PhD for senior research roles.",
+          "notes": "Studies fish biology, breeding and pond management. Research institute pay follows federal scales."
+        }
+      ],
+      "skills": [
+        "Water quality testing",
+        "Fish health and feeding",
+        "Pond management",
+        "Record keeping"
+      ],
+      "further_study": "MSc or PhD in Fisheries Management, Aquaculture or Aquatic Biology.",
+      "advice": [
+        "Water quality is the foundation of aquaculture. Learn to test and manage water parameters thoroughly.",
+        "Build practical skills in pond construction and hatchery work. Many aquaculture jobs are hands-on.",
+        "Consider training in fish processing and hygiene standards, as these open jobs in processing and export."
+      ]
+    }
+  ],
+  "general_advice": [
+    "Practical experience matters most in agriculture. Use industrial training, farm placements and your own small farm projects to build skills.",
+    "Learn record keeping and basic data tools. Farms and agribusinesses increasingly use them to plan and report.",
+    "Consider starting a small farm or agribusiness during your studies. It teaches cost control, marketing and risk management.",
+    "Join professional bodies such as the Agricultural Society of Nigeria for networking, events and job information.",
+    "Learn about climate, soil and water management, as these issues are shaping agricultural jobs and funding.",
+    "Build communication skills, since extension and development roles depend on working well with farmers and communities.",
+    "If you want government or research work, prepare early for recruitment processes and postgraduate study.",
+    "Plan for NYSC early and treat your posting as part of your career development."
+  ],
+  "disclaimer": "Salary figures are indicative estimates and change over time. Government agricultural pay follows federal and state scales, and private agribusiness and donor-funded rates vary widely. Recruitment processes, qualifications and professional rules also change. Check current requirements with the relevant ministries, research institutes, professional bodies and employers before making decisions."
+}

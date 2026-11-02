@@ -1,0 +1,805 @@
+{
+  "faculty": "Faculty of Engineering",
+  "country": "Nigeria",
+  "version": "2.1",
+  "currency": "NGN",
+  "salary_note": "Salary figures are indicative 2026 estimates in Naira per month. Sources for Nigerian engineering pay disagree widely, sometimes by a factor of three or more, so treat these ranges as rough guides. They vary by employer, sector, city and experience. Verify before publishing to students.",
+  "general_entry_requirements": "Five O'Level credits including English Language, Mathematics, Physics and Chemistry, plus UTME (JAMB) score and the university's post-UTME screening.",
+  "national_service": "Graduates under 30 are required to complete the NYSC programme, usually one year after graduation.",
+  "intro": "Engineering graduates in Nigeria work in construction, power, oil and gas, manufacturing, telecoms, water and technology. Most engineering careers require registration with COREN (Council for the Regulation of Engineering in Nigeria) after graduation. This guide sets out each course, its duration and entry requirements, career paths with indicative salaries, registration needs, further study and advice.",
+  "courses": [
+    {
+      "id": "eng-civil",
+      "course": "Civil Engineering",
+      "department": "Civil Engineering",
+      "duration_years": 5,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Physics and Chemistry; UTME subjects Mathematics, Physics, Chemistry and English.",
+      "overview": "Civil Engineering covers the design and construction of roads, bridges, buildings, dams, water supply and drainage systems. It is one of the largest engineering fields in Nigeria.",
+      "career_paths": [
+        {
+          "title": "Structural Engineer",
+          "sectors": [
+            "Consulting engineering firms",
+            "Construction companies",
+            "Property developers"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 250,000",
+            "experienced": "350,000 - 700,000"
+          },
+          "requirements": "COREN registration; AutoCAD and structural analysis software (STAAD or ETABS).",
+          "notes": "Designs load-bearing parts of buildings and bridges. Smaller contractors often pay at the lower end of the range."
+        },
+        {
+          "title": "Highway or Transport Engineer",
+          "sectors": [
+            "Federal Ministry of Works",
+            "State ministries of works",
+            "Road construction firms"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 250,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "COREN registration; government entry through civil service recruitment.",
+          "notes": "Plans, designs and supervises road and rail projects."
+        },
+        {
+          "title": "Site or Project Engineer",
+          "sectors": [
+            "Construction firms",
+            "Oil and gas infrastructure projects"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 300,000",
+            "experienced": "400,000 - 800,000"
+          },
+          "requirements": "COREN registration; site safety training.",
+          "notes": "Manages day-to-day site work, quality and timelines. Multinational projects pay more."
+        }
+      ],
+      "skills": [
+        "AutoCAD and structural analysis software",
+        "Site supervision",
+        "Surveying basics",
+        "Report writing"
+      ],
+      "further_study": "MSc in Structural Engineering, Geotechnics, Transport Engineering or Water Resources.",
+      "advice": [
+        "Register with COREN as early as your eligibility allows. Many employers ask for it at interview.",
+        "Learn AutoCAD and a structural analysis package. Employers test these skills directly.",
+        "Industrial training on an active construction site gives knowledge that lectures cannot."
+      ]
+    },
+    {
+      "id": "eng-mechanical",
+      "course": "Mechanical Engineering",
+      "department": "Mechanical Engineering",
+      "duration_years": 5,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Physics and Chemistry or Further Mathematics; UTME subjects Mathematics, Physics, Chemistry and English.",
+      "overview": "Mechanical Engineering covers the design, operation and maintenance of machines, engines, heating and cooling systems, and manufacturing processes.",
+      "career_paths": [
+        {
+          "title": "Design Engineer",
+          "sectors": [
+            "Automotive assembly plants",
+            "Manufacturing firms",
+            "Equipment suppliers"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "350,000 - 750,000"
+          },
+          "requirements": "COREN registration; SolidWorks or AutoCAD proficiency.",
+          "notes": "Designs parts and machines using CAD software."
+        },
+        {
+          "title": "Maintenance or Plant Engineer",
+          "sectors": [
+            "Breweries",
+            "Cement factories",
+            "Food processing plants",
+            "Power stations"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 250,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "COREN registration; preventive maintenance and workshop skills.",
+          "notes": "Keeps production equipment running and plans repairs."
+        },
+        {
+          "title": "Oil and Gas Mechanical Engineer",
+          "sectors": [
+            "Oil and gas operators",
+            "Oilfield service companies",
+            "Refineries"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "300,000 - 600,000",
+            "experienced": "600,000 - 1,200,000"
+          },
+          "requirements": "COREN registration; NEBOSH or similar safety certification.",
+          "notes": "Works on pumps, compressors, pipelines and process equipment. Sector pay is generally higher."
+        }
+      ],
+      "skills": [
+        "SolidWorks or AutoCAD",
+        "Thermodynamics and fluid mechanics",
+        "Workshop and machining skills",
+        "Preventive maintenance"
+      ],
+      "further_study": "MSc in Mechanical Design, Energy Systems or Manufacturing Engineering.",
+      "advice": [
+        "Learn SolidWorks or a similar CAD tool well. It is one of the most requested skills for design roles.",
+        "Spend extra time in the workshop and learn to read engineering drawings confidently.",
+        "NEBOSH certification helps you compete for oil and gas jobs, which pay the most."
+      ]
+    },
+    {
+      "id": "eng-electrical-electronic",
+      "course": "Electrical and Electronic Engineering",
+      "department": "Electrical and Electronic Engineering",
+      "duration_years": 5,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Physics and Chemistry or Further Mathematics; UTME subjects Mathematics, Physics, Chemistry and English.",
+      "overview": "This course covers power generation and distribution, electronics, control systems, telecommunications and automation. It is central to Nigeria's power sector and the telecoms industry.",
+      "career_paths": [
+        {
+          "title": "Power Systems Engineer",
+          "sectors": [
+            "Power distribution companies (DisCos)",
+            "Generation companies (GenCos)",
+            "Transmission Company of Nigeria"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "350,000 - 750,000"
+          },
+          "requirements": "COREN registration; high-voltage safety training.",
+          "notes": "Plans and maintains the electricity network."
+        },
+        {
+          "title": "Telecoms Engineer",
+          "sectors": [
+            "MTN, Airtel, Glo and 9mobile",
+            "Tower infrastructure companies",
+            "ISPs"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "180,000 - 350,000",
+            "experienced": "400,000 - 800,000"
+          },
+          "requirements": "Vendor certifications such as Huawei, Cisco or Ericsson are valued.",
+          "notes": "Installs, optimises and maintains network infrastructure."
+        },
+        {
+          "title": "Control and Instrumentation Engineer",
+          "sectors": [
+            "Oil and gas plants",
+            "Manufacturing firms",
+            "Water treatment facilities"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 350,000",
+            "experienced": "450,000 - 900,000"
+          },
+          "requirements": "COREN registration; PLC and SCADA skills.",
+          "notes": "Designs and maintains automated control systems and sensors."
+        },
+        {
+          "title": "Renewable Energy Engineer",
+          "sectors": [
+            "Solar energy companies",
+            "Mini-grid developers",
+            "Development projects"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "Solar installation certification adds value.",
+          "notes": "Designs and installs solar and hybrid power systems. A fast-growing field."
+        }
+      ],
+      "skills": [
+        "Circuit design and simulation",
+        "PLC programming",
+        "Power system analysis",
+        "Safety procedures for high-voltage work"
+      ],
+      "further_study": "MSc in Power Systems, Telecommunications or Control Engineering.",
+      "advice": [
+        "Power sector jobs require COREN registration and high-voltage safety training. Plan for both.",
+        "Learn PLC programming and simulation tools. Automation skills are in high demand.",
+        "A solar installation certification can open jobs quickly alongside your degree."
+      ]
+    },
+    {
+      "id": "eng-chemical",
+      "course": "Chemical Engineering",
+      "department": "Chemical Engineering",
+      "duration_years": 5,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Physics and Chemistry; UTME subjects Mathematics, Chemistry, Physics and English.",
+      "overview": "Chemical Engineering applies chemistry, physics and mathematics to design and run large-scale processes that change raw materials into fuels, chemicals, food and medicines.",
+      "career_paths": [
+        {
+          "title": "Process Engineer",
+          "sectors": [
+            "Refineries",
+            "Petrochemical plants",
+            "Fertiliser factories"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 300,000",
+            "experienced": "400,000 - 800,000"
+          },
+          "requirements": "COREN registration; Aspen HYSYS or similar simulation skills.",
+          "notes": "Designs and optimises chemical process plants."
+        },
+        {
+          "title": "Petroleum or Gas Processing Engineer",
+          "sectors": [
+            "NNPC and subsidiaries",
+            "Oil and gas operators",
+            "LNG companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "300,000 - 700,000",
+            "experienced": "600,000 - 1,200,000"
+          },
+          "requirements": "COREN registration; process safety certification.",
+          "notes": "Runs and improves gas and oil processing facilities."
+        },
+        {
+          "title": "Water and Wastewater Treatment Engineer",
+          "sectors": [
+            "State water corporations",
+            "Industrial plants",
+            "Consulting firms"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 250,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "COREN registration.",
+          "notes": "Designs and runs treatment plants for water and effluent."
+        }
+      ],
+      "skills": [
+        "Process simulation (Aspen HYSYS or similar)",
+        "Heat and mass transfer",
+        "Plant safety",
+        "Technical report writing"
+      ],
+      "further_study": "MSc or PhD in Process Engineering, Petroleum Engineering or Environmental Engineering.",
+      "advice": [
+        "Learn Aspen HYSYS or similar tools during your studies. Oil and gas employers use them.",
+        "Consider a process safety short course. It helps in refinery and petrochemical jobs.",
+        "Industrial placements in refineries or breweries often lead directly to job offers."
+      ]
+    },
+    {
+      "id": "eng-petroleum",
+      "course": "Petroleum Engineering",
+      "department": "Petroleum Engineering",
+      "duration_years": 5,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Physics and Chemistry; UTME subjects Mathematics, Physics, Chemistry and English.",
+      "overview": "Petroleum Engineering focuses on finding, extracting and producing oil and gas safely and efficiently, from reservoir analysis to well drilling and production.",
+      "career_paths": [
+        {
+          "title": "Drilling Engineer",
+          "sectors": [
+            "Drilling contractors",
+            "Oil and gas operators",
+            "Oilfield service companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "400,000 - 800,000",
+            "experienced": "900,000 - 2,000,000"
+          },
+          "requirements": "COREN registration; well control certification.",
+          "notes": "Plans and supervises well drilling operations. Offshore and rotational roles are common and pay more."
+        },
+        {
+          "title": "Reservoir Engineer",
+          "sectors": [
+            "Oil and gas producers",
+            "NNPC",
+            "Consulting firms"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "350,000 - 700,000",
+            "experienced": "800,000 - 1,500,000"
+          },
+          "requirements": "COREN registration; reservoir simulation software such as Petrel or Eclipse.",
+          "notes": "Estimates reserves and plans how to recover oil and gas."
+        },
+        {
+          "title": "Production Engineer",
+          "sectors": [
+            "Shell, Chevron, TotalEnergies and other operators",
+            "Indigenous Nigerian oil companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "350,000 - 800,000",
+            "experienced": "800,000 - 1,500,000"
+          },
+          "requirements": "COREN registration; NEBOSH or safety certification.",
+          "notes": "Manages the flow of oil and gas from wells to processing facilities."
+        }
+      ],
+      "skills": [
+        "Reservoir simulation software",
+        "Drilling fluid and well design",
+        "Economic evaluation",
+        "Safety and risk management"
+      ],
+      "further_study": "MSc or PhD in Petroleum Engineering or Reservoir Engineering. Overseas study is common for specialist roles.",
+      "advice": [
+        "The oil sector is competitive and values field experience. Prioritise industrial training with an operator or service company.",
+        "Learn reservoir modelling software. It is one of the most useful skills for technical roles.",
+        "Follow oil price and Nigerian oil policy news, as they affect project decisions and hiring."
+      ]
+    },
+    {
+      "id": "eng-computer",
+      "course": "Computer Engineering",
+      "department": "Computer Engineering",
+      "duration_years": 5,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Physics and Chemistry or Further Mathematics; UTME subjects Mathematics, Physics, Chemistry or Further Mathematics, and English.",
+      "overview": "Computer Engineering combines electronics and software. It covers embedded systems, hardware design, networking and the interface between hardware and programs.",
+      "career_paths": [
+        {
+          "title": "Embedded Systems Engineer",
+          "sectors": [
+            "Electronics manufacturers",
+            "Automotive and industrial firms",
+            "Startups building devices"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 350,000",
+            "experienced": "450,000 - 900,000"
+          },
+          "requirements": "C and C++ and microcontroller skills; portfolio of hardware projects.",
+          "notes": "Writes software for microcontrollers and devices."
+        },
+        {
+          "title": "Network and Systems Engineer",
+          "sectors": [
+            "Telecoms operators",
+            "Banks",
+            "Corporate IT departments"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 350,000",
+            "experienced": "400,000 - 750,000"
+          },
+          "requirements": "CCNA or equivalent certification.",
+          "notes": "Designs and maintains computer and communication networks."
+        },
+        {
+          "title": "Software Developer",
+          "sectors": [
+            "Fintech companies",
+            "Software houses",
+            "Tech startups"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "250,000 - 400,000",
+            "experienced": "500,000 - 1,000,000"
+          },
+          "requirements": "Strong portfolio and technical interview skills.",
+          "notes": "Builds applications and systems."
+        }
+      ],
+      "skills": [
+        "C and C++ programming",
+        "Microcontroller programming (Arduino or STM32)",
+        "Digital logic design",
+        "Networking fundamentals"
+      ],
+      "further_study": "MSc in Embedded Systems, Computer Networks or Artificial Intelligence.",
+      "advice": [
+        "Build hardware projects with microcontrollers. Physical projects you can show are a strong advantage in interviews.",
+        "Learn both software and hardware. Engineers who work across both are in demand.",
+        "Consider CCNA for networking roles."
+      ]
+    },
+    {
+      "id": "eng-agricultural",
+      "course": "Agricultural Engineering",
+      "department": "Agricultural Engineering",
+      "duration_years": 5,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Physics, Chemistry and Agricultural Science or Biology; UTME subjects Mathematics, Physics, Chemistry or Agricultural Science, and English.",
+      "overview": "Agricultural Engineering applies engineering to farming, including machinery, irrigation, food storage, soil and water management and rural infrastructure.",
+      "career_paths": [
+        {
+          "title": "Farm Mechanisation Engineer",
+          "sectors": [
+            "Agricultural machinery dealers",
+            "Federal and state agricultural ministries",
+            "Commercial farms"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 220,000",
+            "experienced": "250,000 - 500,000"
+          },
+          "requirements": "COREN registration; machinery repair skills.",
+          "notes": "Selects, operates and maintains farm machinery. Government posts follow civil service pay scales."
+        },
+        {
+          "title": "Irrigation Engineer",
+          "sectors": [
+            "River Basin Development Authorities",
+            "Irrigation projects",
+            "Development agencies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "COREN registration; CAD and hydraulic design skills.",
+          "notes": "Designs and manages irrigation systems."
+        },
+        {
+          "title": "Food Storage and Processing Engineer",
+          "sectors": [
+            "Food processing companies",
+            "Grain storage firms",
+            "Agro-allied industries"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "COREN registration; food safety knowledge.",
+          "notes": "Designs storage and processing systems to reduce post-harvest losses."
+        }
+      ],
+      "skills": [
+        "Farm machinery operation and repair",
+        "Irrigation design",
+        "Basic CAD and GIS",
+        "Project management"
+      ],
+      "further_study": "MSc in Agricultural Engineering, Irrigation and Drainage or Food Engineering.",
+      "advice": [
+        "Agricultural engineering is closely tied to food security, so government and development projects are a major source of jobs.",
+        "Learn to repair and service machinery. Practical mechanical skills are often what employers value most.",
+        "Look for placements with River Basin Development Authorities or agro-industrial firms."
+      ]
+    },
+    {
+      "id": "eng-metallurgical-materials",
+      "course": "Metallurgical and Materials Engineering",
+      "department": "Metallurgical and Materials Engineering",
+      "duration_years": 5,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Physics and Chemistry; UTME subjects Mathematics, Physics, Chemistry and English.",
+      "overview": "This course studies how metals, ceramics, polymers and composites are produced, processed and tested for use in construction, manufacturing and mining.",
+      "career_paths": [
+        {
+          "title": "Materials Engineer",
+          "sectors": [
+            "Manufacturing firms",
+            "Automotive suppliers",
+            "Steel and aluminium producers"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "350,000 - 650,000"
+          },
+          "requirements": "COREN registration; knowledge of ASTM standards.",
+          "notes": "Selects and tests materials for products and structures."
+        },
+        {
+          "title": "Foundry or Metallurgical Engineer",
+          "sectors": [
+            "Steel mills",
+            "Foundries",
+            "Mining companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 300,000",
+            "experienced": "350,000 - 700,000"
+          },
+          "requirements": "COREN registration.",
+          "notes": "Controls the production and casting of metals."
+        },
+        {
+          "title": "Corrosion or Failure Analyst",
+          "sectors": [
+            "Oil and gas operators",
+            "Power plants",
+            "Engineering consultancies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "250,000 - 450,000",
+            "experienced": "500,000 - 1,000,000"
+          },
+          "requirements": "COREN registration; corrosion certification (such as NACE) is valued.",
+          "notes": "Investigates corrosion and equipment failures."
+        }
+      ],
+      "skills": [
+        "Materials testing methods",
+        "Metallography",
+        "Failure analysis",
+        "Technical standards (ASTM)"
+      ],
+      "further_study": "MSc or PhD in Materials Science, Corrosion Engineering or Metallurgy.",
+      "advice": [
+        "Learn testing equipment and technical standards. Quality and testing roles depend on them.",
+        "Corrosion knowledge is valuable in oil and gas and power. Specialist short courses strengthen your profile.",
+        "Industrial training in steel, foundry or testing facilities gives practical experience employers look for."
+      ]
+    },
+    {
+      "id": "eng-industrial-production",
+      "course": "Industrial and Production Engineering",
+      "department": "Industrial and Production Engineering",
+      "duration_years": 5,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Physics and Chemistry or Further Mathematics; UTME subjects Mathematics, Physics, Chemistry or Economics, and English.",
+      "overview": "Industrial and Production Engineering improves how organisations make products and deliver services. It covers production planning, quality control, operations research, supply chain management, ergonomics and lean manufacturing.",
+      "career_paths": [
+        {
+          "title": "Production or Operations Engineer",
+          "sectors": [
+            "Breweries",
+            "Cement and steel manufacturers",
+            "FMCG companies",
+            "Food processors"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 300,000",
+            "experienced": "350,000 - 700,000"
+          },
+          "requirements": "COREN registration; Lean Six Sigma or similar process improvement certification is valued.",
+          "notes": "Improves production flow, reduces waste and manages line performance."
+        },
+        {
+          "title": "Quality Engineer",
+          "sectors": [
+            "Manufacturing firms",
+            "Pharmaceutical and food companies",
+            "Automotive suppliers"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "COREN registration; ISO 9001 and Six Sigma training are valued.",
+          "notes": "Designs and monitors quality systems and inspection processes."
+        },
+        {
+          "title": "Supply Chain or Logistics Engineer",
+          "sectors": [
+            "Logistics companies",
+            "Ports and terminals",
+            "Retail and distribution firms"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 300,000",
+            "experienced": "350,000 - 650,000"
+          },
+          "requirements": "Supply chain software skills (SAP or similar) and COREN registration where required.",
+          "notes": "Plans inventory, transport and distribution networks."
+        }
+      ],
+      "skills": [
+        "Operations research",
+        "Lean and Six Sigma methods",
+        "Simulation software",
+        "Process optimisation"
+      ],
+      "further_study": "MSc in Industrial Engineering, Operations Management or Supply Chain Management.",
+      "advice": [
+        "Lean Six Sigma certification is widely recognised and often easier to obtain than a second degree.",
+        "Learn Excel and simulation tools well. Production planning roles use them daily.",
+        "Industrial training in a factory or port gives practical experience employers look for."
+      ]
+    },
+    {
+      "id": "eng-mechatronics",
+      "course": "Mechatronics Engineering",
+      "department": "Mechatronics Engineering",
+      "duration_years": 5,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Physics and Chemistry or Further Mathematics; UTME subjects Mathematics, Physics, Chemistry or Further Mathematics, and English.",
+      "overview": "Mechatronics combines mechanical, electrical, electronic and computer engineering to design intelligent machines and automated systems. It covers robotics, sensors, actuators, PLCs and embedded control.",
+      "career_paths": [
+        {
+          "title": "Automation or Robotics Engineer",
+          "sectors": [
+            "Manufacturing plants",
+            "Automotive assembly",
+            "Packaging and food processing firms"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 350,000",
+            "experienced": "450,000 - 900,000"
+          },
+          "requirements": "COREN registration; PLC and robotics certifications (such as Siemens or Rockwell) are valued.",
+          "notes": "Designs, installs and maintains automated production lines."
+        },
+        {
+          "title": "Industrial Controls Engineer",
+          "sectors": [
+            "Oil and gas plants",
+            "Power utilities",
+            "Water treatment facilities"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 350,000",
+            "experienced": "450,000 - 850,000"
+          },
+          "requirements": "COREN registration; SCADA knowledge.",
+          "notes": "Manages control systems and instrumentation for process plants."
+        },
+        {
+          "title": "Embedded Systems Developer",
+          "sectors": [
+            "Electronics manufacturers",
+            "Automotive firms",
+            "Device startups"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 350,000",
+            "experienced": "450,000 - 900,000"
+          },
+          "requirements": "C or C++ and microcontroller portfolio.",
+          "notes": "Writes firmware for devices and machines."
+        }
+      ],
+      "skills": [
+        "PLC and SCADA programming",
+        "Robotics and sensors",
+        "Embedded C",
+        "Control systems design"
+      ],
+      "further_study": "MSc in Robotics, Control Engineering or Embedded Systems.",
+      "advice": [
+        "Build a robot or automation project you can demonstrate. Mechatronics employers value working prototypes.",
+        "Learn PLC programming on real hardware if your university has it, or through vendor training.",
+        "Combine mechanical and software skills. Mechatronics roles are scarce for people with only one of them."
+      ]
+    },
+    {
+      "id": "eng-water-environmental",
+      "course": "Water Resources and Environmental Engineering",
+      "department": "Water Resources and Environmental Engineering",
+      "duration_years": 5,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Physics and Chemistry or Biology; UTME subjects Mathematics, Physics, Chemistry or Biology, and English.",
+      "overview": "This course covers water supply, wastewater treatment, drainage, flood management, hydrology and environmental protection. It is central to public health infrastructure and to environmental compliance in industry.",
+      "career_paths": [
+        {
+          "title": "Water Supply Engineer",
+          "sectors": [
+            "State water corporations",
+            "Water utilities",
+            "Consulting firms"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 250,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "COREN registration; civil service recruitment for government posts.",
+          "notes": "Designs and maintains water treatment and distribution systems."
+        },
+        {
+          "title": "Environmental Engineer",
+          "sectors": [
+            "Oil and gas companies",
+            "Manufacturing plants",
+            "Environmental consultancies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "180,000 - 320,000",
+            "experienced": "350,000 - 750,000"
+          },
+          "requirements": "COREN registration; NEBOSH or environmental management certification is valued.",
+          "notes": "Designs effluent treatment and manages environmental compliance for projects."
+        },
+        {
+          "title": "Hydrology or Flood Risk Engineer",
+          "sectors": [
+            "River Basin Development Authorities",
+            "NEMA",
+            "Development agencies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "COREN registration; GIS and hydrological modelling skills.",
+          "notes": "Assesses flood risk and designs drainage and flood control systems."
+        }
+      ],
+      "skills": [
+        "Hydraulic design",
+        "Water treatment processes",
+        "Hydrological modelling",
+        "Environmental impact assessment"
+      ],
+      "further_study": "MSc in Water Resources Engineering, Environmental Engineering or Hydrology.",
+      "advice": [
+        "Flood management is a major need in Nigeria, so NEMA and state agencies regularly hire in this area.",
+        "Learn GIS and hydrological software such as HEC-RAS or SWMM. These are used on many projects.",
+        "Environmental compliance knowledge is valued by industry, so NEBOSH or environmental certification helps."
+      ]
+    },
+    {
+      "id": "eng-architecture",
+      "course": "Architecture",
+      "department": "Architecture",
+      "duration_years": 5,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Physics and Technical Drawing or Fine Art; UTME subjects Mathematics, Physics, English and Technical Drawing or Fine Art. Portfolio review may be required by some universities.",
+      "overview": "Architecture trains students to design buildings and spaces that are functional, safe and well made. Many Nigerian universities offer architecture within an engineering or environmental design faculty, and professional registration with the Architects Registration Council of Nigeria (ARCON) is required to practise.",
+      "career_paths": [
+        {
+          "title": "Architect in Private Practice",
+          "sectors": [
+            "Architecture firms",
+            "Property developers",
+            "Design studios"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 250,000",
+            "experienced": "350,000 - 800,000"
+          },
+          "requirements": "ARCON registration after the professional examination and internship.",
+          "notes": "Designs residential, commercial and public buildings. Pay varies widely by firm and project."
+        },
+        {
+          "title": "Project Architect or Architectural Technologist",
+          "sectors": [
+            "Construction companies",
+            "Real estate developers",
+            "Government works departments"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "AutoCAD, Revit or SketchUp skills; ARCON registration for architect titles.",
+          "notes": "Manages technical drawings and delivery of construction projects."
+        },
+        {
+          "title": "Urban Designer or Planner",
+          "sectors": [
+            "State planning ministries",
+            "Development agencies",
+            "Property consultancies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "Planning or urban design training is an advantage.",
+          "notes": "Plans neighbourhoods, public spaces and urban growth."
+        }
+      ],
+      "skills": [
+        "Architectural design",
+        "AutoCAD and Revit",
+        "Building codes and regulations",
+        "Sketching and presentation"
+      ],
+      "further_study": "MSc or M.Arch in Architecture, Urban Design or Sustainable Design. Professional examinations are needed for ARCON registration.",
+      "advice": [
+        "Build a design portfolio throughout your studies. Architecture employers hire on portfolios as much as grades.",
+        "Plan for ARCON registration early, including the professional examination and the internship requirement.",
+        "Learn Revit and building information modelling (BIM). Many firms now expect it."
+      ]
+    }
+  ],
+  "general_advice": [
+    "Register with COREN and keep your records up to date. Most engineering jobs in Nigeria depend on professional registration.",
+    "Learn CAD, simulation or analysis software relevant to your discipline. These tools are often tested at interview.",
+    "Do industrial training in your second and third years, and document the work you did.",
+    "Strengthen mathematics and physics early, as many engineering courses build heavily on them.",
+    "Keep safety training current. Oil, gas, power and construction employers prioritise safe working practices.",
+    "Join the Nigerian Society of Engineers or the professional body for your discipline for networking and events.",
+    "Develop writing and presentation skills. Engineers regularly write reports and explain designs to non-technical people.",
+    "Plan for NYSC early and treat your posting as part of your career development."
+  ],
+  "disclaimer": "Salary figures are indicative estimates and vary widely by source, employer and the naira's exchange rate. Entry requirements, COREN registration rules and recruitment processes change over time. Check current details with COREN, employers and professional bodies before making decisions."
+}

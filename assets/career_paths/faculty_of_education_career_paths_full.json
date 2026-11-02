@@ -1,0 +1,586 @@
+{
+  "faculty": "Faculty of Education",
+  "country": "Nigeria",
+  "version": "2.1",
+  "currency": "NGN",
+  "salary_note": "Salary figures are indicative 2026 estimates in Naira per month. Public school pay follows state SUBEB and federal scales, which differ by state and change over time. Private school pay varies widely by school tier. Sources disagree considerably, so treat these ranges as guides. Verify before publishing to students.",
+  "general_entry_requirements": "Five O'Level credits including English Language and Mathematics, plus UTME (JAMB) score and the university's post-UTME screening. Education programmes usually also require the subjects you plan to teach.",
+  "national_service": "Graduates under 30 are required to complete the NYSC programme, usually one year after graduation.",
+  "intro": "Education graduates in Nigeria work in schools, colleges, universities, government ministries, educational agencies, training organisations and the private education sector. Teaching in public and private schools requires registration with the Teachers Registration Council of Nigeria (TRCN). This guide sets out each course, its duration and entry requirements, career paths with indicative salaries, registration needs, further study and advice.",
+  "courses": [
+    {
+      "id": "edu-science-education",
+      "course": "Science Education",
+      "department": "Science Education",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics and a science subject; UTME subjects typically include Biology, Chemistry, Physics or Mathematics, and English.",
+      "overview": "Science Education trains teachers to teach subjects such as Biology, Chemistry, Physics, Mathematics and Integrated Science, and to design effective lessons, practical work and assessments for secondary and tertiary learners.",
+      "career_paths": [
+        {
+          "title": "Secondary School Science Teacher",
+          "sectors": [
+            "Federal and state government secondary schools",
+            "Private secondary schools",
+            "Mission and faith-based schools"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "70,000 - 130,000",
+            "experienced": "130,000 - 250,000"
+          },
+          "requirements": "TRCN registration; teaching practice is part of the course.",
+          "notes": "Public school pay follows state SUBEB or federal scales. Private school pay can be lower or higher depending on the school."
+        },
+        {
+          "title": "College of Education Lecturer",
+          "sectors": [
+            "Federal and state colleges of education"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "100,000 - 180,000",
+            "experienced": "200,000 - 400,000"
+          },
+          "requirements": "Usually an MSc or M.Ed; assistant lecturers begin with a postgraduate qualification.",
+          "notes": "Paid on government academic scales."
+        },
+        {
+          "title": "Curriculum Developer",
+          "sectors": [
+            "Nigerian Educational Research and Development Council (NERDC)",
+            "Examination bodies",
+            "Educational publishers"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "Subject expertise and curriculum design experience; M.Ed preferred.",
+          "notes": "Designs syllabuses, textbooks and teaching resources."
+        },
+        {
+          "title": "Science Education Consultant or Trainer",
+          "sectors": [
+            "Teacher training NGOs",
+            "Edtech companies",
+            "Development agencies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 300,000",
+            "experienced": "350,000 - 700,000"
+          },
+          "requirements": "Teaching experience and digital learning skills.",
+          "notes": "Runs teacher training and designs digital learning tools."
+        }
+      ],
+      "skills": [
+        "Lesson planning",
+        "Practical and laboratory teaching",
+        "Assessment design",
+        "Use of educational technology"
+      ],
+      "further_study": "M.Ed or MSc in Science Education, Curriculum Studies or Educational Technology. PhD for university lecturing and research.",
+      "advice": [
+        "Take teaching practice seriously. Supervisors and head teachers often remember students who plan well and manage classrooms confidently.",
+        "Learn basic educational technology, such as slides, quizzes and digital lesson notes. Schools increasingly use them.",
+        "Register with TRCN as soon as you are eligible, as most public schools require it for employment."
+      ]
+    },
+    {
+      "id": "edu-guidance-counselling",
+      "course": "Guidance and Counselling",
+      "department": "Educational Foundations and Counselling",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics and a social science or science subject; UTME subjects typically include English, Government or Economics, and Biology or Psychology.",
+      "overview": "Guidance and Counselling prepares students to support learners with academic, personal, emotional and career decisions. It is in demand in schools, universities and community organisations.",
+      "career_paths": [
+        {
+          "title": "School Counsellor",
+          "sectors": [
+            "Secondary schools",
+            "Primary schools",
+            "Private schools"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "70,000 - 130,000",
+            "experienced": "130,000 - 250,000"
+          },
+          "requirements": "TRCN registration; counselling training.",
+          "notes": "Supports students with learning difficulties, behaviour, career choices and emotional wellbeing."
+        },
+        {
+          "title": "University Counsellor or Career Adviser",
+          "sectors": [
+            "Universities",
+            "Polytechnics",
+            "Colleges of education"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 550,000"
+          },
+          "requirements": "M.Ed or MSc in Guidance and Counselling is usually expected.",
+          "notes": "Works in student affairs, admissions guidance and careers services."
+        },
+        {
+          "title": "Psychological Support Worker",
+          "sectors": [
+            "NGOs",
+            "Community organisations",
+            "Hospitals with mental health units"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 250,000",
+            "experienced": "250,000 - 450,000"
+          },
+          "requirements": "Supervised practice; advanced clinical roles need further training and licensing.",
+          "notes": "Provides support under supervision."
+        },
+        {
+          "title": "Human Resource or Staff Development Officer",
+          "sectors": [
+            "Banks",
+            "Corporate firms",
+            "Government agencies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 300,000",
+            "experienced": "350,000 - 700,000"
+          },
+          "requirements": "CIPM membership is a useful professional qualification.",
+          "notes": "Supports staff development, wellbeing programmes and career progression."
+        }
+      ],
+      "skills": [
+        "Active listening",
+        "Interviewing and assessment basics",
+        "Confidentiality and ethics",
+        "Group facilitation"
+      ],
+      "further_study": "M.Ed or MSc in Guidance and Counselling, Clinical Psychology or Psychology. Professional counselling certifications add credibility.",
+      "advice": [
+        "Practise listening skills with peers and in supervised settings. Counselling depends on skill as much as theory.",
+        "Learn the ethics of confidentiality and when to refer clients to other professionals.",
+        "Consider training in career guidance tools and psychometric assessment for school and university roles."
+      ]
+    },
+    {
+      "id": "edu-educational-management",
+      "course": "Educational Management and Administration",
+      "department": "Educational Management",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics and a social science subject; UTME subjects typically include English, Economics or Government, and Mathematics.",
+      "overview": "This course prepares students to manage schools, colleges and educational programmes, covering planning, finance, staffing, quality assurance and policy.",
+      "career_paths": [
+        {
+          "title": "School Administrator or Vice Principal",
+          "sectors": [
+            "Public and private secondary schools",
+            "Primary schools"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "130,000 - 200,000",
+            "experienced": "180,000 - 300,000"
+          },
+          "requirements": "TRCN registration and several years of teaching experience.",
+          "notes": "Usually reached after years of classroom work. Principal pay is higher on government scales."
+        },
+        {
+          "title": "Education Planning Officer",
+          "sectors": [
+            "State Ministries of Education",
+            "Federal Ministry of Education",
+            "Universal Basic Education Commission (UBEC)"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 250,000",
+            "experienced": "250,000 - 500,000"
+          },
+          "requirements": "Civil service recruitment; planning and budgeting skills.",
+          "notes": "Plans budgets, school infrastructure and educational programmes."
+        },
+        {
+          "title": "Academic Administrator",
+          "sectors": [
+            "Universities",
+            "Polytechnics",
+            "Colleges of education"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 250,000",
+            "experienced": "250,000 - 500,000"
+          },
+          "requirements": "Administrative and record-keeping skills; postgraduate qualification helps for senior roles.",
+          "notes": "Works in registry, academic planning, quality assurance and student records."
+        },
+        {
+          "title": "Education Programme Manager",
+          "sectors": [
+            "NGOs",
+            "Development agencies",
+            "Education funders"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 350,000",
+            "experienced": "400,000 - 800,000"
+          },
+          "requirements": "Project management experience; MBA or M.Ed is an advantage.",
+          "notes": "Manages donor-funded education projects from design to evaluation."
+        }
+      ],
+      "skills": [
+        "Budgeting and financial management",
+        "Planning and monitoring",
+        "Data management",
+        "Leadership and communication"
+      ],
+      "further_study": "MBA in Education Management, M.Ed in Educational Administration or Policy Studies, or a PhD for senior academic roles.",
+      "advice": [
+        "Learn spreadsheet and data management skills. Planning and budgeting roles depend on them.",
+        "Gain classroom or school experience. Most school leadership roles value practical teaching knowledge.",
+        "Follow education policy developments, such as UBEC programmes and national reforms, as they affect hiring and funding."
+      ]
+    },
+    {
+      "id": "edu-early-childhood",
+      "course": "Early Childhood Education",
+      "department": "Early Childhood and Primary Education",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics and a science or social science subject; UTME subjects typically include English, Biology or Economics, and Mathematics or Government.",
+      "overview": "Early Childhood Education focuses on learning and development from birth to about age eight, covering play-based learning, literacy and numeracy foundations, child development and early intervention.",
+      "career_paths": [
+        {
+          "title": "Nursery or Pre-Primary Teacher",
+          "sectors": [
+            "Private nursery and primary schools",
+            "Public pre-primary classes",
+            "International schools"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "50,000 - 120,000",
+            "experienced": "120,000 - 250,000"
+          },
+          "requirements": "TRCN registration for public and most private schools.",
+          "notes": "Private nursery pay varies widely by school tier. International schools pay more."
+        },
+        {
+          "title": "Early Childhood Curriculum Specialist",
+          "sectors": [
+            "NERDC",
+            "Educational publishers",
+            "Edtech companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "Early years teaching experience; M.Ed preferred.",
+          "notes": "Designs early learning materials and curricula."
+        },
+        {
+          "title": "Early Intervention Support Worker",
+          "sectors": [
+            "Children's charities",
+            "Special needs centres",
+            "Development NGOs"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 250,000",
+            "experienced": "250,000 - 450,000"
+          },
+          "requirements": "Special needs training is an advantage; child safeguarding training is usually required.",
+          "notes": "Supports children with developmental needs and their families."
+        },
+        {
+          "title": "Child Development Programme Officer",
+          "sectors": [
+            "UNICEF and other international agencies",
+            "State social development ministries"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 400,000",
+            "experienced": "400,000 - 800,000"
+          },
+          "requirements": "MSc in Child Development or Early Childhood is preferred.",
+          "notes": "Plans and monitors early childhood programmes, including nutrition and early learning."
+        }
+      ],
+      "skills": [
+        "Child development knowledge",
+        "Play-based teaching",
+        "Observation and record-keeping",
+        "Working with parents"
+      ],
+      "further_study": "M.Ed in Early Childhood Education or Child Development. Specialist training in special needs education is valuable.",
+      "advice": [
+        "Practise activities with young children during teaching practice. Early childhood skills are learned through hands-on work.",
+        "Learn basic first aid and child safeguarding. Schools and child-focused agencies usually require both.",
+        "Build a portfolio of lesson plans and learning materials. Employers in early education look at these closely."
+      ]
+    },
+    {
+      "id": "edu-physical-health",
+      "course": "Physical and Health Education",
+      "department": "Human Kinetics and Health Education",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics and Biology or Health Science; UTME subjects typically include Biology, English, and Mathematics or Government.",
+      "overview": "Physical and Health Education trains teachers in sport, physical fitness, health promotion and movement education. It also covers exercise science and sports management, and graduates often work in schools, sports organisations and health programmes.",
+      "career_paths": [
+        {
+          "title": "Physical and Health Education Teacher",
+          "sectors": [
+            "Public and private secondary schools",
+            "Colleges of education"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "70,000 - 130,000",
+            "experienced": "130,000 - 250,000"
+          },
+          "requirements": "PGDE or B.Ed and TRCN registration.",
+          "notes": "Public school pay follows state SUBEB or federal scales."
+        },
+        {
+          "title": "Sports Development Officer",
+          "sectors": [
+            "National Sports Commission",
+            "State sports councils",
+            "Sports clubs and academies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 220,000",
+            "experienced": "250,000 - 450,000"
+          },
+          "requirements": "Coaching or sports management certification is an advantage.",
+          "notes": "Runs grassroots programmes, talent development and events."
+        },
+        {
+          "title": "Health Promotion Officer",
+          "sectors": [
+            "State ministries of health",
+            "NGOs",
+            "Corporate wellness programmes"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 550,000"
+          },
+          "requirements": "Health promotion training; first aid certification is valued.",
+          "notes": "Designs and delivers programmes on physical activity, nutrition and healthy lifestyles."
+        }
+      ],
+      "skills": [
+        "Exercise planning",
+        "Coaching and sports management",
+        "Health education",
+        "First aid"
+      ],
+      "further_study": "MSc in Exercise Science, Sports Management or Public Health.",
+      "advice": [
+        "Get first aid and coaching certificates early. Schools and sports organisations ask for them.",
+        "Teaching practice in a school with active sports programmes gives you useful experience.",
+        "Corporate wellness is a growing area, so consider health promotion training alongside your teaching qualification."
+      ]
+    },
+    {
+      "id": "edu-special-needs",
+      "course": "Special Needs Education",
+      "department": "Special Education",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics and a social science subject; UTME subjects typically include English, Government or Psychology, and Biology or Economics.",
+      "overview": "Special Needs Education prepares teachers to support learners with visual, hearing, intellectual, physical and learning disabilities. It covers inclusive teaching methods, assistive technology, assessment and individual learning plans.",
+      "career_paths": [
+        {
+          "title": "Special Needs Teacher",
+          "sectors": [
+            "Special schools for the visually or hearing impaired",
+            "Inclusive public and private schools",
+            "Special needs centres"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "70,000 - 130,000",
+            "experienced": "130,000 - 250,000"
+          },
+          "requirements": "PGDE or B.Ed and TRCN registration; sign language or Braille skills are an advantage.",
+          "notes": "Public special schools follow state SUBEB scales. Private specialist centres vary widely."
+        },
+        {
+          "title": "Inclusive Education Officer",
+          "sectors": [
+            "State ministries of education",
+            "UBEC",
+            "NGOs working on disability rights"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 550,000"
+          },
+          "requirements": "Experience with inclusive education programmes; M.Ed preferred.",
+          "notes": "Supports schools in including learners with disabilities and monitors policy implementation."
+        },
+        {
+          "title": "Assistive Technology Specialist",
+          "sectors": [
+            "Disability organisations",
+            "Hospitals with rehabilitation units",
+            "Assistive device suppliers"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 550,000"
+          },
+          "requirements": "Training in assistive technology; experience with disability services.",
+          "notes": "Matches learners and patients to assistive devices and trains users."
+        }
+      ],
+      "skills": [
+        "Individualised education planning",
+        "Inclusive teaching strategies",
+        "Sign language or Braille (advantage)",
+        "Assessment of learning needs"
+      ],
+      "further_study": "M.Ed or MSc in Special Education, Inclusive Education or Rehabilitation Counselling.",
+      "advice": [
+        "Learn basic sign language or Braille. These skills are in short supply and make you more employable.",
+        "Special needs teaching is demanding but rewarding. Use placements to find out whether it suits you.",
+        "Inclusive education policy is changing, so follow UBEC and ministry updates for new opportunities."
+      ]
+    },
+    {
+      "id": "edu-educational-technology",
+      "course": "Educational Technology",
+      "department": "Educational Technology",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Computer Studies or Physics, and one other subject; UTME subjects typically include Mathematics, English, and Physics or Economics.",
+      "overview": "Educational Technology combines teaching methods with digital tools. Students learn instructional design, e-learning platforms, learning analytics and digital content production, preparing them for schools, universities and edtech companies.",
+      "career_paths": [
+        {
+          "title": "Instructional Designer",
+          "sectors": [
+            "Edtech companies",
+            "Universities with e-learning units",
+            "Corporate training departments"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "180,000 - 320,000",
+            "experienced": "350,000 - 700,000"
+          },
+          "requirements": "Portfolio of e-learning modules; Articulate or similar authoring tool skills.",
+          "notes": "Designs online courses and training materials."
+        },
+        {
+          "title": "E-Learning or ICT Coordinator",
+          "sectors": [
+            "Schools and colleges",
+            "Universities",
+            "Education NGOs"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "130,000 - 250,000",
+            "experienced": "250,000 - 450,000"
+          },
+          "requirements": "Digital tools training; teaching experience is an advantage.",
+          "notes": "Manages digital learning systems and trains staff."
+        },
+        {
+          "title": "Learning Analytics or Education Data Officer",
+          "sectors": [
+            "Universities",
+            "Edtech firms",
+            "Education ministries"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "180,000 - 320,000",
+            "experienced": "350,000 - 650,000"
+          },
+          "requirements": "Excel, SQL or Python skills.",
+          "notes": "Analyses learner data to improve teaching and programme design."
+        }
+      ],
+      "skills": [
+        "Instructional design",
+        "Learning management systems",
+        "Digital content production",
+        "Basic data analysis"
+      ],
+      "further_study": "M.Ed or MSc in Educational Technology, Learning Design or Learning Analytics.",
+      "advice": [
+        "Build a portfolio of e-learning modules, lesson videos or digital quizzes. Edtech employers hire on samples.",
+        "Learn at least one authoring tool and one LMS platform, such as Moodle.",
+        "Combine educational technology with a subject specialism. Teachers who can design digital lessons are in demand."
+      ]
+    },
+    {
+      "id": "edu-business-education",
+      "course": "Business Education",
+      "department": "Business Education",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Economics or Commerce, and Financial Accounting or Office Practice; UTME subjects typically include Economics, Mathematics or Commerce, and English.",
+      "overview": "Business Education trains teachers to teach business subjects such as accounting, office technology, marketing, entrepreneurship and economics in secondary schools and colleges. Graduates also work in administration and training roles.",
+      "career_paths": [
+        {
+          "title": "Business Studies or Accounting Teacher",
+          "sectors": [
+            "Secondary schools",
+            "Colleges of education",
+            "Vocational institutes"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "70,000 - 130,000",
+            "experienced": "130,000 - 250,000"
+          },
+          "requirements": "PGDE or B.Ed and TRCN registration.",
+          "notes": "Public school pay follows state SUBEB or federal scales."
+        },
+        {
+          "title": "Vocational or Entrepreneurship Trainer",
+          "sectors": [
+            "Vocational training centres",
+            "NDE and other skills programmes",
+            "NGOs"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "100,000 - 200,000",
+            "experienced": "200,000 - 350,000"
+          },
+          "requirements": "Entrepreneurship or vocational training certification is an advantage.",
+          "notes": "Trains young people in business and entrepreneurial skills."
+        },
+        {
+          "title": "Administrative or Office Manager",
+          "sectors": [
+            "Government offices",
+            "Schools and universities",
+            "Private companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 220,000",
+            "experienced": "250,000 - 450,000"
+          },
+          "requirements": "Office technology and record management skills.",
+          "notes": "Manages administrative processes and staff in offices and institutions."
+        }
+      ],
+      "skills": [
+        "Business and accounting principles",
+        "Office technology",
+        "Lesson planning",
+        "Entrepreneurship training"
+      ],
+      "further_study": "M.Ed or MBA in Business Education, Educational Management or Entrepreneurship.",
+      "advice": [
+        "Learn Excel and accounting software, as these are used both in teaching and in administrative roles.",
+        "Entrepreneurship training is in demand across Nigeria. It can open doors outside traditional teaching.",
+        "Take TRCN registration seriously, since most public school posts require it."
+      ]
+    }
+  ],
+  "general_advice": [
+    "Register with TRCN early. Most public school jobs require it, and the process takes time.",
+    "Teaching practice is the most important part of your training. Use it to build classroom skills and references.",
+    "Learn digital tools for teaching and assessment. Schools and edtech companies increasingly expect them.",
+    "Consider a second subject or specialisation, such as special needs education or guidance and counselling, to widen your options.",
+    "Keep your lesson plans, assignments and teaching materials organised. They are useful for interviews and portfolios.",
+    "Join professional bodies and teacher networks for training, mentoring and job information.",
+    "Plan for NYSC and your first posting. Many education graduates start in schools in different states.",
+    "Do not pay anyone for a teaching post. Verify any employer or recruitment offer before accepting it."
+  ],
+  "disclaimer": "Teaching salaries vary by state, school tier and employer and change over time. Check current pay with state SUBEB, the Federal Ministry of Education, employers and TRCN before making decisions. Registration rules and recruitment processes also change."
+}

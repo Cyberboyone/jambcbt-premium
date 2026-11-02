@@ -87,6 +87,20 @@ See [`docs/READING_MATERIALS.md`](docs/READING_MATERIALS.md) for the conversion 
 JSON schema, size results and how to add a new material. Audits live in
 `tools/materials_report.md` and `tools/compression_report.md`.
 
+## Career Paths
+
+The **Career Paths** feature (Home → Career Paths) ships faculty career guides as plain
+JSON in `assets/career_paths/`: 10 faculties → 70 courses → 240+ job roles, each with
+entry requirements, skills, further study, indicative NGN salaries and NYSC notes.
+Browse by faculty or search across courses, careers and skills.
+
+```bash
+flutter test test/career_guides_test.dart   # schema, uniqueness and search checks
+```
+
+To extend: drop a new `faculty_*.json` into the folder (same schema — missing fields
+are tolerated) and add its path to `CareerGuidesService.assetPaths`.
+
 ## Building the app
 
 ```bash

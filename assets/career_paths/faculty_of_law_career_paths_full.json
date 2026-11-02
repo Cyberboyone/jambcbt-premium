@@ -1,0 +1,461 @@
+{
+  "faculty": "Faculty of Law",
+  "country": "Nigeria",
+  "version": "2.1",
+  "currency": "NGN",
+  "salary_note": "Salary figures are indicative 2026 estimates in Naira per month. Sources disagree widely for lawyers, especially at entry level, where pay ranges from under ₦100,000 to over ₦300,000 depending on firm size and city. Public service pay follows government scales that change over time. Verify before publishing to students.",
+  "general_entry_requirements": "Five O'Level credits including English Language and Mathematics, plus UTME (JAMB) score and the university's post-UTME screening. Law programmes usually also value English, Literature in English, Government or Economics.",
+  "national_service": "Graduates under 30 are required to complete the NYSC programme, usually one year after graduation.",
+  "intro": "Law graduates in Nigeria work as lawyers in private practice, government, the judiciary, corporate legal departments, human rights organisations and international bodies. To practise as a lawyer, a graduate must complete the one-year Nigerian Law School programme and be called to the Nigerian Bar. This guide sets out each course, its duration and entry requirements, career paths with indicative salaries, professional requirements, further study and advice.",
+  "courses": [
+    {
+      "id": "law-llb",
+      "course": "Bachelor of Laws (LLB)",
+      "department": "Public and Private Law",
+      "duration_years": 5,
+      "entry_requirements": "Five O'Level credits including English Language and Mathematics; UTME subjects typically include English, Literature in English or Government, and any other arts or social science subject.",
+      "overview": "The LLB covers constitutional, criminal, contract, tort, property, company and land law, along with legal research and writing. It is the standard route to becoming a lawyer in Nigeria. Direct-entry candidates with relevant diplomas may complete it in four years.",
+      "career_paths": [
+        {
+          "title": "Legal Practitioner (Advocate) in Private Practice",
+          "sectors": [
+            "Law firms",
+            "Solo practice",
+            "Legal aid organisations"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "100,000 - 300,000",
+            "experienced": "400,000 - 1,200,000"
+          },
+          "requirements": "Nigerian Law School certificate and call to the Nigerian Bar.",
+          "notes": "Earnings depend heavily on firm size, client base and location. Many junior lawyers start at the lower end."
+        },
+        {
+          "title": "Corporate or In-House Counsel",
+          "sectors": [
+            "Banks",
+            "Oil and gas companies",
+            "Telecoms companies",
+            "Multinational firms"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "300,000 - 600,000",
+            "experienced": "800,000 - 2,000,000"
+          },
+          "requirements": "Call to the Bar; commercial law and contract drafting skills. Postgraduate study or professional certification helps.",
+          "notes": "Corporate roles generally pay the most among mainstream legal careers."
+        },
+        {
+          "title": "Government Legal Officer",
+          "sectors": [
+            "Federal and state Ministries of Justice",
+            "Legislature",
+            "Regulatory agencies such as SEC and FIRS"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 250,000",
+            "experienced": "250,000 - 600,000"
+          },
+          "requirements": "Call to the Bar; government entry through civil service recruitment.",
+          "notes": "Drafts laws, advises ministries and represents government in court. Pay follows public service scales."
+        },
+        {
+          "title": "Magistrate or Judicial Officer",
+          "sectors": [
+            "State magistrate courts",
+            "State High Courts",
+            "National Judicial Council"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "250,000 - 500,000",
+            "experienced": "750,000 - 1,500,000"
+          },
+          "requirements": "Call to the Bar and several years of legal practice; appointment through the State Judicial Service Commission.",
+          "notes": "Judicial appointment normally follows years of legal experience, so it is a mid-career route."
+        },
+        {
+          "title": "Human Rights or Public Interest Lawyer",
+          "sectors": [
+            "Civil society organisations",
+            "National Human Rights Commission",
+            "International NGOs"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 300,000",
+            "experienced": "300,000 - 700,000"
+          },
+          "requirements": "Call to the Bar; experience in advocacy or litigation.",
+          "notes": "International NGOs and donor-funded projects often pay more than local organisations."
+        }
+      ],
+      "skills": [
+        "Legal research using databases and law reports",
+        "Legal drafting",
+        "Oral advocacy",
+        "Negotiation"
+      ],
+      "further_study": "LLM in Corporate Law, International Law, Human Rights or Commercial Law. Professional qualifications such as ACCA or CIArb add value for specialist roles.",
+      "advice": [
+        "Start preparing for the Nigerian Law School early. Many students benefit from practice courses.",
+        "Build research and writing skills from your first year. Legal employers judge candidates heavily on written work.",
+        "Attend moot courts, legal aid clinics and court visits to find the specialisation that suits you."
+      ]
+    },
+    {
+      "id": "law-islamic",
+      "course": "Islamic Law (Shari'ah)",
+      "department": "Islamic Law",
+      "duration_years": 5,
+      "entry_requirements": "Five O'Level credits including English Language and Mathematics; UTME subjects typically include English, Arabic or Islamic Studies, and Government or Literature in English.",
+      "overview": "Islamic Law studies Shari'ah principles, classical jurisprudence and their application in modern legal systems. In Nigeria it is important in family, inheritance, commercial and criminal matters in states that apply Shari'ah law.",
+      "career_paths": [
+        {
+          "title": "Shari'ah Court Judge or Registrar",
+          "sectors": [
+            "State Shari'ah Courts of Appeal",
+            "Shari'ah Courts"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 250,000",
+            "experienced": "300,000 - 700,000"
+          },
+          "requirements": "Call to the Bar for many court roles; appointment through the state judicial service.",
+          "notes": "Hears family, personal status and inheritance cases. Senior judicial posts require substantial experience."
+        },
+        {
+          "title": "Legal Practitioner specialising in Shari'ah Law",
+          "sectors": [
+            "Law firms",
+            "Legal aid organisations",
+            "Islamic civil society groups"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "100,000 - 250,000",
+            "experienced": "300,000 - 800,000"
+          },
+          "requirements": "Call to the Bar and Nigerian Law School certificate.",
+          "notes": "Combines a law degree with Shari'ah expertise. Pay varies with client base."
+        },
+        {
+          "title": "Islamic Finance Advisor",
+          "sectors": [
+            "Islamic banks and windows",
+            "Takaful and Islamic insurance operators",
+            "Financial consultancy firms"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 400,000",
+            "experienced": "400,000 - 900,000"
+          },
+          "requirements": "Islamic finance certification is an advantage; bank training programmes are common.",
+          "notes": "Advises on Shari'ah-compliant financial products. A growing field in Nigeria."
+        },
+        {
+          "title": "Academic or Researcher in Islamic Studies",
+          "sectors": [
+            "Universities",
+            "Research institutes",
+            "Islamic institutions"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "MSc or PhD normally required.",
+          "notes": "Teaching and research pay follows university salary scales."
+        }
+      ],
+      "skills": [
+        "Classical Arabic reading",
+        "Knowledge of jurisprudence (fiqh) and legal methodology",
+        "Legal drafting",
+        "Comparative law"
+      ],
+      "further_study": "LLM or PhD in Islamic Law, Islamic Finance or Comparative Law.",
+      "advice": [
+        "Combine Shari'ah studies with a formal legal qualification to widen your options, especially for courts and corporate work.",
+        "Learn Islamic finance concepts and products. Banks and insurers are actively hiring people with this knowledge.",
+        "Strengthen your Arabic and English legal writing, as both are used in courts and financial documents."
+      ]
+    },
+    {
+      "id": "law-criminology",
+      "course": "Criminology and Security Studies",
+      "department": "Criminology and Security Studies",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English Language and Mathematics; UTME subjects typically include English, Government, Economics or Sociology, and any social science subject.",
+      "overview": "This course examines crime, its causes, prevention, investigation and the justice system. It prepares students for careers in security, policing, anti-corruption work, correctional services and crime prevention.",
+      "career_paths": [
+        {
+          "title": "Police or Security Officer",
+          "sectors": [
+            "Nigeria Police Force",
+            "Nigeria Security and Civil Defence Corps (NSCDC)",
+            "Department of State Services (DSS)"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 180,000",
+            "experienced": "250,000 - 450,000"
+          },
+          "requirements": "Recruitment and training by each agency; strict age, medical and fitness standards apply.",
+          "notes": "Entry pay follows the federal public service scale and rises with rank."
+        },
+        {
+          "title": "Anti-Corruption or Financial Crime Investigator",
+          "sectors": [
+            "Economic and Financial Crimes Commission (EFCC)",
+            "Independent Corrupt Practices Commission (ICPC)",
+            "Nigerian Financial Intelligence Unit"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 300,000",
+            "experienced": "350,000 - 700,000"
+          },
+          "requirements": "Agency recruitment; fraud examination certification (such as CFE) is valued.",
+          "notes": "Investigates fraud, money laundering and corruption cases."
+        },
+        {
+          "title": "Correctional Officer",
+          "sectors": [
+            "Nigerian Correctional Service"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "100,000 - 180,000",
+            "experienced": "200,000 - 400,000"
+          },
+          "requirements": "Recruitment and training by the Nigerian Correctional Service.",
+          "notes": "Manages custody, rehabilitation and reintegration of offenders."
+        },
+        {
+          "title": "Crime Prevention or Risk Analyst",
+          "sectors": [
+            "Banks",
+            "Security firms",
+            "NGOs working on violence prevention",
+            "Development agencies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "180,000 - 350,000",
+            "experienced": "400,000 - 800,000"
+          },
+          "requirements": "Data analysis skills; security or risk certification is an advantage.",
+          "notes": "Assesses security risks and designs prevention programmes."
+        }
+      ],
+      "skills": [
+        "Investigation techniques",
+        "Evidence handling",
+        "Report writing",
+        "Basic data analysis"
+      ],
+      "further_study": "MSc in Criminology, Security Studies, Forensic Science or Public Policy.",
+      "advice": [
+        "Check the entry requirements, age limits and medical standards of the agencies you want to join, as these change and are strictly applied.",
+        "Learn data analysis and report writing. Investigation and risk roles depend heavily on clear written evidence.",
+        "Fitness, discipline and integrity are assessed in recruitment for security agencies. Start preparing early."
+      ]
+    },
+    {
+      "id": "law-oil-gas-energy",
+      "course": "Oil and Gas Law and Energy Policy",
+      "department": "Public and Private Law (Energy Law Pathway)",
+      "duration_years": 5,
+      "entry_requirements": "As for the LLB: five O'Level credits including English Language and Mathematics; UTME subjects typically include English, Literature in English or Government, and any arts or social science subject.",
+      "overview": "This pathway covers petroleum and gas law, production sharing and licensing contracts, environmental regulation, energy policy and dispute resolution in the oil and gas sector. It suits students who want to work on Nigeria's energy and resource projects.",
+      "career_paths": [
+        {
+          "title": "Oil and Gas Legal Counsel",
+          "sectors": [
+            "Oil and gas operators",
+            "Oilfield service companies",
+            "Indigenous Nigerian energy companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "300,000 - 600,000",
+            "experienced": "800,000 - 2,000,000"
+          },
+          "requirements": "Call to the Bar; contract drafting and petroleum law knowledge.",
+          "notes": "Drafts and negotiates production sharing and joint venture agreements. Corporate energy roles pay the most in mainstream law."
+        },
+        {
+          "title": "Energy Regulatory Officer",
+          "sectors": [
+            "Nigerian Upstream Petroleum Regulatory Commission (NUPRC)",
+            "Nigerian Midstream and Downstream Petroleum Regulatory Authority (NMDPRA)",
+            "Ministry of Petroleum Resources"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 400,000",
+            "experienced": "400,000 - 800,000"
+          },
+          "requirements": "Civil service or regulator recruitment; energy law knowledge.",
+          "notes": "Supports licensing, compliance and policy in the energy sector."
+        },
+        {
+          "title": "Environmental and Energy Dispute Lawyer",
+          "sectors": [
+            "Law firms with energy practice",
+            "Community rights organisations",
+            "International arbitration practices"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 300,000",
+            "experienced": "400,000 - 900,000"
+          },
+          "requirements": "Call to the Bar; arbitration training (such as CIArb) is an advantage.",
+          "notes": "Handles disputes over environmental damage, contracts and community impacts."
+        }
+      ],
+      "skills": [
+        "Petroleum and contract law",
+        "Negotiation",
+        "Environmental regulation",
+        "Arbitration basics"
+      ],
+      "further_study": "LLM in Energy Law, Natural Resources Law or International Arbitration.",
+      "advice": [
+        "Read the Petroleum Industry Act and the regulator guidelines. Energy employers ask about them at interview.",
+        "Combine energy law with a finance or engineering course if you can, as energy projects need both.",
+        "Industrial and internship placements with oil companies or energy law firms are very valuable."
+      ]
+    },
+    {
+      "id": "law-intellectual-property-technology",
+      "course": "Intellectual Property and Technology Law",
+      "department": "Public and Private Law (Technology Law Pathway)",
+      "duration_years": 5,
+      "entry_requirements": "As for the LLB: five O'Level credits including English Language and Mathematics; UTME subjects typically include English, Literature in English or Government, and Economics or Computer Studies.",
+      "overview": "This pathway covers copyright, trademarks, patents, data protection, e-commerce, telecoms regulation and digital rights. It is growing quickly as Nigeria's fintech, media and software sectors expand.",
+      "career_paths": [
+        {
+          "title": "Intellectual Property Lawyer",
+          "sectors": [
+            "IP firms",
+            "Law firms with IP practices",
+            "Media and entertainment companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 300,000",
+            "experienced": "400,000 - 900,000"
+          },
+          "requirements": "Call to the Bar; trademark or patent agent training is valued.",
+          "notes": "Registers and protects trademarks, copyrights and patents, and handles infringement cases."
+        },
+        {
+          "title": "Data Protection or Privacy Officer",
+          "sectors": [
+            "Banks",
+            "Telecoms companies",
+            "Fintech companies",
+            "Data protection regulators"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "250,000 - 450,000",
+            "experienced": "450,000 - 900,000"
+          },
+          "requirements": "Knowledge of the Nigeria Data Protection Act and privacy certifications such as CIPP are valued.",
+          "notes": "Ensures personal data handling complies with the law. A fast-growing role in Nigeria."
+        },
+        {
+          "title": "Technology Legal Counsel or Regulatory Analyst",
+          "sectors": [
+            "Fintech companies",
+            "Telecoms regulators such as NCC",
+            "Tech startups"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "250,000 - 450,000",
+            "experienced": "500,000 - 1,000,000"
+          },
+          "requirements": "Call to the Bar; understanding of digital products and payments regulation.",
+          "notes": "Advises on product compliance, licensing and regulatory risk."
+        }
+      ],
+      "skills": [
+        "IP registration and enforcement",
+        "Data protection law",
+        "Contract drafting for digital products",
+        "Regulatory analysis"
+      ],
+      "further_study": "LLM in Intellectual Property, Technology Law or Data Protection.",
+      "advice": [
+        "Learn the basics of how software, apps and online payments work. Technology law employers look for legal and technical understanding.",
+        "Register for a privacy certification early, as data protection roles are growing fast.",
+        "Follow NCC and CBN regulatory updates on fintech and digital services."
+      ]
+    },
+    {
+      "id": "law-maritime-transport",
+      "course": "Maritime and Transport Law",
+      "department": "Public and Private Law (Maritime Law Pathway)",
+      "duration_years": 5,
+      "entry_requirements": "As for the LLB: five O'Level credits including English Language and Mathematics; UTME subjects typically include English, Literature in English or Government, and Economics or Geography.",
+      "overview": "This pathway covers shipping, ports, carriage of goods, marine insurance, maritime safety and transport regulation. It suits students interested in Nigeria's ports, shipping and aviation sectors.",
+      "career_paths": [
+        {
+          "title": "Maritime Legal Officer",
+          "sectors": [
+            "Nigerian Maritime Administration and Safety Agency (NIMASA)",
+            "Nigerian Ports Authority",
+            "Shipping lines"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "Call to the Bar; civil service or agency recruitment.",
+          "notes": "Handles shipping disputes, port regulation and maritime compliance."
+        },
+        {
+          "title": "Shipping or Freight Contracts Lawyer",
+          "sectors": [
+            "Shipping and freight forwarding firms",
+            "Law firms with maritime practice"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 400,000",
+            "experienced": "450,000 - 900,000"
+          },
+          "requirements": "Call to the Bar; knowledge of charter party and bills of lading.",
+          "notes": "Drafts and reviews shipping contracts and handles cargo claims."
+        },
+        {
+          "title": "Aviation or Transport Regulatory Officer",
+          "sectors": [
+            "Nigerian Civil Aviation Authority (NCAA)",
+            "Federal Ministry of Transportation"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "Civil service or agency recruitment.",
+          "notes": "Supports licensing, safety regulation and compliance in transport."
+        }
+      ],
+      "skills": [
+        "Shipping and carriage law",
+        "Contract drafting",
+        "Insurance law",
+        "International conventions"
+      ],
+      "further_study": "LLM in Maritime Law, Transport Law or International Trade Law.",
+      "advice": [
+        "Learn the basics of international shipping conventions and Incoterms. Maritime employers test this early.",
+        "Port and shipping placements give you insight into real disputes and contracts.",
+        "Maritime law is a niche with fewer lawyers, so specialist knowledge can set you apart."
+      ]
+    }
+  ],
+  "general_advice": [
+    "Read widely, including newspapers and law reports. Understanding current cases and reforms makes you a stronger candidate.",
+    "Plan for the Nigerian Law School early if you want to practise as a lawyer. Know the admission requirements and timelines.",
+    "Build a portfolio of written work, moot court performance and clinic experience. Legal employers look closely at these.",
+    "Choose a specialisation gradually. Use internships in litigation, corporate and human rights work to find your fit.",
+    "Develop strong communication skills. Courtroom advocacy, client meetings and negotiations all depend on them.",
+    "Join law students' associations and networks for mentoring, events and job leads.",
+    "Keep your integrity and professional conduct strong from the start. Reputation matters a great deal in law.",
+    "Plan for NYSC early and treat your posting as part of your career development."
+  ],
+  "disclaimer": "Salary figures are indicative estimates and vary widely by source, employer, city and public service scales. Call to the Bar, Nigerian Law School, judicial appointment and recruitment rules change over time. Check current requirements with the Nigerian Law School, the Body of Benchers, the Judicial Service Commissions and relevant agencies before making decisions."
+}

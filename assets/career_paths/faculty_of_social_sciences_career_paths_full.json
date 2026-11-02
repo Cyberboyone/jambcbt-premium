@@ -1,0 +1,336 @@
+{
+  "faculty": "Faculty of Social Sciences",
+  "country": "Nigeria",
+  "version": "2.1",
+  "currency": "NGN",
+  "salary_note": "Salary figures are indicative 2026 estimates in Naira per month. Public service pay follows federal and state salary structures, which change over time. Banks, NGOs and consultancies vary widely by tier and location. Many social science job titles do not have published salary data, so some ranges are estimates. Verify before publishing to students.",
+  "general_entry_requirements": "Five O'Level credits including English Language and Mathematics, plus UTME (JAMB) score and the university's post-UTME screening. Most social science programmes also value Government, Economics or Literature in English.",
+  "national_service": "Graduates under 30 are required to complete the NYSC programme, usually one year after graduation.",
+  "intro": "Social Sciences graduates in Nigeria work in government, banking, development agencies, research, education, human resources, media and international organisations. The faculty trains students to understand people, societies, markets and political systems. Its graduates are valued for analytical thinking, research skills and communication. This guide sets out each course, its duration and entry requirements, career paths with indicative salaries, further study and advice.",
+  "courses": [
+    {
+      "id": "soc-economics",
+      "course": "Economics",
+      "department": "Economics",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics and one of Economics, Commerce, Government or Further Mathematics; UTME subjects typically include Economics, Mathematics and English.",
+      "overview": "Economics studies how individuals, businesses and governments make decisions about scarce resources. It covers microeconomics, macroeconomics, public finance, development economics and econometrics.",
+      "career_paths": [
+        {
+          "title": "Economist or Policy Analyst",
+          "sectors": [
+            "Central Bank of Nigeria",
+            "Federal Ministry of Finance",
+            "National Bureau of Statistics",
+            "Budget Office of the Federation"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 300,000",
+            "experienced": "350,000 - 700,000"
+          },
+          "requirements": "Civil service or central bank recruitment; statistical software skills (R, Stata or Python).",
+          "notes": "Analyses inflation, growth, budgets and monetary policy. Central bank and senior federal posts pay the most in government."
+        },
+        {
+          "title": "Banking or Financial Analyst",
+          "sectors": [
+            "Commercial and merchant banks",
+            "Microfinance banks",
+            "Investment firms"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 320,000",
+            "experienced": "350,000 - 1,000,000"
+          },
+          "requirements": "CIBN professional certificates are valued; Excel financial modelling skills.",
+          "notes": "Assesses credit risk, market trends and investment opportunities. Tier 1 banks pay more than smaller banks."
+        },
+        {
+          "title": "Development Economist",
+          "sectors": [
+            "World Bank and IMF country offices",
+            "UNDP",
+            "Development NGOs"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 300,000",
+            "experienced": "400,000 - 900,000"
+          },
+          "requirements": "MSc in Economics or Development Studies is usually expected for international roles.",
+          "notes": "Designs and evaluates programmes on poverty, growth and social services. Donor-funded roles pay the most."
+        },
+        {
+          "title": "Economic Research Officer",
+          "sectors": [
+            "Think tanks",
+            "Universities",
+            "Research units of banks and companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 220,000",
+            "experienced": "300,000 - 550,000"
+          },
+          "requirements": "Research writing skills; MSc preferred for senior research roles.",
+          "notes": "Produces research reports and forecasts for decision makers."
+        }
+      ],
+      "skills": [
+        "Econometrics and statistics",
+        "Excel and R or Stata",
+        "Economic modelling",
+        "Clear policy writing"
+      ],
+      "further_study": "MSc or PhD in Economics, Finance, Development Economics or Econometrics. Professional certifications such as CFA are valued in finance.",
+      "advice": [
+        "Learn statistical software such as R, Stata or Python. Most economics employers now test these skills.",
+        "Follow CBN monetary policy announcements and NBS inflation reports. Discussing them confidently helps at interview.",
+        "Build a short portfolio of analysis, such as a commentary on a current economic issue, to show your thinking."
+      ]
+    },
+    {
+      "id": "soc-political-science",
+      "course": "Political Science",
+      "department": "Political Science",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics and Government or History; UTME subjects typically include Government, English and Economics or Literature in English.",
+      "overview": "Political Science studies governance, public institutions, elections, political behaviour, public policy and international relations. It prepares students for public service, diplomacy, policy and advocacy.",
+      "career_paths": [
+        {
+          "title": "Public Administrator or Civil Servant",
+          "sectors": [
+            "Federal and state ministries",
+            "Federal Civil Service Commission",
+            "Local government councils"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "80,000 - 180,000",
+            "experienced": "200,000 - 400,000"
+          },
+          "requirements": "Entry through civil service recruitment and aptitude tests; pay follows federal or state salary structures.",
+          "notes": "Pay rises with grade level. Entry grade levels vary by state."
+        },
+        {
+          "title": "Diplomat or Foreign Service Officer",
+          "sectors": [
+            "Federal Ministry of Foreign Affairs",
+            "Nigerian embassies and consulates"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 400,000",
+            "experienced": "400,000 - 800,000"
+          },
+          "requirements": "Competitive federal recruitment and training; French or another foreign language is an advantage.",
+          "notes": "Postings abroad usually include allowances, so total pay can be higher than the base figures."
+        },
+        {
+          "title": "Policy Analyst or Political Risk Consultant",
+          "sectors": [
+            "Consulting firms",
+            "Think tanks",
+            "Business and investment advisory firms"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 300,000",
+            "experienced": "350,000 - 700,000"
+          },
+          "requirements": "Strong briefing and report writing; MSc in Public Policy or International Relations is an advantage.",
+          "notes": "Advises organisations on political developments and policy risks."
+        },
+        {
+          "title": "Election or Governance Officer",
+          "sectors": [
+            "Independent National Electoral Commission (INEC)",
+            "State electoral commissions",
+            "Governance and democracy NGOs"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 250,000",
+            "experienced": "250,000 - 500,000"
+          },
+          "requirements": "Commission or NGO recruitment; civic education and monitoring experience.",
+          "notes": "Works on electoral processes, civic education and democratic governance."
+        }
+      ],
+      "skills": [
+        "Policy analysis",
+        "Research design",
+        "Public speaking",
+        "Writing briefing notes"
+      ],
+      "further_study": "MSc or PhD in Political Science, International Relations, Public Administration or Public Policy. A Master's in Public Policy suits many government and NGO roles.",
+      "advice": [
+        "Public service jobs are competitive. Prepare early for aptitude tests and interviews used in recruitment.",
+        "Learn to write short briefing notes. Policy and government roles depend on clear, concise writing.",
+        "Follow current affairs closely, and read a range of sources so you can explain different perspectives fairly."
+      ]
+    },
+    {
+      "id": "soc-psychology",
+      "course": "Psychology",
+      "department": "Psychology",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics and Biology or a social science; UTME subjects typically include Biology, English and Government, Economics or Mathematics.",
+      "overview": "Psychology studies human thought, emotion and behaviour. The course covers research methods, development, social, cognitive and clinical psychology, and provides a foundation for counselling, human resources and health-related work.",
+      "career_paths": [
+        {
+          "title": "Human Resources Officer",
+          "sectors": [
+            "Banks",
+            "Telecoms companies",
+            "Multinational firms",
+            "Government agencies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 300,000",
+            "experienced": "350,000 - 700,000"
+          },
+          "requirements": "CIPM membership is a useful professional qualification.",
+          "notes": "Works on recruitment, assessment, training and staff wellbeing."
+        },
+        {
+          "title": "Counselling Psychologist",
+          "sectors": [
+            "Hospitals",
+            "Universities",
+            "Private practice"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 250,000",
+            "experienced": "250,000 - 450,000"
+          },
+          "requirements": "Postgraduate training (MSc or M.Ed) and professional accreditation for clinical or counselling practice.",
+          "notes": "Clinical and counselling roles normally require postgraduate training and professional accreditation."
+        },
+        {
+          "title": "Research Officer",
+          "sectors": [
+            "Research institutes",
+            "Universities",
+            "Market research firms"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 220,000",
+            "experienced": "250,000 - 450,000"
+          },
+          "requirements": "SPSS or R skills; MSc for senior research roles.",
+          "notes": "Designs surveys and experiments and analyses behavioural data."
+        },
+        {
+          "title": "Organisational or Consumer Psychologist",
+          "sectors": [
+            "Marketing agencies",
+            "Consulting firms",
+            "Organisational development teams"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "180,000 - 350,000",
+            "experienced": "400,000 - 700,000"
+          },
+          "requirements": "Industrial and organisational psychology training is an advantage; data skills are expected.",
+          "notes": "Applies psychology to workplace performance and customer behaviour."
+        }
+      ],
+      "skills": [
+        "Research methods and statistics (SPSS or R)",
+        "Interviewing and assessment",
+        "Ethics in research",
+        "Active listening"
+      ],
+      "further_study": "MSc or PhD in Clinical, Counselling, Industrial and Organisational Psychology. Postgraduate training is usually required for clinical practice.",
+      "advice": [
+        "Learn SPSS or R. Research and HR roles depend on data skills as much as psychology knowledge.",
+        "If you plan clinical work, start looking at postgraduate programmes and accreditation requirements early.",
+        "Volunteer in community or counselling settings to build practical experience and clarify your interests."
+      ]
+    },
+    {
+      "id": "soc-sociology",
+      "course": "Sociology",
+      "department": "Sociology",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics and a social science subject; UTME subjects typically include Government, English and Economics or Literature in English.",
+      "overview": "Sociology studies social structures, institutions, inequality, culture and social change. It trains students to analyse communities and social problems, and it is useful for development, research and public service.",
+      "career_paths": [
+        {
+          "title": "Development or Programme Officer",
+          "sectors": [
+            "NGOs",
+            "UN agencies",
+            "State social development ministries"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "Programme design and monitoring experience; MSc in Development Studies is an advantage.",
+          "notes": "Designs and monitors programmes on gender, health, education and livelihoods. Donor-funded roles pay more than government ones."
+        },
+        {
+          "title": "Social Researcher",
+          "sectors": [
+            "Research institutes",
+            "Universities",
+            "Market and opinion research firms"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 220,000",
+            "experienced": "250,000 - 450,000"
+          },
+          "requirements": "Qualitative and quantitative research skills; NVivo or SPSS is an advantage.",
+          "notes": "Conducts qualitative and quantitative studies on social issues."
+        },
+        {
+          "title": "Community Relations Officer",
+          "sectors": [
+            "Oil and gas companies",
+            "Mining firms",
+            "Telecoms and infrastructure companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 400,000",
+            "experienced": "400,000 - 800,000"
+          },
+          "requirements": "Stakeholder engagement and conflict resolution training.",
+          "notes": "Manages relations between companies and host communities. Oil and gas firms usually pay the most."
+        },
+        {
+          "title": "Labour or Social Welfare Officer",
+          "sectors": [
+            "Ministries of labour and social development",
+            "Trade unions",
+            "Welfare organisations"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "100,000 - 180,000",
+            "experienced": "200,000 - 400,000"
+          },
+          "requirements": "Civil service recruitment for government posts.",
+          "notes": "Supports workers, vulnerable groups and social protection programmes."
+        }
+      ],
+      "skills": [
+        "Qualitative research and interviewing",
+        "Survey design",
+        "Focus group facilitation",
+        "Report writing"
+      ],
+      "further_study": "MSc or PhD in Sociology, Development Studies, Gender Studies or Social Research Methods.",
+      "advice": [
+        "Learn both qualitative and quantitative methods. Employers often need someone who can do both.",
+        "Community relations and development jobs are often in the field. Be ready for travel and fieldwork.",
+        "Build experience through NGO volunteering or research assistant roles during your studies."
+      ]
+    }
+  ],
+  "general_advice": [
+    "Social science graduates are valued for analysis and communication. Practise explaining your research clearly to non-specialists.",
+    "Learn at least one data tool, such as Excel, SPSS, R or Stata. It widens your options considerably.",
+    "Write well. Briefing notes, reports and proposals are part of most social science careers.",
+    "Use internships and volunteer work to test different areas before choosing a specialisation.",
+    "Keep a record of your research projects, presentations and fieldwork. They are useful evidence in applications.",
+    "Join professional associations and student groups for networking, mentoring and job information.",
+    "Stay informed about national and international issues, and read sources across different viewpoints.",
+    "Plan for NYSC early and treat your posting as part of your career development."
+  ],
+  "disclaimer": "Salary figures are indicative estimates and change over time. Public service pay follows federal and state structures, and private employers set their own rates. Recruitment processes and qualifications also change. Check current requirements with the relevant employers, government commissions and professional bodies before making decisions."
+}

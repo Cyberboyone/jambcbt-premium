@@ -1,0 +1,331 @@
+{
+  "faculty": "Faculty of Health Sciences",
+  "country": "Nigeria",
+  "version": "2.1",
+  "currency": "NGN",
+  "salary_note": "Salary figures are indicative 2026 estimates in Naira per month. Federal health workers in many cadres are paid on the CONHESS structure, which sets official basic pay, while private hospitals, clinics and pharmacies set their own rates. Sources disagree, especially for doctors and medical laboratory scientists. Verify before publishing to students.",
+  "general_entry_requirements": "Five O'Level credits including English Language, Mathematics, Biology, Chemistry and Physics, plus UTME (JAMB) score and the university's post-UTME screening. Medicine and pharmacy have additional competitive cut-offs set by each university.",
+  "national_service": "Graduates under 30 are required to complete the NYSC programme, usually one year after graduation. Health graduates also complete a clinical or professional internship before licensing, as listed for each course.",
+  "intro": "Health Sciences graduates in Nigeria work in hospitals, clinics, laboratories, pharmacies, public health agencies, research institutes and the pharmaceutical industry. Most health careers require registration and licensing with a statutory council after graduation: the Medical and Dental Council of Nigeria (MDCN), the Pharmacists Council of Nigeria (PCN), the Nursing and Midwifery Council of Nigeria (NMCN) or the Medical Laboratory Science Council of Nigeria (MLSCN). This guide sets out each course, its duration and entry requirements, career paths with indicative salaries, licensing needs, further study and advice.",
+  "courses": [
+    {
+      "id": "health-medicine",
+      "course": "Medicine and Surgery (MBBS)",
+      "department": "Medicine and Surgery",
+      "duration_years": 6,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Biology, Chemistry and Physics in one sitting; UTME subjects Biology, Chemistry, Physics and English, with a high score and passing the university's post-UTME screening.",
+      "overview": "The MBBS trains doctors in clinical medicine, surgery, diagnosis and patient care. It is one of the most demanding and competitive courses in Nigeria. It is usually five years of study followed by a compulsory one-year internship (housemanship) before licensing. Your six-year total includes that internship.",
+      "career_paths": [
+        {
+          "title": "Medical Officer or General Practitioner",
+          "sectors": [
+            "Teaching and general hospitals",
+            "Primary health care centres",
+            "Private hospitals and clinics"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "250,000 - 400,000",
+            "experienced": "400,000 - 800,000"
+          },
+          "requirements": "MDCN registration and completion of housemanship; MDCN licensing examination.",
+          "notes": "Public sector pay follows CONHESS scales. Private practice can pay more or less."
+        },
+        {
+          "title": "Specialist Physician or Surgeon",
+          "sectors": [
+            "Federal and state teaching hospitals",
+            "Specialist hospitals"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "400,000 - 700,000",
+            "experienced": "800,000 - 1,800,000"
+          },
+          "requirements": "Postgraduate specialist training through the National Postgraduate Medical College of Nigeria or a university residency programme; MDCN specialist registration.",
+          "notes": "Specialist pay is much higher than general practice, but training takes several more years."
+        },
+        {
+          "title": "Public Health Physician",
+          "sectors": [
+            "Federal and state ministries of health",
+            "NCDC",
+            "WHO and UNICEF country offices"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "300,000 - 500,000",
+            "experienced": "600,000 - 1,200,000"
+          },
+          "requirements": "MDCN registration; MPH or public health training is usually expected.",
+          "notes": "Works on disease control, health policy and immunisation programmes. International agencies pay more."
+        },
+        {
+          "title": "Medical Researcher",
+          "sectors": [
+            "Universities",
+            "NIMR and other research institutes",
+            "Global health research programmes"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "250,000 - 450,000",
+            "experienced": "450,000 - 900,000"
+          },
+          "requirements": "MDCN registration; MSc or PhD for leadership roles.",
+          "notes": "Combines clinical work with research, often requiring postgraduate study."
+        }
+      ],
+      "skills": [
+        "Clinical examination",
+        "Medical record keeping",
+        "Communication with patients and families",
+        "Evidence-based decision making"
+      ],
+      "further_study": "Postgraduate specialist training (residency), MSc in Public Health, or a PhD for research careers.",
+      "advice": [
+        "Plan for the MDCN licensing examination and housemanship early. Knowing the timelines reduces stress later.",
+        "Clinical skills are built through consistent practice. Make the most of ward rounds, clinical postings and practical sessions.",
+        "Take care of your wellbeing. Peer support, mentors and counselling services make a real difference in medical training."
+      ]
+    },
+    {
+      "id": "health-pharmacy",
+      "course": "Pharmacy",
+      "department": "Pharmacy",
+      "duration_years": 5,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Biology, Chemistry and Physics in one sitting; UTME subjects Chemistry, Biology or Physics, Mathematics and English.",
+      "overview": "Pharmacy covers medicines, their chemistry, how they act in the body, how they are made and how they are safely dispensed. It is central to hospitals, community pharmacies and the pharmaceutical industry. A one-year internship (industrial placement) follows the five-year course before PCN registration.",
+      "career_paths": [
+        {
+          "title": "Community or Retail Pharmacist",
+          "sectors": [
+            "Community pharmacies",
+            "Pharmacy chains",
+            "Drug stores"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 350,000",
+            "experienced": "350,000 - 700,000"
+          },
+          "requirements": "PCN registration after the internship year.",
+          "notes": "Pay varies greatly by location and whether you own or manage the pharmacy."
+        },
+        {
+          "title": "Hospital Pharmacist",
+          "sectors": [
+            "Teaching and general hospitals",
+            "Specialist hospitals"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 350,000",
+            "experienced": "400,000 - 750,000"
+          },
+          "requirements": "PCN registration; federal hospitals pay on CONHESS scales.",
+          "notes": "Manages hospital medicine supply, clinical advice and dosing."
+        },
+        {
+          "title": "Pharmaceutical Production or Quality Assurance Officer",
+          "sectors": [
+            "Local drug manufacturers",
+            "Pharmaceutical companies",
+            "NAFDAC-regulated firms"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 350,000",
+            "experienced": "400,000 - 800,000"
+          },
+          "requirements": "PCN registration; GMP training is valued.",
+          "notes": "Ensures medicines are produced and tested to standard."
+        },
+        {
+          "title": "Regulatory Affairs Officer",
+          "sectors": [
+            "NAFDAC",
+            "PCN",
+            "Pharmaceutical companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "250,000 - 450,000",
+            "experienced": "450,000 - 900,000"
+          },
+          "requirements": "PCN registration; regulatory affairs training or certification.",
+          "notes": "Manages drug registration, safety reporting and compliance."
+        }
+      ],
+      "skills": [
+        "Pharmacology knowledge",
+        "Dispensing and compounding",
+        "Drug information and counselling",
+        "Regulatory knowledge"
+      ],
+      "further_study": "MSc or PhD in Clinical Pharmacy, Pharmacology or Pharmaceutics. Specialist certificates support hospital and research roles.",
+      "advice": [
+        "The internship year is required before PCN registration. Choose placements carefully, as they often lead to job offers.",
+        "Learn drug information resources and clinical guidelines. Pharmacists are judged on the quality of their advice.",
+        "Keep up with NAFDAC rules on counterfeit drugs and product safety, as they are a frequent interview topic."
+      ]
+    },
+    {
+      "id": "health-nursing",
+      "course": "Nursing Science",
+      "department": "Nursing Science",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Biology, Chemistry and Physics or Agricultural Science; UTME subjects Biology, Chemistry, English and Mathematics or Physics.",
+      "overview": "Nursing Science prepares students to provide patient care, manage clinical situations, support health promotion and work as part of multidisciplinary health teams. Graduates register with NMCN, usually after completing a licensing examination.",
+      "career_paths": [
+        {
+          "title": "Registered Nurse",
+          "sectors": [
+            "Teaching and general hospitals",
+            "Private hospitals",
+            "Specialist clinics"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 200,000",
+            "experienced": "210,000 - 400,000"
+          },
+          "requirements": "NMCN registration and licensing examination.",
+          "notes": "Federal hospitals use the CONHESS scale. Senior nurses in private hospitals can earn more, up to about ₦550,000."
+        },
+        {
+          "title": "Midwife",
+          "sectors": [
+            "Maternity hospitals",
+            "Primary health care centres",
+            "NGOs focused on maternal health"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 200,000",
+            "experienced": "210,000 - 400,000"
+          },
+          "requirements": "NMCN registration; midwifery training or certification.",
+          "notes": "Pay follows the same CONHESS scale as nursing in public hospitals."
+        },
+        {
+          "title": "Community Health Nurse",
+          "sectors": [
+            "State primary health care agencies",
+            "Public health programmes",
+            "NGOs"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 200,000",
+            "experienced": "200,000 - 350,000"
+          },
+          "requirements": "NMCN registration; public health or community nursing training is an advantage.",
+          "notes": "Delivers health education, immunisation and outreach."
+        },
+        {
+          "title": "Nurse Educator or Clinical Instructor",
+          "sectors": [
+            "Schools of nursing",
+            "Universities",
+            "Hospital training units"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 350,000",
+            "experienced": "350,000 - 600,000"
+          },
+          "requirements": "NMCN registration; MSc in Nursing usually required.",
+          "notes": "Teaching pay follows academic scales."
+        }
+      ],
+      "skills": [
+        "Clinical assessment",
+        "Medication administration",
+        "Patient communication",
+        "Infection prevention"
+      ],
+      "further_study": "MSc in Nursing, Public Health Nursing, Midwifery or Nursing Education.",
+      "advice": [
+        "Clinical placements are central to nursing training. Ask questions, observe closely and practise safely.",
+        "Learn infection prevention and safety procedures thoroughly. Employers check these in interviews and during probation.",
+        "Nursing is emotionally demanding. Build habits for rest and peer support from the start."
+      ]
+    },
+    {
+      "id": "health-medical-lab",
+      "course": "Medical Laboratory Science",
+      "department": "Medical Laboratory Science",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Biology, Chemistry and Physics or Agricultural Science; UTME subjects Biology, Chemistry, English and Mathematics or Physics.",
+      "overview": "Medical Laboratory Science trains students to test samples from patients, including blood, urine and tissue, to help doctors diagnose and monitor disease. Graduates register with MLSCN.",
+      "career_paths": [
+        {
+          "title": "Medical Laboratory Scientist",
+          "sectors": [
+            "Teaching and general hospitals",
+            "Private diagnostic laboratories",
+            "Specialist clinics"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "110,000 - 200,000",
+            "experienced": "250,000 - 450,000"
+          },
+          "requirements": "MLSCN registration and licensing.",
+          "notes": "Entry pay varies widely. Private diagnostic labs in larger cities often pay more than general hospitals."
+        },
+        {
+          "title": "Haematologist or Blood Bank Scientist",
+          "sectors": [
+            "Blood transfusion services",
+            "Hospitals with haematology units"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 250,000",
+            "experienced": "300,000 - 550,000"
+          },
+          "requirements": "MLSCN registration; haematology specialisation or postgraduate training.",
+          "notes": "Manages blood tests, transfusion safety and blood bank services."
+        },
+        {
+          "title": "Microbiology or Parasitology Scientist",
+          "sectors": [
+            "Public health laboratories",
+            "NCDC",
+            "Research institutes"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 250,000",
+            "experienced": "300,000 - 550,000"
+          },
+          "requirements": "MLSCN registration; MSc in Medical Microbiology often needed for senior roles.",
+          "notes": "Identifies infections and monitors disease outbreaks."
+        },
+        {
+          "title": "Laboratory Quality Manager",
+          "sectors": [
+            "Accredited diagnostic laboratories",
+            "Pharmaceutical and food testing firms"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "250,000 - 400,000",
+            "experienced": "450,000 - 800,000"
+          },
+          "requirements": "MLSCN registration; quality management training such as ISO 15189 knowledge.",
+          "notes": "Manages laboratory accreditation, quality systems and staff training."
+        }
+      ],
+      "skills": [
+        "Laboratory techniques",
+        "Quality control",
+        "Biosafety",
+        "Accurate record keeping"
+      ],
+      "further_study": "MSc or PhD in Medical Microbiology, Haematology, Chemical Pathology or Public Health.",
+      "advice": [
+        "Accuracy is everything in the laboratory. Build a habit of double-checking results and documenting carefully.",
+        "Learn laboratory quality systems and accreditation standards, as diagnostic labs increasingly require them.",
+        "Keep up with MLSCN registration requirements and plan for them early."
+      ]
+    }
+  ],
+  "general_advice": [
+    "Health careers depend on licensing. Know the registration requirements of your council and keep your records complete from the start.",
+    "Clinical and practical training is essential. Attend every posting or practical session you can.",
+    "Learn to communicate with patients clearly and kindly. This skill is valued in every health career.",
+    "Protect your wellbeing. Health training is demanding, so build routines for rest, exercise and peer support.",
+    "Keep your study notes and clinical logbooks organised. They are required for many licensing exams and internships.",
+    "Choose a specialisation gradually. Use placements to explore public health, research, hospitals or industry.",
+    "Stay informed about public health issues in Nigeria, such as immunisation, maternal health and infectious disease control.",
+    "This guide is for career information only. It is not medical advice. Consult qualified professionals for any health concerns."
+  ],
+  "disclaimer": "Salary figures are indicative estimates. CONHESS and other public health pay scales change over time, and private employers set their own rates. Licensing requirements, housemanship and internship rules also change. Check current details with MDCN, PCN, NMCN, MLSCN, the relevant hospitals and employers before making decisions."
+}

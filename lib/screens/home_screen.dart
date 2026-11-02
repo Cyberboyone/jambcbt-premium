@@ -5,6 +5,7 @@ import '../config/theme.dart';
 import '../config/constants.dart';
 import '../config/routes.dart';
 import '../models/course.dart';
+import '../models/study_material.dart';
 import '../providers/profile_provider.dart';
 import '../providers/course_provider.dart';
 import '../providers/quiz_provider.dart';
@@ -51,7 +52,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildActiveTab() {
     switch (_currentTab) {
       case 0:
-        return const _HomeTab();
+        return _HomeTab(onNavigate: _onTabChanged);
       case 1:
         return const StudyMaterialsScreen();
       case 2:
@@ -59,13 +60,17 @@ class _HomeScreenState extends State<HomeScreen> {
       case 3:
         return const LeaderboardScreen(isEmbedded: true);
       default:
-        return const _HomeTab();
+        return _HomeTab(onNavigate: _onTabChanged);
     }
   }
 }
 
 class _HomeTab extends StatelessWidget {
-  const _HomeTab();
+  /// Switches the shell to another bottom-nav tab
+  /// (0 Home, 1 Library, 2 Practice, 3 Ranks).
+  final ValueChanged<int> onNavigate;
+
+  const _HomeTab({required this.onNavigate});
 
   @override
   Widget build(BuildContext context) {
@@ -356,67 +361,64 @@ class _HomeTab extends StatelessWidget {
               ),
               const SizedBox(height: 24.0),
 
-              // FEATURED: Study Library & Offline PDFs Card
-              GestureDetector(
-                onTap: () => Navigator.pushNamed(context, AppRoutes.materials),
-                child: Container(
-                  decoration: BoxDecoration(
-                    gradient: AppColors.primaryGradient,
-                    borderRadius: BorderRadius.circular(20.0),
-                    boxShadow: AppColors.clayShadowSmall,
+              // Explore: feature cards
+              Text(
+                'Explore',
+                style: TextStyle(
+                    fontSize: 16.5,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.textPrimary),
+              ),
+              const SizedBox(height: 12.0),
+              GridView.count(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                crossAxisCount: 2,
+                mainAxisSpacing: 12.0,
+                crossAxisSpacing: 12.0,
+                childAspectRatio: 1.42,
+                children: [
+                  _featureCard(
+                    context,
+                    icon: Icons.auto_stories_rounded,
+                    color: AppColors.primary,
+                    title: 'Study Materials',
+                    subtitle: 'Offline books, past questions & Post-UTME',
+                    onTap: () =>
+                        Navigator.pushNamed(context, AppRoutes.materials),
                   ),
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 18.0, vertical: 16.0),
-                  child: Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(10.0),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.2),
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(Icons.auto_stories_rounded,
-                            color: Colors.white, size: 24.0),
-                      ),
-                      const SizedBox(width: 14.0),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Row(
-                              children: [
-                                Text(
-                                  'Study Library & PDFs',
-                                  style: TextStyle(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w800,
-                                      fontSize: 15.0),
-                                ),
-                                SizedBox(width: 8.0),
-                                Text(
-                                  '40+ Books',
-                                  style: TextStyle(
-                                      color: Colors.white70,
-                                      fontSize: 11.0,
-                                      fontWeight: FontWeight.bold),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 2.0),
-                            Text(
-                              'Physics, Chem, Bio, Eng volumes & Post-UTME papers',
-                              style: TextStyle(
-                                  color: Colors.white.withOpacity(0.85),
-                                  fontSize: 11.5),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const Icon(Icons.arrow_forward_ios_rounded,
-                          color: Colors.white70, size: 16.0),
-                    ],
+                  _featureCard(
+                    context,
+                    icon: Icons.work_outline_rounded,
+                    color: AppColors.secondary,
+                    title: 'Career Paths',
+                    subtitle: 'Courses, subjects & where they lead',
+                    onTap: () =>
+                        Navigator.pushNamed(context, AppRoutes.careerPaths),
                   ),
-                ),
+                  _featureCard(
+                    context,
+                    icon: Icons.menu_book_rounded,
+                    color: AppColors.accent,
+                    title: 'Past Questions',
+                    subtitle: 'Jump straight to past-question papers',
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const StudyMaterialsScreen(
+                            initialCategory: MaterialCategory.pastQuestion),
+                      ),
+                    ),
+                  ),
+                  _featureCard(
+                    context,
+                    icon: Icons.quiz_rounded,
+                    color: AppColors.xp,
+                    title: 'Practice & Exam',
+                    subtitle: 'Untimed practice & timed CBT',
+                    onTap: () => onNavigate(2),
+                  ),
+                ],
               ),
               const SizedBox(height: 24.0),
 
@@ -477,104 +479,6 @@ class _HomeTab extends StatelessWidget {
               ),
               const SizedBox(height: 12.0),
 
-              // Start Session Cards
-              Row(
-                children: [
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: () {
-                        final quizProvider =
-                            Provider.of<QuizProvider>(context, listen: false);
-                        final courseProvider =
-                            Provider.of<CourseProvider>(context, listen: false);
-                        if (courseProvider.courses.isNotEmpty) {
-                          _showCoursePicker(context, courseProvider.courses,
-                              quizProvider, QuizMode.practice);
-                        }
-                      },
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: AppColors.primary.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(20.0),
-                          border: Border.all(
-                              color: AppColors.primary.withOpacity(0.3),
-                              width: 1),
-                        ),
-                        padding: const EdgeInsets.all(16.0),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Icon(Icons.quiz_rounded,
-                                color: AppColors.primary, size: 28.0),
-                            const SizedBox(height: 10.0),
-                            Text(
-                              'Practice',
-                              style: TextStyle(
-                                  color: AppColors.textPrimary,
-                                  fontSize: 15.0,
-                                  fontWeight: FontWeight.w800),
-                            ),
-                            const SizedBox(height: 3.0),
-                            Text(
-                              'Learn at your own pace',
-                              style: TextStyle(
-                                  color: AppColors.textSecondary,
-                                  fontSize: 11.0),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12.0),
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: () {
-                        final quizProvider =
-                            Provider.of<QuizProvider>(context, listen: false);
-                        final courseProvider =
-                            Provider.of<CourseProvider>(context, listen: false);
-                        if (courseProvider.courses.isNotEmpty) {
-                          _showCoursePicker(context, courseProvider.courses,
-                              quizProvider, QuizMode.exam);
-                        }
-                      },
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: AppColors.secondary.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(20.0),
-                          border: Border.all(
-                              color: AppColors.secondary.withOpacity(0.3),
-                              width: 1),
-                        ),
-                        padding: const EdgeInsets.all(16.0),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Icon(Icons.timer_outlined,
-                                color: AppColors.secondary, size: 28.0),
-                            const SizedBox(height: 10.0),
-                            Text(
-                              'Exam',
-                              style: TextStyle(
-                                  color: AppColors.textPrimary,
-                                  fontSize: 15.0,
-                                  fontWeight: FontWeight.w800),
-                            ),
-                            const SizedBox(height: 3.0),
-                            Text(
-                              'Timed test simulation',
-                              style: TextStyle(
-                                  color: AppColors.textSecondary,
-                                  fontSize: 11.0),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
               const SizedBox(height: 20.0),
 
               ..._buildCourseListWithBanners(
@@ -583,6 +487,65 @@ class _HomeTab extends StatelessWidget {
               const PoweredByFooter(),
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _featureCard(
+    BuildContext context, {
+    required IconData icon,
+    required Color color,
+    required String title,
+    required String subtitle,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(12.0),
+        decoration: BoxDecoration(
+          color: color.withOpacity(0.08),
+          borderRadius: BorderRadius.circular(18.0),
+          border: Border.all(color: color.withOpacity(0.3), width: 1),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(7.0),
+                  decoration: BoxDecoration(
+                    color: color.withOpacity(0.15),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(icon, color: color, size: 18.0),
+                ),
+                const Spacer(),
+                Icon(Icons.arrow_forward_ios_rounded,
+                    color: AppColors.textMuted, size: 12.0),
+              ],
+            ),
+            const SizedBox(height: 8.0),
+            Text(
+              title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.textPrimary),
+            ),
+            const SizedBox(height: 2.0),
+            Text(
+              subtitle,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                  fontSize: 10.5, color: AppColors.textSecondary, height: 1.25),
+            ),
+          ],
         ),
       ),
     );
@@ -666,77 +629,6 @@ class _HomeTab extends StatelessWidget {
                     color: AppColors.primary, fontWeight: FontWeight.bold)),
           ),
         ],
-      ),
-    );
-  }
-
-  void _showCoursePicker(BuildContext context, List<Course> courses,
-      QuizProvider quizProvider, QuizMode mode) {
-    showModalBottomSheet(
-      context: context,
-      shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24.0))),
-      backgroundColor: AppColors.surface,
-      builder: (context) => ConstrainedBox(
-        constraints: BoxConstraints(
-          maxHeight: MediaQuery.of(context).size.height * 0.6,
-        ),
-        child: ListView(
-          shrinkWrap: true,
-          padding: const EdgeInsets.symmetric(horizontal: 22.0, vertical: 24.0),
-          children: [
-            Text(
-              mode == QuizMode.practice
-                  ? 'Select Practice Course'
-                  : 'Select Exam Course',
-              style: const TextStyle(
-                  fontSize: 18.0,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.primary),
-            ),
-            const SizedBox(height: 18.0),
-            ...courses.map((course) => Container(
-                  margin: const EdgeInsets.only(bottom: 10.0),
-                  child: ListTile(
-                    leading: CircleAvatar(
-                      backgroundColor: course.color.withOpacity(0.2),
-                      child: Text(course.icon),
-                    ),
-                    title: Text(course.code,
-                        style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.primary)),
-                    subtitle: Text(course.name,
-                        style: TextStyle(
-                            fontSize: 12.0, color: AppColors.textSecondary)),
-                    trailing: Icon(Icons.chevron_right_rounded,
-                        color: AppColors.textMuted),
-                    tileColor: AppColors.card,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16.0),
-                      side: BorderSide(color: AppColors.border),
-                    ),
-                    onTap: () {
-                      Navigator.pop(context);
-                      final settingsProvider =
-                          Provider.of<SettingsProvider>(context, listen: false);
-                      quizProvider
-                          .startSession(
-                              course: course,
-                              mode: mode,
-                              soundOn: settingsProvider.settings.soundOn)
-                          .then((_) {
-                        if (mode == QuizMode.practice) {
-                          Navigator.pushNamed(context, AppRoutes.practice);
-                        } else {
-                          Navigator.pushNamed(context, AppRoutes.exam);
-                        }
-                      });
-                    },
-                  ),
-                )),
-          ],
-        ),
       ),
     );
   }

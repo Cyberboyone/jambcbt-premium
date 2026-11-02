@@ -21,6 +21,7 @@ import 'screens/shop_screen.dart';
 import 'screens/badges_screen.dart';
 import 'screens/activation_screen.dart';
 import 'screens/study_materials_screen.dart';
+import 'screens/career_paths_screen.dart';
 
 class JambCbtApp extends StatefulWidget {
   const JambCbtApp({super.key});
@@ -99,6 +100,7 @@ class _JambCbtAppState extends State<JambCbtApp> with WidgetsBindingObserver {
               AppRoutes.badges: (context) => const BadgesScreen(),
               AppRoutes.activation: (context) => const ActivationScreen(),
               AppRoutes.materials: (context) => const StudyMaterialsScreen(),
+              AppRoutes.careerPaths: (context) => const CareerPathsScreen(),
             },
             onUnknownRoute: (settings) => MaterialPageRoute(
               builder: (_) => const Scaffold(

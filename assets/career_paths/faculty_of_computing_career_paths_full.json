@@ -1,0 +1,340 @@
+{
+  "faculty": "Faculty of Computing and Information Sciences",
+  "country": "Nigeria",
+  "version": "2.1",
+  "currency": "NGN",
+  "salary_note": "Salary figures are indicative 2026 estimates in Naira per month. Tech salaries in Nigeria vary widely: fintech and multinational employers pay far more than small firms, and some sources report much higher figures than others. Freelance and remote work priced in dollars can change income significantly. Verify before publishing to students.",
+  "general_entry_requirements": "Five O'Level credits including English Language, Mathematics and Physics or Further Mathematics, plus UTME (JAMB) score and the university's post-UTME screening. Mathematics and Physics are usually required for computing programmes.",
+  "national_service": "Graduates under 30 are required to complete the NYSC programme, usually one year after graduation.",
+  "intro": "Computing and Information Sciences graduates in Nigeria work in banking and fintech, telecoms, software development, cybersecurity, government digital services and business technology. Demand is strong for people who can build, secure and manage digital systems. Computer Science is covered in the Faculty of Science guide, so this guide focuses on information technology, software engineering, information systems and cybersecurity. Each course lists its duration, entry requirements, career paths with indicative salaries, certifications, further study and advice.",
+  "courses": [
+    {
+      "id": "comp-information-technology",
+      "course": "Information Technology",
+      "department": "Information Technology",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics and Physics or Further Mathematics; UTME subjects Mathematics, Physics or Chemistry, and English.",
+      "overview": "Information Technology focuses on the practical management of computer systems, networks, servers, databases and user support. It prepares students to keep organisations' technology running reliably and securely.",
+      "career_paths": [
+        {
+          "title": "Systems or Network Administrator",
+          "sectors": [
+            "Banks",
+            "Hospitals",
+            "Universities",
+            "Government agencies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 250,000",
+            "experienced": "250,000 - 500,000"
+          },
+          "requirements": "CompTIA Network+ or Microsoft certifications are valued.",
+          "notes": "Installs, configures and maintains servers, networks and operating systems."
+        },
+        {
+          "title": "IT Support or Helpdesk Manager",
+          "sectors": [
+            "Corporate IT departments",
+            "Telecoms companies",
+            "Outsourced IT service providers"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "100,000 - 200,000",
+            "experienced": "250,000 - 450,000"
+          },
+          "requirements": "CompTIA A+ or ITIL foundation certification.",
+          "notes": "Leads support teams and manages incidents and service levels."
+        },
+        {
+          "title": "Cloud Support Engineer",
+          "sectors": [
+            "Cloud service partners",
+            "Fintech companies",
+            "Software houses"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 350,000",
+            "experienced": "400,000 - 750,000"
+          },
+          "requirements": "AWS, Azure or Google Cloud associate certifications.",
+          "notes": "Manages cloud infrastructure on major platforms."
+        },
+        {
+          "title": "Database Administrator",
+          "sectors": [
+            "Banks",
+            "Telecoms companies",
+            "E-commerce businesses"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 350,000",
+            "experienced": "400,000 - 700,000"
+          },
+          "requirements": "SQL and database platform certifications are valued.",
+          "notes": "Manages databases, backups, performance and data access."
+        }
+      ],
+      "skills": [
+        "Windows and Linux administration",
+        "Networking fundamentals",
+        "Cloud platforms",
+        "Scripting (PowerShell or Bash)"
+      ],
+      "further_study": "MSc in Information Technology or Cloud Computing. Vendor certifications such as CompTIA, Microsoft, AWS and Cisco are widely recognised.",
+      "advice": [
+        "Earn at least one vendor certification in networking or cloud while studying. Employers often shortlist on certifications.",
+        "Build a home lab with virtual machines or a spare computer to practise server and network setup. This is strong evidence of skill.",
+        "Learn scripting to automate routine tasks. It is one of the most valued skills for entry-level IT roles."
+      ]
+    },
+    {
+      "id": "comp-software-engineering",
+      "course": "Software Engineering",
+      "department": "Software Engineering",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics and Physics or Further Mathematics; UTME subjects Mathematics, Physics or Chemistry, and English.",
+      "overview": "Software Engineering covers the full lifecycle of software: requirements, design, development, testing, deployment and maintenance. It emphasises teamwork, quality and the engineering practices that make large systems reliable.",
+      "career_paths": [
+        {
+          "title": "Software Developer or Engineer",
+          "sectors": [
+            "Fintech companies",
+            "Software houses",
+            "Tech startups",
+            "Banks with in-house development teams"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 350,000",
+            "experienced": "500,000 - 1,000,000"
+          },
+          "requirements": "Strong portfolio on GitHub and technical interview skills.",
+          "notes": "Designs, builds and tests applications for web, mobile and enterprise use. Fintech and multinational employers usually pay more than small firms."
+        },
+        {
+          "title": "Mobile App Developer",
+          "sectors": [
+            "App development studios",
+            "Startups",
+            "Consumer brands"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 300,000",
+            "experienced": "350,000 - 800,000"
+          },
+          "requirements": "Published apps in Flutter, React Native, Kotlin or Swift.",
+          "notes": "Builds applications for Android and iOS. Freelance and contract work can pay more per project."
+        },
+        {
+          "title": "QA or Test Engineer",
+          "sectors": [
+            "Software houses",
+            "Banks",
+            "Telecoms companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 250,000",
+            "experienced": "300,000 - 550,000"
+          },
+          "requirements": "ISTQB foundation certification is an advantage; automated testing skills are valued.",
+          "notes": "Designs and runs tests to ensure software is reliable and secure."
+        },
+        {
+          "title": "DevOps Engineer",
+          "sectors": [
+            "Tech companies",
+            "Cloud-based businesses",
+            "Fintech companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "250,000 - 450,000",
+            "experienced": "400,000 - 800,000"
+          },
+          "requirements": "Docker, Kubernetes and cloud certifications are valued.",
+          "notes": "Automates building, testing and deploying software to production."
+        }
+      ],
+      "skills": [
+        "Programming in at least one major language",
+        "Version control with Git",
+        "Testing and debugging",
+        "Agile teamwork"
+      ],
+      "further_study": "MSc in Software Engineering or Software Architecture. Cloud developer credentials from AWS or Google Cloud are useful.",
+      "advice": [
+        "Publish your projects on GitHub with clear documentation. A strong public portfolio is often more persuasive than your grades.",
+        "Learn Git and teamwork tools early. Almost every software team uses them daily.",
+        "Practise problem solving regularly. Technical interviews often test algorithms and system design, so prepare for them."
+      ]
+    },
+    {
+      "id": "comp-information-systems",
+      "course": "Information Systems",
+      "department": "Information Systems",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics and one of Economics, Commerce or Physics; UTME subjects typically include Mathematics, Economics or Physics, and English.",
+      "overview": "Information Systems links technology with business processes. Students learn to analyse organisational needs, design systems, manage data and help organisations make better decisions with technology.",
+      "career_paths": [
+        {
+          "title": "Business Analyst",
+          "sectors": [
+            "Banks",
+            "Telecoms companies",
+            "Consulting firms",
+            "Government digital programmes"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 300,000",
+            "experienced": "350,000 - 700,000"
+          },
+          "requirements": "Requirements analysis skills; CBAP or PMI-PBA certification is valued at senior levels.",
+          "notes": "Gathers requirements and translates business needs into technical solutions. Bank and consulting roles pay the most."
+        },
+        {
+          "title": "Systems Analyst",
+          "sectors": [
+            "Corporate IT departments",
+            "Hospitals",
+            "Public institutions"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 280,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "Process mapping and database knowledge.",
+          "notes": "Analyses, designs and improves information systems."
+        },
+        {
+          "title": "ERP Consultant",
+          "sectors": [
+            "SAP and Oracle partners",
+            "Consulting firms",
+            "Large corporations"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 400,000",
+            "experienced": "500,000 - 1,200,000"
+          },
+          "requirements": "SAP or Oracle certifications; travel is often required.",
+          "notes": "Implements and supports enterprise resource planning systems."
+        },
+        {
+          "title": "Project Coordinator or Manager",
+          "sectors": [
+            "IT consultancies",
+            "Development projects",
+            "Financial institutions"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 300,000",
+            "experienced": "400,000 - 900,000"
+          },
+          "requirements": "PMP or PRINCE2 certification is valued; ITIL for service roles.",
+          "notes": "Plans, tracks and delivers technology projects."
+        }
+      ],
+      "skills": [
+        "Requirements analysis",
+        "Process mapping",
+        "Database and reporting tools",
+        "Project management"
+      ],
+      "further_study": "MSc in Information Systems or Management Information Systems. PMP or ITIL certifications are valued in project and service roles.",
+      "advice": [
+        "Learn to draw process maps and write clear requirement documents. Business analyst roles depend on these skills.",
+        "Get familiar with ERP systems such as SAP or Oracle, as many large employers in Nigeria use them.",
+        "Pursue project management training. It can open doors into senior roles faster than most other routes."
+      ]
+    },
+    {
+      "id": "comp-cybersecurity",
+      "course": "Cybersecurity",
+      "department": "Cybersecurity",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics and Physics or Further Mathematics; UTME subjects Mathematics, Physics or Chemistry, and English.",
+      "overview": "Cybersecurity protects systems, networks and data from attack and misuse. The course covers network security, cryptography, ethical hacking, incident response, digital forensics and security policy.",
+      "career_paths": [
+        {
+          "title": "Security Analyst",
+          "sectors": [
+            "Banks",
+            "Telecoms companies",
+            "Government agencies",
+            "Security consultancies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "250,000 - 400,000",
+            "experienced": "450,000 - 900,000"
+          },
+          "requirements": "CompTIA Security+ or equivalent certification.",
+          "notes": "Monitors systems for threats and responds to security incidents."
+        },
+        {
+          "title": "Penetration Tester (Ethical Hacker)",
+          "sectors": [
+            "Security firms",
+            "Banks",
+            "Consulting firms"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "250,000 - 450,000",
+            "experienced": "500,000 - 1,000,000"
+          },
+          "requirements": "CEH or OSCP certification is valued; testing only with written permission.",
+          "notes": "Tests systems for weaknesses with the owner's permission and reports findings."
+        },
+        {
+          "title": "Digital Forensics Investigator",
+          "sectors": [
+            "Law enforcement agencies",
+            "EFCC and ICPC",
+            "Corporate investigation teams"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 300,000",
+            "experienced": "350,000 - 700,000"
+          },
+          "requirements": "Agency recruitment; forensic certification such as CHFI is an advantage.",
+          "notes": "Collects and analyses digital evidence for investigations."
+        },
+        {
+          "title": "Information Security or Compliance Officer",
+          "sectors": [
+            "Banks",
+            "Fintech companies",
+            "Regulated institutions under the Central Bank of Nigeria",
+            "Data protection agencies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 350,000",
+            "experienced": "400,000 - 800,000"
+          },
+          "requirements": "CISA or CISSP certification is valued; knowledge of Nigeria's data protection rules is an advantage.",
+          "notes": "Ensures policies, controls and data protection rules are followed."
+        }
+      ],
+      "skills": [
+        "Network security",
+        "Ethical hacking tools",
+        "Incident response",
+        "Security policy and compliance"
+      ],
+      "further_study": "MSc in Cybersecurity or Digital Forensics. Certifications such as CompTIA Security+, CEH, CISSP or CISA are highly valued.",
+      "advice": [
+        "Practise legally on training platforms such as Hack The Box or TryHackMe. Hands-on skill is what security employers test first.",
+        "Study for a recognised entry-level certification such as CompTIA Security+ while you are a student.",
+        "Only test systems you have permission to test. Ethical conduct and legal awareness are essential in this field."
+      ]
+    }
+  ],
+  "general_advice": [
+    "Build a public portfolio on GitHub or a personal website. Projects you can show carry more weight than grades in computing jobs.",
+    "Earn vendor certifications early. They are relatively inexpensive and widely recognised by Nigerian and international employers.",
+    "Learn to communicate technical ideas to non-technical people. Many computing roles depend on explaining decisions to managers and clients.",
+    "Prepare for technical interviews with regular practice on problem solving, system design and the tools your target role uses.",
+    "Stay current with the digital economy in Nigeria, including fintech, digital identity and government digital services. They are major employers.",
+    "Join developer communities, meetups and student tech groups. Many jobs and internships in Nigeria come through networks.",
+    "Be careful with online opportunities. Verify employers and never pay for a job or training offer without checking its legitimacy.",
+    "Plan for NYSC early and treat your posting as part of your career development."
+  ],
+  "disclaimer": "Salary figures are indicative estimates and change quickly with the tech job market, the naira's exchange rate and employer type. Certifications and recruitment requirements also change. Check current requirements with employers, certifying bodies and regulators such as NITDA and NCC before making decisions."
+}

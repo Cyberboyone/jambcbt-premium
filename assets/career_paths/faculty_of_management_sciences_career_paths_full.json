@@ -1,0 +1,338 @@
+{
+  "faculty": "Faculty of Management Sciences",
+  "country": "Nigeria",
+  "version": "2.1",
+  "currency": "NGN",
+  "salary_note": "Salary figures are indicative 2026 estimates in Naira per month. Pay varies widely by company tier, sector and city, and many employers do not publish salaries. Commission-based roles and senior roles vary most. Verify before publishing to students.",
+  "general_entry_requirements": "Five O'Level credits including English Language and Mathematics, plus UTME (JAMB) score and the university's post-UTME screening. Accounting and banking programmes also value Economics or Commerce.",
+  "national_service": "Graduates under 30 are required to complete the NYSC programme, usually one year after graduation.",
+  "intro": "Management Sciences graduates in Nigeria work in banking, accounting, consulting, marketing, human resources, public service and entrepreneurship. Many professional accounting and banking careers require membership of a professional body, such as the Institute of Chartered Accountants of Nigeria (ICAN), the Association of National Accountants of Nigeria (ANAN), the Chartered Institute of Bankers of Nigeria (CIBN) or the Chartered Institute of Personnel Management of Nigeria (CIPM). This guide sets out each course, its duration and entry requirements, career paths with indicative salaries, professional requirements, further study and advice.",
+  "courses": [
+    {
+      "id": "mgmt-accounting",
+      "course": "Accounting",
+      "department": "Accounting",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Economics and Commerce or Financial Accounting; UTME subjects typically include Economics, Mathematics or Accounting, and English.",
+      "overview": "Accounting records, analyses and reports on financial transactions. The course covers financial accounting, management accounting, auditing, taxation and financial reporting. It is one of the most widely employed business degrees in Nigeria.",
+      "career_paths": [
+        {
+          "title": "Auditor (External or Internal)",
+          "sectors": [
+            "Audit firms",
+            "Banks",
+            "Corporate internal audit departments"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 300,000",
+            "experienced": "400,000 - 900,000"
+          },
+          "requirements": "Professional qualification with ICAN or ANAN is usually required for advancement; ACCA is an international alternative.",
+          "notes": "Big Four and Tier 1 bank audit departments pay the upper end of the range."
+        },
+        {
+          "title": "Management Accountant",
+          "sectors": [
+            "Manufacturing firms",
+            "Telecoms companies",
+            "Oil and gas companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 300,000",
+            "experienced": "350,000 - 700,000"
+          },
+          "requirements": "Excel and accounting software such as QuickBooks or SAP; ICAN or ANAN training is helpful.",
+          "notes": "Prepares budgets, cost analysis and financial reports for management decisions."
+        },
+        {
+          "title": "Tax Officer or Tax Consultant",
+          "sectors": [
+            "Federal Inland Revenue Service (FIRS)",
+            "State revenue agencies",
+            "Tax advisory firms"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 250,000",
+            "experienced": "250,000 - 600,000"
+          },
+          "requirements": "Government posts require civil service recruitment; tax consultancy requires professional tax qualifications.",
+          "notes": "Advises on tax compliance, planning and returns. Consultancy pay depends on clients."
+        },
+        {
+          "title": "Financial Controller",
+          "sectors": [
+            "Multinational companies",
+            "Large private businesses",
+            "Public corporations"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "Not usually an entry role",
+            "experienced": "800,000 - 2,000,000"
+          },
+          "requirements": "Professional qualification (ICAN, ANAN or ACCA) and several years of experience.",
+          "notes": "Leads finance functions, usually reached after many years of experience."
+        }
+      ],
+      "skills": [
+        "Financial reporting standards (IFRS)",
+        "Excel and accounting software such as QuickBooks or SAP",
+        "Taxation knowledge",
+        "Attention to detail"
+      ],
+      "further_study": "Professional qualification with ICAN, ANAN or ACCA. MSc in Accounting, Finance or Taxation for specialist roles.",
+      "advice": [
+        "Start your professional exams early. Many accounting roles depend on passing them, and studying alongside your degree gives you a head start.",
+        "Learn Excel to a high level, including pivot tables and formulas. Employers test this in almost every accounting role.",
+        "Industrial training at an audit firm or bank gives exposure that is hard to get elsewhere."
+      ]
+    },
+    {
+      "id": "mgmt-business-admin",
+      "course": "Business Administration",
+      "department": "Business Administration",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Economics and Commerce or Government; UTME subjects typically include Economics, Mathematics or Commerce, and English.",
+      "overview": "Business Administration covers the core functions of organisations, including management, operations, human resources, marketing, finance and strategy. It is a broad degree that suits people who want general management or entrepreneurial careers.",
+      "career_paths": [
+        {
+          "title": "Management Trainee",
+          "sectors": [
+            "Multinational companies",
+            "Banks",
+            "Telecoms companies",
+            "FMCG firms"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 250,000",
+            "experienced": "400,000 - 800,000"
+          },
+          "requirements": "Graduate trainee schemes usually have a written and interview selection process.",
+          "notes": "Graduate training schemes rotate trainees through several departments."
+        },
+        {
+          "title": "Operations or Supply Chain Officer",
+          "sectors": [
+            "Manufacturing firms",
+            "Logistics companies",
+            "Retail chains"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 240,000",
+            "experienced": "300,000 - 600,000"
+          },
+          "requirements": "Supply chain certification such as CILT or APICS is an advantage.",
+          "notes": "Manages procurement, inventory, production planning and distribution."
+        },
+        {
+          "title": "Human Resources Officer",
+          "sectors": [
+            "Corporate firms",
+            "Banks",
+            "Government agencies",
+            "NGOs"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "100,000 - 250,000",
+            "experienced": "300,000 - 550,000"
+          },
+          "requirements": "CIPM membership is a useful professional qualification.",
+          "notes": "Works on recruitment, payroll, training and employee relations. Tier 1 banks and oil services pay more."
+        },
+        {
+          "title": "Entrepreneur or Business Owner",
+          "sectors": [
+            "Self-employed",
+            "Startups",
+            "Small and medium enterprises"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "Variable, no fixed salary",
+            "experienced": "Variable, depends on business profit"
+          },
+          "requirements": "Business registration with CAC; tax registration with the relevant revenue authority.",
+          "notes": "Income depends entirely on the business. Business planning, finance and customer skills are essential."
+        }
+      ],
+      "skills": [
+        "Business planning",
+        "Project management",
+        "Financial literacy",
+        "Presentation and negotiation"
+      ],
+      "further_study": "MBA, MSc in Management, or professional certifications such as CIPM or PMP.",
+      "advice": [
+        "Business Administration is broad, so choose a specialisation in your final years, such as HR, operations or finance, and build skills in it.",
+        "Start a small business or side project while studying. Real experience of selling, pricing and managing money is valuable to employers.",
+        "Build strong presentation skills. Many management roles involve pitching ideas and reporting to senior staff."
+      ]
+    },
+    {
+      "id": "mgmt-banking-finance",
+      "course": "Banking and Finance",
+      "department": "Banking and Finance",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Economics and Commerce or Financial Accounting; UTME subjects typically include Economics, Mathematics or Commerce, and English.",
+      "overview": "Banking and Finance covers banking operations, financial markets, investment, credit analysis, insurance and risk management. It prepares students for careers in commercial banks, investment firms and financial regulation.",
+      "career_paths": [
+        {
+          "title": "Bank Officer or Relationship Manager",
+          "sectors": [
+            "Commercial banks",
+            "Merchant banks",
+            "Microfinance banks"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 250,000",
+            "experienced": "400,000 - 800,000"
+          },
+          "requirements": "CIBN professional certificates are valued; many banks run graduate trainee programmes.",
+          "notes": "Manages customer accounts, lending relationships and product sales. Sales targets often form part of pay."
+        },
+        {
+          "title": "Credit Analyst or Risk Officer",
+          "sectors": [
+            "Banks",
+            "Development finance institutions",
+            "Insurance companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 250,000",
+            "experienced": "350,000 - 750,000"
+          },
+          "requirements": "CIBN certification and credit analysis skills.",
+          "notes": "Assesses loan applications and manages financial risk."
+        },
+        {
+          "title": "Investment or Portfolio Analyst",
+          "sectors": [
+            "Stockbroking firms",
+            "Asset management companies",
+            "Pension fund administrators"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "200,000 - 400,000",
+            "experienced": "500,000 - 1,000,000"
+          },
+          "requirements": "CFA progress or SEC-recognised certifications are valued.",
+          "notes": "Researches markets and manages investment portfolios. Investment banks pay the most."
+        },
+        {
+          "title": "Regulatory or Supervision Officer",
+          "sectors": [
+            "Central Bank of Nigeria",
+            "Nigeria Deposit Insurance Corporation (NDIC)",
+            "Securities and Exchange Commission (SEC)"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 300,000",
+            "experienced": "300,000 - 700,000"
+          },
+          "requirements": "Competitive recruitment by the regulator; CIBN certification is an advantage.",
+          "notes": "Supervises banks and financial institutions for compliance and stability."
+        }
+      ],
+      "skills": [
+        "Credit analysis",
+        "Financial modelling in Excel",
+        "Knowledge of banking regulations",
+        "Customer service"
+      ],
+      "further_study": "Professional qualification with CIBN. MSc in Finance, or CFA for investment careers.",
+      "advice": [
+        "Pursue CIBN professional certificates. Many banks prefer or require them for progression.",
+        "Keep up with CBN policies and banking news, as they shape hiring, products and risk management.",
+        "Learn financial modelling in Excel. It is one of the most tested skills for analyst roles."
+      ]
+    },
+    {
+      "id": "mgmt-marketing",
+      "course": "Marketing",
+      "department": "Marketing",
+      "duration_years": 4,
+      "entry_requirements": "Five O'Level credits including English, Mathematics, Economics and Commerce or Government; UTME subjects typically include Economics, Mathematics or Government, and English.",
+      "overview": "Marketing studies how organisations understand customers, create products and communicate value. The course covers consumer behaviour, branding, digital marketing, market research and sales.",
+      "career_paths": [
+        {
+          "title": "Marketing Officer or Brand Manager",
+          "sectors": [
+            "FMCG companies",
+            "Telecoms companies",
+            "Banks",
+            "Consumer product firms"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "150,000 - 300,000",
+            "experienced": "300,000 - 700,000"
+          },
+          "requirements": "Campaign planning experience; professional certification from bodies such as the Chartered Institute of Marketing is valued.",
+          "notes": "Plans campaigns, manages brands and tracks results."
+        },
+        {
+          "title": "Digital Marketing Specialist",
+          "sectors": [
+            "Marketing agencies",
+            "E-commerce businesses",
+            "Startups"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "100,000 - 250,000",
+            "experienced": "250,000 - 500,000"
+          },
+          "requirements": "Google Ads and Meta Ads Manager skills; a portfolio of campaigns.",
+          "notes": "Runs social media, search, email and paid advertising campaigns."
+        },
+        {
+          "title": "Market Research Analyst",
+          "sectors": [
+            "Research firms",
+            "Consumer brands",
+            "Media companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "120,000 - 220,000",
+            "experienced": "300,000 - 550,000"
+          },
+          "requirements": "Survey tools, Excel and SPSS or R skills.",
+          "notes": "Gathers and analyses data on customers and markets."
+        },
+        {
+          "title": "Sales Manager",
+          "sectors": [
+            "Manufacturing firms",
+            "Distribution companies",
+            "Pharmaceutical companies"
+          ],
+          "salary_ngn_monthly": {
+            "entry": "100,000 - 180,000 plus commission",
+            "experienced": "300,000 - 700,000 plus commission"
+          },
+          "requirements": "Track record in sales targets and team leadership.",
+          "notes": "Leads sales teams and manages client relationships and targets. Commission can greatly increase total pay."
+        }
+      ],
+      "skills": [
+        "Digital marketing tools (Google Ads, Meta Ads Manager)",
+        "Content writing",
+        "Data analysis",
+        "Customer understanding"
+      ],
+      "further_study": "MSc in Marketing or Management. Professional certifications from marketing bodies such as the Chartered Institute of Marketing are recognised internationally.",
+      "advice": [
+        "Build a portfolio of campaigns, content or case studies, even for small businesses or friends. Marketing employers look at what you have produced.",
+        "Learn digital analytics and paid advertising tools. Many entry-level marketing jobs now expect this.",
+        "Pay attention to Nigerian consumer trends, especially on social media, as they shape how brands work locally."
+      ]
+    }
+  ],
+  "general_advice": [
+    "Management graduates are valued for practical business skills. Use internships and projects to show what you can do, not only what you studied.",
+    "Learn Excel well. It is used across accounting, banking, marketing and management roles.",
+    "Plan for professional qualifications early, such as ICAN, ANAN, CIBN or CIPM, as they shape your career long term.",
+    "Build a CV and LinkedIn profile from your second year. List projects, internships, certifications and leadership roles.",
+    "Join student business clubs and professional associations for networking, competitions and mentorship.",
+    "Consider starting a small business. Even a modest one teaches you about customers, cash flow and decision making.",
+    "Develop communication and presentation skills. Pitching ideas and writing clear reports are important in most management jobs.",
+    "Plan for NYSC early and treat your posting as part of your career development."
+  ],
+  "disclaimer": "Salary figures are indicative estimates and change over time. Pay varies by company tier, sector and city, and many employers do not publish salaries. Professional qualification and recruitment rules also change. Check current requirements with the relevant professional bodies, employers and regulators before making decisions."
+}

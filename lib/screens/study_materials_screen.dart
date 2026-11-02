@@ -10,7 +10,10 @@ import 'pdf_viewer_screen.dart';
 import 'material_reader_screen.dart';
 
 class StudyMaterialsScreen extends StatefulWidget {
-  const StudyMaterialsScreen({super.key});
+  /// Opens directly on this category (used by the Home "Past Questions" card).
+  final MaterialCategory? initialCategory;
+
+  const StudyMaterialsScreen({super.key, this.initialCategory});
 
   @override
   State<StudyMaterialsScreen> createState() => _StudyMaterialsScreenState();
@@ -26,6 +29,10 @@ class _StudyMaterialsScreenState extends State<StudyMaterialsScreen>
   void initState() {
     super.initState();
     _tabController = TabController(length: 3, vsync: this);
+    final initial = widget.initialCategory;
+    if (initial != null) {
+      _tabController.index = MaterialCategory.values.indexOf(initial);
+    }
     _searchController.addListener(() {
       setState(() {
         _searchQuery = _searchController.text.trim();
@@ -224,19 +231,25 @@ class _StudyMaterialsScreenState extends State<StudyMaterialsScreen>
       );
     }
 
-    return ListView.builder(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
-      itemCount: results.length,
-      itemBuilder: (context, idx) => _buildMaterialTile(context, results[idx]),
-    );
+    return _buildGrid(results);
   }
 
   Widget _buildCategoryList(MaterialCategory category) {
     final list = StudyMaterialsService.instance.getByCategory(category);
-    return ListView.builder(
+    return _buildGrid(list);
+  }
+
+  Widget _buildGrid(List<StudyMaterial> items) {
+    return GridView.builder(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
-      itemCount: list.length,
-      itemBuilder: (context, idx) => _buildMaterialTile(context, list[idx]),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        crossAxisSpacing: 12.0,
+        mainAxisSpacing: 12.0,
+        mainAxisExtent: 224.0,
+      ),
+      itemCount: items.length,
+      itemBuilder: (context, idx) => _buildMaterialCard(context, items[idx]),
     );
   }
 
@@ -247,151 +260,198 @@ class _StudyMaterialsScreenState extends State<StudyMaterialsScreen>
     return value is int && value > 1 ? value : null;
   }
 
-  Widget _buildMaterialTile(BuildContext context, StudyMaterial material) {
+  Color _categoryTint(MaterialCategory category) {
+    switch (category) {
+      case MaterialCategory.volume:
+        return AppColors.primary;
+      case MaterialCategory.pastQuestion:
+        return AppColors.secondary;
+      case MaterialCategory.postUtme:
+        return AppColors.accent;
+    }
+  }
+
+  IconData _categoryIcon(MaterialCategory category) {
+    switch (category) {
+      case MaterialCategory.volume:
+        return Icons.auto_stories_rounded;
+      case MaterialCategory.pastQuestion:
+        return Icons.menu_book_rounded;
+      case MaterialCategory.postUtme:
+        return Icons.account_balance_rounded;
+    }
+  }
+
+  Widget _buildMaterialCard(BuildContext context, StudyMaterial material) {
     final isPremium = EntitlementService.instance.isPremium;
     final isLocked = material.isPremiumOnly && !isPremium;
     final resumePage = _savedPage(material);
+    final tint = _categoryTint(material.category);
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12.0),
-      decoration: BoxDecoration(
-        color: AppColors.glassBg,
-        borderRadius: BorderRadius.circular(16.0),
-        border: Border.all(
-          color: isLocked
-              ? AppColors.glassBorder
-              : AppColors.primary.withOpacity(0.3),
-        ),
-      ),
-      child: ListTile(
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 14.0, vertical: 8.0),
-        leading: Container(
-          width: 44.0,
-          height: 44.0,
-          decoration: BoxDecoration(
-            color: isLocked
-                ? AppColors.accent.withOpacity(0.12)
-                : AppColors.primary.withOpacity(0.12),
-            borderRadius: BorderRadius.circular(12.0),
-          ),
-          alignment: Alignment.center,
-          child: Icon(
-            material.category == MaterialCategory.postUtme
-                ? Icons.account_balance_rounded
-                : (material.category == MaterialCategory.volume
-                    ? Icons.auto_stories_rounded
-                    : Icons.menu_book_rounded),
-            color: isLocked ? AppColors.accent : AppColors.primary,
-            size: 22.0,
-          ),
-        ),
-        title: Row(
-          children: [
-            Expanded(
-              child: Text(
-                material.title,
-                style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 14.0,
-                    color: AppColors.textPrimary),
-              ),
-            ),
-            if (material.hasNativeContent)
-              Container(
-                margin: const EdgeInsets.only(left: 6.0),
-                padding: const EdgeInsets.symmetric(
-                    horizontal: 6.0, vertical: 2.0),
-                decoration: BoxDecoration(
-                  color: AppColors.correctLight,
-                  borderRadius: BorderRadius.circular(6.0),
-                ),
-                child: const Text('READER',
-                    style: TextStyle(
-                        color: AppColors.correct,
-                        fontSize: 8.5,
-                        fontWeight: FontWeight.bold)),
-              ),
-            if (!material.isPremiumOnly)
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 6.0, vertical: 2.0),
-                decoration: BoxDecoration(
-                  color: AppColors.correctLight,
-                  borderRadius: BorderRadius.circular(6.0),
-                ),
-                child: const Text('FREE PREVIEW',
-                    style: TextStyle(
-                        color: AppColors.correct,
-                        fontSize: 8.5,
-                        fontWeight: FontWeight.bold)),
+    return GestureDetector(
+      onTap: () {
+        final route = material.hasNativeContent
+            ? MaterialPageRoute(
+                builder: (_) => MaterialReaderScreen(material: material),
               )
-            else if (isLocked)
-              const Icon(Icons.lock_rounded,
-                  size: 16.0, color: AppColors.accent),
-          ],
+            : MaterialPageRoute(
+                builder: (_) => PdfViewerScreen(material: material),
+              );
+        Navigator.push(context, route).then((_) {
+          // Refresh so the "Continue p. N" hint reflects the new position.
+          if (mounted) setState(() {});
+        });
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          color: AppColors.glassBg,
+          borderRadius: BorderRadius.circular(16.0),
+          border: Border.all(
+            color: isLocked ? AppColors.glassBorder : tint.withOpacity(0.35),
+            width: 1.0,
+          ),
         ),
-        subtitle: Column(
+        padding: const EdgeInsets.all(12.0),
+        child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Cover art with lock overlay
+            Container(
+              height: 84.0,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    tint.withOpacity(0.18),
+                    tint.withOpacity(0.06),
+                  ],
+                ),
+                borderRadius: BorderRadius.circular(12.0),
+                border: Border.all(color: tint.withOpacity(0.25)),
+              ),
+              child: Stack(
+                children: [
+                  Center(
+                    child: Icon(
+                      _categoryIcon(material.category),
+                      color: tint,
+                      size: 36.0,
+                    ),
+                  ),
+                  if (isLocked)
+                    const Positioned(
+                      top: 8.0,
+                      right: 8.0,
+                      child: Icon(Icons.lock_rounded,
+                          size: 15.0, color: AppColors.accent),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 8.0),
+
+            // Badges (kept in a fixed band so titles line up across cards)
+            SizedBox(
+              height: 16.0,
+              child: Row(
+                children: [
+                  if (material.hasNativeContent)
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 6.0, vertical: 2.0),
+                      decoration: BoxDecoration(
+                        color: AppColors.correctLight,
+                        borderRadius: BorderRadius.circular(6.0),
+                      ),
+                      child: const Text('READER',
+                          style: TextStyle(
+                              color: AppColors.correct,
+                              fontSize: 8.5,
+                              fontWeight: FontWeight.bold)),
+                    ),
+                  if (material.hasNativeContent && !material.isPremiumOnly)
+                    const SizedBox(width: 6.0),
+                  if (!material.isPremiumOnly)
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 6.0, vertical: 2.0),
+                      decoration: BoxDecoration(
+                        color: AppColors.correctLight,
+                        borderRadius: BorderRadius.circular(6.0),
+                      ),
+                      child: const Text('FREE PREVIEW',
+                          style: TextStyle(
+                              color: AppColors.correct,
+                              fontSize: 8.5,
+                              fontWeight: FontWeight.bold)),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 4.0),
+
+            // Title
+            Text(
+              material.title,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 13.5,
+                  color: AppColors.textPrimary,
+                  height: 1.2),
+            ),
             const SizedBox(height: 3.0),
+
+            // Subtitle
             Text(
               material.subtitle,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                  fontSize: 11.5, color: AppColors.textSecondary, height: 1.3),
+                  fontSize: 10.5, color: AppColors.textSecondary, height: 1.3),
             ),
-            const SizedBox(height: 6.0),
-            Row(
-              children: [
-                Text(
-                  material.fileSize,
-                  style: TextStyle(
-                      fontSize: 10.5,
-                      color: AppColors.textMuted,
-                      fontWeight: FontWeight.w600),
-                ),
-                const SizedBox(width: 8.0),
-                Text('•', style: TextStyle(color: AppColors.textMuted)),
-                const SizedBox(width: 8.0),
-                Text(
-                  material.tag,
-                  style: TextStyle(
-                      fontSize: 10.5,
-                      color: AppColors.primary,
-                      fontWeight: FontWeight.bold),
-                ),
-                if (resumePage != null && resumePage > 1) ...[
-                  const SizedBox(width: 8.0),
-                  Text('•', style: TextStyle(color: AppColors.textMuted)),
-                  const SizedBox(width: 8.0),
-                  Text(
-                    'Continue p. $resumePage',
-                    style: const TextStyle(
+            const Spacer(),
+
+            // Meta: size • tag • continue
+            Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: material.fileSize,
+                    style: TextStyle(
                         fontSize: 10.5,
-                        color: AppColors.correct,
+                        color: AppColors.textMuted,
+                        fontWeight: FontWeight.w600),
+                  ),
+                  TextSpan(
+                    text: '  •  ',
+                    style:
+                        TextStyle(fontSize: 10.5, color: AppColors.textMuted),
+                  ),
+                  TextSpan(
+                    text: material.tag,
+                    style: TextStyle(
+                        fontSize: 10.5,
+                        color: AppColors.primary,
                         fontWeight: FontWeight.bold),
                   ),
+                  if (resumePage != null && resumePage > 1)
+                    TextSpan(
+                      text: '  •  Continue p. $resumePage',
+                      style: const TextStyle(
+                          fontSize: 10.5,
+                          color: AppColors.correct,
+                          fontWeight: FontWeight.bold),
+                    ),
                 ],
-              ],
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
           ],
         ),
-        trailing: Icon(Icons.chevron_right_rounded, color: AppColors.textMuted),
-        onTap: () {
-          final route = material.hasNativeContent
-              ? MaterialPageRoute(
-                  builder: (_) => MaterialReaderScreen(material: material),
-                )
-              : MaterialPageRoute(
-                  builder: (_) => PdfViewerScreen(material: material),
-                );
-          Navigator.push(context, route).then((_) {
-            // Refresh so the "Continue p. N" hint reflects the new position.
-            if (mounted) setState(() {});
-          });
-        },
       ),
     );
   }
