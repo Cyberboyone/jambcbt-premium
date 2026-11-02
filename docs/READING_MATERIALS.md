@@ -86,7 +86,8 @@ drawings, decision) plus before/after sizes and quality samples.
 | Lekki Headmaster guide | 1 | 1 | — |
 | Physics | 4 | 0 | 4 (vector diagrams/equations) |
 
-**14 converted → 20.2 MB of JSON**, which Flutter deflates to ≈5.9 MB inside the APK.
+**14 converted → 20.2 MB of JSON**, which the APK's deflate step shrinks to ≈1.0 MB
+(measured entry-by-entry inside the built APK), so plain JSON ships for ~nothing.
 The source PDFs are left untouched in `assets/materials/volumes/` — nothing is deleted.
 
 ## Shrinking the PDFs
@@ -113,9 +114,13 @@ Measured against `git HEAD`:
 | ABU Science/Medicine/Eng. (scan) | 1.40 MB | 0.93 MB |
 | **All 51 bundled PDFs** | **126.7 MB** | **75.9 MB** |
 
-Packaged asset payload (deflate, as the APK stores it): **86.86 MB → 69.62 MB**, i.e. −17.24 MB
-*after* adding the 15 new content files. The last CI build of the unchanged tree was a
-115.1 MB APK, so expect ≈98 MB next.
+Packaged effect, measured inside the two CI-built APKs (every zip entry inspected):
+the materials payload went **85.49 → 68.32 MB** compressed (126.70 → 96.14 MB raw),
+i.e. −17.17 MB, while the build gained pdfrx's `libpdfium.so` (+16.40 MB across the
+3 ABIs) and the 15 reader JSONs cost only ≈1.0 MB compressed. Net APK size:
+**147.13 → 148.70 MB (+1.6 MB, ≈1%)** — the compression paid entirely for the native
+PDF engine. (The "115.1 MB" figure quoted for older builds is GitHub's artifact
+archive size, not the APK file.)
 
 Two files are already at their lossless floor and were deliberately left alone: the
 Use-of-English past questions (10.66 MB — content streams already Flate-compressed ~10:1,

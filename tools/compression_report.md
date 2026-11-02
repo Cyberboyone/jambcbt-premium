@@ -75,9 +75,22 @@ same zlib level the build uses):
 | Before | 128.58 MB | 86.86 MB |
 | After (including the 15 new native-reader JSONs) | 98.04 MB | **69.62 MB** |
 
-That is **−17.24 MB of asset payload while adding 15 content files**. For scale, the
-last CI build of the unchanged tree produced a 115.1 MB APK, so the next build should
-land near 98 MB.
+That is **−17.24 MB of asset payload while adding 15 content files**.
+
+**Measured inside the actual CI APKs** (run `40866795372` at `08ce8b8` before, run
+`41043994682` at `38b9478` after; every zip entry inspected):
+
+| | Baseline APK | New APK |
+|---|---:|---:|
+| APK file size | 147.13 MB | **148.70 MB** |
+| `assets/materials` compressed | 85.49 MB | 68.32 MB |
+| native `.so` libs | 57.32 MB | 76.02 MB (incl. `libpdfium.so` 16.40 MB) |
+| 15 reader JSONs | — | 0.96 MB compressed (20.2 MB raw) |
+
+The −17.17 MB materials saving paid almost entirely for pdfrx's native PDF engine,
+so the finished APK grew only **+1.6 MB (≈1%)** while gaining the in-app PDF viewer
+and the native reader. (Earlier "115.1 MB" baselines were GitHub's artifact archive
+size, not the APK itself.)
 
 ### Independent re-verification
 
