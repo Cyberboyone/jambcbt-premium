@@ -109,7 +109,9 @@ void main() {
         .toList();
 
     test('every material with a contentPath has that file on disk', () {
-      expect(materials, hasLength(greaterThan(0)));
+      // Vacuous while the reader has no bundled content (the course-style
+      // volumes carry vector artwork and stay in the PDF viewer); guards any
+      // future native-reader material.
       for (final material in materials) {
         expect(File(material.contentPath!).existsSync(), isTrue,
             reason: '${material.id} -> ${material.contentPath} is missing');

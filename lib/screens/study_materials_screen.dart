@@ -240,6 +240,7 @@ class _StudyMaterialsScreenState extends State<StudyMaterialsScreen>
   }
 
   Widget _buildGrid(List<StudyMaterial> items) {
+    if (items.isEmpty) return _buildEmptyState();
     return GridView.builder(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -250,6 +251,36 @@ class _StudyMaterialsScreenState extends State<StudyMaterialsScreen>
       ),
       itemCount: items.length,
       itemBuilder: (context, idx) => _buildMaterialCard(context, items[idx]),
+    );
+  }
+
+  Widget _buildEmptyState() {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24.0),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.auto_stories_rounded,
+                size: 52.0, color: AppColors.textMuted),
+            const SizedBox(height: 14.0),
+            Text(
+              'No materials here yet',
+              style: TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 15.0,
+                  color: AppColors.textPrimary),
+            ),
+            const SizedBox(height: 6.0),
+            Text(
+              'Fresh volumes and past questions are on the way — check back soon.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                  fontSize: 12.5, color: AppColors.textSecondary, height: 1.4),
+            ),
+          ],
+        ),
+      ),
     );
   }
 

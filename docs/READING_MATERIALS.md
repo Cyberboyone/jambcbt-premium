@@ -78,17 +78,19 @@ drawings, decision) plus before/after sizes and quality samples.
 
 ### Current coverage
 
-| Subject | Volumes | Converted | Stays PDF |
-|---------|--------:|----------:|-----------|
-| Use of English | 5 | 5 | — |
-| Biology | 5 | 5 | — |
-| Chemistry | 3 | 3 | — |
-| Lekki Headmaster guide | 1 | 1 | — |
-| Physics | 4 | 0 | 4 (vector diagrams/equations) |
+The library was replaced on 2026-11-04 with **37 "Course-Style Study Note" volumes**
+across 14 subjects (Use of English, Mathematics, Biology, Chemistry, Physics,
+Literature, Economics, Government, Commerce, Financial Accounting, Agricultural
+Science, Geography, Computer Studies, Physical & Health Education). All 37 are
+digital-born PDFs with healthy text layers (1,700–2,000 chars/page) but thousands of
+vector drawings per file (styled rules, boxes and diagrams), so **none meet the
+0-images/0-vector-drawings bar and all 37 open in the pdfrx PDF viewer**. The
+previous 18-volume set (14 converted to native JSON) was removed together with the
+old past-question books; past questions await a new drop.
 
-**14 converted → 20.2 MB of JSON**, which the APK's deflate step shrinks to ≈1.0 MB
-(measured entry-by-entry inside the built APK), so plain JSON ships for ~nothing.
-The source PDFs are left untouched in `assets/materials/volumes/` — nothing is deleted.
+Conversion is automatic for future pure-text volumes: drop the PDF in
+`assets/materials/volumes/`, run `python tools/convert_materials.py`, and copy
+`contentPath` from `assets/materials/content/manifest.json` when it converts.
 
 ## Shrinking the PDFs
 
@@ -126,6 +128,10 @@ Two files are already at their lossless floor and were deliberately left alone: 
 Use-of-English past questions (10.66 MB — content streams already Flate-compressed ~10:1,
 only 3.4% left to squeeze) and the FUTA chemistry scan (0.66 MB, JPEG2000). Going further
 there means re-encoding visible quality away.
+
+The 37 course-style volumes added in 2026-11 are also at their floor: a direct run of
+`tools/compress_materials.py`'s `process()` over every one of them applied **0 of 37**
+(each was already ≥10% beyond what a further lossless re-save could win).
 
 ## Adding a new material
 

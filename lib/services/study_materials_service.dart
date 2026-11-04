@@ -6,361 +6,452 @@ class StudyMaterialsService {
   factory StudyMaterialsService() => instance;
   StudyMaterialsService._internal();
 
+  /// The bundled material catalog.
+  ///
+  /// 37 course-style study-note volumes (14 subjects) plus the Post-UTME
+  /// papers. Past-question books are pending a new drop. To add a material:
+  /// drop the PDF into `assets/materials/<folder>/`, declare the folder in
+  /// `pubspec.yaml`, and add an entry here.
   List<StudyMaterial> getAllMaterials() {
     return [
-      // ══════════════════════════════════════════════════════════════
-      // JAMB SYLLABUS VOLUMES (Physics, Chemistry, Biology, English, Literature)
-      // ══════════════════════════════════════════════════════════════
+      // ══════════════════════════════════════════════════════════
+      // JAMB COURSE-STYLE STUDY NOTES (37 volumes, 14 subjects)
+      // ══════════════════════════════════════════════════════════
+      // ── Use of English ──
       const StudyMaterial(
-        id: 'eng_vol_1',
-        title: 'Use of English: Volume I',
-        subtitle: 'Comprehension, Cloze Passage & Register',
+        id: 'use_of_english_vol_1',
+        title: 'Use of English: Volume 1',
+        subtitle: 'Structure and Lexis',
         subject: 'Use of English',
         assetPath:
-            'assets/materials/volumes/JAMB_Use_of_English_Volume_I_Comprehension_Cloze_and_Register.pdf',
-        contentPath:
-            'assets/materials/content/jamb_use_of_english_volume_i_comprehension_cloze_and_register.json',
+            'assets/materials/volumes/JAMB_Use_of_English_Volume_1_Structure_and_Lexis.pdf',
         category: MaterialCategory.volume,
-        fileSize: '1.8 MB',
+        fileSize: '1.1 MB',
         tag: 'English',
         isPremiumOnly: false, // Free preview volume!
       ),
       const StudyMaterial(
-        id: 'eng_vol_2',
-        title: 'Use of English: Volume II',
-        subtitle: 'Lexis, Antonyms & Interpretation',
+        id: 'use_of_english_vol_2',
+        title: 'Use of English: Volume 2',
+        subtitle: 'Comprehension, Summary and Oral English',
         subject: 'Use of English',
         assetPath:
-            'assets/materials/volumes/JAMB_Use_of_English_Volume_II_Lexis_and_Interpretation.pdf',
-        contentPath:
-            'assets/materials/content/jamb_use_of_english_volume_ii_lexis_and_interpretation.json',
+            'assets/materials/volumes/JAMB_Use_of_English_Volume_2_Comprehension_Summary_and_Oral_English.pdf',
         category: MaterialCategory.volume,
-        fileSize: '1.4 MB',
+        fileSize: '1.1 MB',
         tag: 'English',
       ),
       const StudyMaterial(
-        id: 'eng_vol_3',
-        title: 'Use of English: Volume III',
-        subtitle: 'Idioms, Phrasal Verbs & Advanced Grammar',
+        id: 'use_of_english_vol_3',
+        title: 'Use of English: Volume 3',
+        subtitle: 'The Novel and Full Papers',
         subject: 'Use of English',
         assetPath:
-            'assets/materials/volumes/JAMB_Use_of_English_Volume_III_Idioms_Phrasal_Verbs_and_Grammar.pdf',
-        contentPath:
-            'assets/materials/content/jamb_use_of_english_volume_iii_idioms_phrasal_verbs_and_grammar.json',
+            'assets/materials/volumes/JAMB_Use_of_English_Volume_3_The_Novel_and_Full_Papers.pdf',
         category: MaterialCategory.volume,
         fileSize: '1.2 MB',
         tag: 'English',
       ),
+
+      // ── Mathematics ──
       const StudyMaterial(
-        id: 'eng_vol_4',
-        title: 'Use of English: Volume IV',
-        subtitle: 'Sentence Structure, Concord & Reported Speech',
-        subject: 'Use of English',
+        id: 'mathematics_vol_1',
+        title: 'Mathematics: Volume 1',
+        subtitle: 'Number and Numeration',
+        subject: 'Mathematics',
         assetPath:
-            'assets/materials/volumes/JAMB_Use_of_English_Volume_IV_Structure_Concord_and_Reported_Speech.pdf',
-        contentPath:
-            'assets/materials/content/jamb_use_of_english_volume_iv_structure_concord_and_reported_speech.json',
+            'assets/materials/volumes/JAMB_Mathematics_Volume_1_Number_and_Numeration.pdf',
         category: MaterialCategory.volume,
-        fileSize: '0.7 MB',
-        tag: 'English',
+        fileSize: '2.8 MB',
+        tag: 'Mathematics',
       ),
       const StudyMaterial(
-        id: 'eng_vol_5',
-        title: 'Use of English: Volume V',
-        subtitle: 'Spelling Rules, Usage & Oral English Phonology',
-        subject: 'Use of English',
+        id: 'mathematics_vol_2',
+        title: 'Mathematics: Volume 2',
+        subtitle: 'Complete Algebra',
+        subject: 'Mathematics',
         assetPath:
-            'assets/materials/volumes/JAMB_Use_of_English_Volume_V_Spelling_Usage_and_Oral_English.pdf',
-        contentPath:
-            'assets/materials/content/jamb_use_of_english_volume_v_spelling_usage_and_oral_english.json',
+            'assets/materials/volumes/JAMB_Mathematics_Volume_2_Complete_Algebra.pdf',
         category: MaterialCategory.volume,
-        fileSize: '0.6 MB',
-        tag: 'English',
+        fileSize: '2.4 MB',
+        tag: 'Mathematics',
       ),
       const StudyMaterial(
-        id: 'lit_guide',
-        title: 'The Lekki Headmaster Complete Guide',
-        subtitle:
-            'Full Plot Analysis, Themes, Character Review & Past Questions',
-        subject: 'Literature in English',
+        id: 'mathematics_vol_3',
+        title: 'Mathematics: Volume 3',
+        subtitle: 'Geometry, Mensuration and Trigonometry',
+        subject: 'Mathematics',
         assetPath:
-            'assets/materials/volumes/JAMB_The_Lekki_Headmaster_Complete_Literature_Guide.pdf',
-        contentPath:
-            'assets/materials/content/jamb_the_lekki_headmaster_complete_literature_guide.json',
+            'assets/materials/volumes/JAMB_Mathematics_Volume_3_Geometry_Mensuration_and_Trigonometry.pdf',
         category: MaterialCategory.volume,
-        fileSize: '0.3 MB',
-        tag: 'Literature',
+        fileSize: '2.4 MB',
+        tag: 'Mathematics',
       ),
       const StudyMaterial(
-        id: 'bio_vol_1',
-        title: 'Biology: Volume I',
-        subtitle: 'Cell Biology, Microorganisms & Diversity of Life',
+        id: 'mathematics_vol_4',
+        title: 'Mathematics: Volume 4',
+        subtitle: 'Calculus, Statistics and Probability',
+        subject: 'Mathematics',
+        assetPath:
+            'assets/materials/volumes/JAMB_Mathematics_Volume_4_Calculus_Statistics_and_Probability.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '2.3 MB',
+        tag: 'Mathematics',
+      ),
+
+      // ── Biology ──
+      const StudyMaterial(
+        id: 'biology_vol_1',
+        title: 'Biology: Volume 1',
+        subtitle: 'Cells, Nutrition & Transport',
         subject: 'Biology',
         assetPath:
-            'assets/materials/volumes/JAMB_Biology_Volume_I_Cell_Biology_and_Diversity_of_Life.pdf',
-        contentPath:
-            'assets/materials/content/jamb_biology_volume_i_cell_biology_and_diversity_of_life.json',
+            'assets/materials/volumes/JAMB_Biology_Volume_1_Cells_Nutrition_and_Transport.pdf',
         category: MaterialCategory.volume,
-        fileSize: '0.6 MB',
+        fileSize: '1.3 MB',
         tag: 'Biology',
       ),
       const StudyMaterial(
-        id: 'bio_vol_2',
-        title: 'Biology: Volume II',
-        subtitle: 'Animal Diversity, Nutrition & Digestive Systems',
+        id: 'biology_vol_2',
+        title: 'Biology: Volume 2',
+        subtitle: 'Coordination, Reproduction & Growth',
         subject: 'Biology',
         assetPath:
-            'assets/materials/volumes/JAMB_Biology_Volume_II_Animal_Diversity_Nutrition_and_Digestion.pdf',
-        contentPath:
-            'assets/materials/content/jamb_biology_volume_ii_animal_diversity_nutrition_and_digestion.json',
+            'assets/materials/volumes/JAMB_Biology_Volume_2_Coordination_Reproduction_and_Growth.pdf',
         category: MaterialCategory.volume,
-        fileSize: '0.6 MB',
+        fileSize: '1.2 MB',
         tag: 'Biology',
       ),
       const StudyMaterial(
-        id: 'bio_vol_3',
-        title: 'Biology: Volume III',
-        subtitle: 'Support, Transport, Excretion & Respiration',
+        id: 'biology_vol_3',
+        title: 'Biology: Volume 3',
+        subtitle: 'Heredity, Evolution, Ecology & Applied Biology',
         subject: 'Biology',
         assetPath:
-            'assets/materials/volumes/JAMB_Biology_Volume_III_Support_Transport_Excretion_Respiration_and_Plant_Reproduction.pdf',
-        contentPath:
-            'assets/materials/content/jamb_biology_volume_iii_support_transport_excretion_respiration_and_plant_reproduction.json',
+            'assets/materials/volumes/JAMB_Biology_Volume_3_Heredity_Evolution_Ecology_and_Applied_Biology.pdf',
         category: MaterialCategory.volume,
-        fileSize: '0.8 MB',
+        fileSize: '1.3 MB',
         tag: 'Biology',
       ),
+
+      // ── Chemistry ──
       const StudyMaterial(
-        id: 'bio_vol_4',
-        title: 'Biology: Volume IV',
-        subtitle: 'Animal Reproduction, Coordination & Health',
-        subject: 'Biology',
-        assetPath:
-            'assets/materials/volumes/JAMB_Biology_Volume_IV_Animal_Reproduction_Coordination_Agriculture_and_Health.pdf',
-        contentPath:
-            'assets/materials/content/jamb_biology_volume_iv_animal_reproduction_coordination_agriculture_and_health.json',
-        category: MaterialCategory.volume,
-        fileSize: '0.6 MB',
-        tag: 'Biology',
-      ),
-      const StudyMaterial(
-        id: 'bio_vol_5',
-        title: 'Biology: Volume V',
-        subtitle: 'Ecology, Genetics, Heredity & Evolution',
-        subject: 'Biology',
-        assetPath:
-            'assets/materials/volumes/JAMB_Biology_Volume_V_Ecology_Heredity_and_Evolution.pdf',
-        contentPath:
-            'assets/materials/content/jamb_biology_volume_v_ecology_heredity_and_evolution.json',
-        category: MaterialCategory.volume,
-        fileSize: '0.9 MB',
-        tag: 'Biology',
-      ),
-      const StudyMaterial(
-        id: 'che_vol_1',
-        title: 'Chemistry: Volume I',
-        subtitle: 'Foundations of Chemistry, Atomic Structure & Periodicity',
+        id: 'chemistry_vol_1',
+        title: 'Chemistry: Volume 1',
+        subtitle: 'Matter, Atoms & Bonding',
         subject: 'Chemistry',
         assetPath:
-            'assets/materials/volumes/JAMB_Chemistry_Volume_I_Foundations_of_Chemistry.pdf',
-        contentPath:
-            'assets/materials/content/jamb_chemistry_volume_i_foundations_of_chemistry.json',
+            'assets/materials/volumes/JAMB_Chemistry_Volume_1_Matter_Atoms_and_Bonding.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.0 MB',
+        tag: 'Chemistry',
+      ),
+      const StudyMaterial(
+        id: 'chemistry_vol_2',
+        title: 'Chemistry: Volume 2',
+        subtitle: 'Physical Chemistry',
+        subject: 'Chemistry',
+        assetPath:
+            'assets/materials/volumes/JAMB_Chemistry_Volume_2_Physical_Chemistry.pdf',
         category: MaterialCategory.volume,
         fileSize: '1.1 MB',
         tag: 'Chemistry',
       ),
       const StudyMaterial(
-        id: 'che_vol_2',
-        title: 'Chemistry: Volume II',
-        subtitle: 'Chemical Reactions, Quantitative & Physical Chemistry',
+        id: 'chemistry_vol_3',
+        title: 'Chemistry: Volume 3',
+        subtitle: 'Inorganic Chemistry',
         subject: 'Chemistry',
         assetPath:
-            'assets/materials/volumes/JAMB_Chemistry_Volume_II_Reactions_Quantitative_and_Physical_Chemistry.pdf',
-        contentPath:
-            'assets/materials/content/jamb_chemistry_volume_ii_reactions_quantitative_and_physical_chemistry.json',
+            'assets/materials/volumes/JAMB_Chemistry_Volume_3_Inorganic_Chemistry.pdf',
         category: MaterialCategory.volume,
-        fileSize: '1.0 MB',
+        fileSize: '1.2 MB',
         tag: 'Chemistry',
       ),
       const StudyMaterial(
-        id: 'che_vol_3',
-        title: 'Chemistry: Volume III',
-        subtitle: 'Inorganic Chemistry, Metals, Non-metals & Organic Chemistry',
+        id: 'chemistry_vol_4',
+        title: 'Chemistry: Volume 4',
+        subtitle: 'Organic Chemistry & Practical',
         subject: 'Chemistry',
         assetPath:
-            'assets/materials/volumes/JAMB_Chemistry_Volume_III_Inorganic_and_Organic_Chemistry.pdf',
-        contentPath:
-            'assets/materials/content/jamb_chemistry_volume_iii_inorganic_and_organic_chemistry.json',
+            'assets/materials/volumes/JAMB_Chemistry_Volume_4_Organic_Chemistry_and_Practical.pdf',
         category: MaterialCategory.volume,
-        fileSize: '1.5 MB',
+        fileSize: '1.2 MB',
         tag: 'Chemistry',
-      ),
-      const StudyMaterial(
-        id: 'phy_vol_1',
-        title: 'Physics: Volume I',
-        subtitle: 'Measurement, Kinematics, Dynamics & Mechanics',
-        subject: 'Physics',
-        assetPath:
-            'assets/materials/volumes/JAMB_Physics_Volume_I_Measurement_and_Mechanics.pdf',
-        category: MaterialCategory.volume,
-        fileSize: '1.7 MB',
-        tag: 'Physics',
-      ),
-      const StudyMaterial(
-        id: 'phy_vol_2',
-        title: 'Physics: Volume II',
-        subtitle: 'Thermal Physics, Heat Transfer & Properties of Matter',
-        subject: 'Physics',
-        assetPath:
-            'assets/materials/volumes/JAMB_Physics_Volume_II_Thermal_Physics_and_Matter.pdf',
-        category: MaterialCategory.volume,
-        fileSize: '0.9 MB',
-        tag: 'Physics',
-      ),
-      const StudyMaterial(
-        id: 'phy_vol_3',
-        title: 'Physics: Volume III',
-        subtitle: 'Waves, Sound, Light Reflection, Refraction & Optics',
-        subject: 'Physics',
-        assetPath:
-            'assets/materials/volumes/JAMB_Physics_Volume_III_Waves_Sound_Light_and_Optics.pdf',
-        category: MaterialCategory.volume,
-        fileSize: '1.6 MB',
-        tag: 'Physics',
-      ),
-      const StudyMaterial(
-        id: 'phy_vol_4',
-        title: 'Physics: Volume IV',
-        subtitle: 'Electricity, Magnetism, Electronics & Modern Physics',
-        subject: 'Physics',
-        assetPath:
-            'assets/materials/volumes/JAMB_Physics_Volume_IV_Electricity_Magnetism_and_Modern_Physics.pdf',
-        category: MaterialCategory.volume,
-        fileSize: '1.6 MB',
-        tag: 'Physics',
       ),
 
-      // ══════════════════════════════════════════════════════════════
-      // JAMB OFFICIAL PAST QUESTIONS & DETAILED ANSWERS
-      // ══════════════════════════════════════════════════════════════
+      // ── Physics ──
       const StudyMaterial(
-        id: 'pq_eng',
-        title: 'JAMB Use of English Past Questions',
-        subtitle:
-            'Official UTME Past Questions with Detailed Answer Explanations',
-        subject: 'Use of English',
-        assetPath: 'assets/materials/past_questions/use-of-english.pdf',
-        category: MaterialCategory.pastQuestion,
-        fileSize: '0.9 MB',
-        tag: 'English',
-        isPremiumOnly: false, // Free preview for all students
-      ),
-      const StudyMaterial(
-        id: 'pq_mat',
-        title: 'JAMB Mathematics Past Questions',
-        subtitle: 'Complete UTME Past Questions with Step-by-Step Working',
-        subject: 'Mathematics',
-        assetPath: 'assets/materials/past_questions/mathematics.pdf',
-        category: MaterialCategory.pastQuestion,
-        fileSize: '0.8 MB',
-        tag: 'Mathematics',
-      ),
-      const StudyMaterial(
-        id: 'pq_bio',
-        title: 'JAMB Biology Past Questions & Answers',
-        subtitle: 'Complete UTME Multiple Choice Questions & Solution Keys',
-        subject: 'Biology',
-        assetPath: 'assets/materials/past_questions/biology.pdf',
-        category: MaterialCategory.pastQuestion,
-        fileSize: '1.0 MB',
-        tag: 'Biology',
-      ),
-      const StudyMaterial(
-        id: 'pq_che',
-        title: 'JAMB Chemistry Past Questions',
-        subtitle: 'Comprehensive Questions, Equations & Answer Explanations',
-        subject: 'Chemistry',
-        assetPath: 'assets/materials/past_questions/chemistry.pdf',
-        category: MaterialCategory.pastQuestion,
-        fileSize: '0.9 MB',
-        tag: 'Chemistry',
-      ),
-      const StudyMaterial(
-        id: 'pq_phy',
-        title: 'JAMB Physics Past Questions & Answers',
-        subtitle: 'Formula Breakdowns, Calculations & Full Solutions',
+        id: 'physics_vol_1',
+        title: 'Physics: Volume 1',
+        subtitle: 'Mechanics and Properties of Matter',
         subject: 'Physics',
-        assetPath: 'assets/materials/past_questions/physics.pdf',
-        category: MaterialCategory.pastQuestion,
+        assetPath:
+            'assets/materials/volumes/JAMB_Physics_Volume_1_Mechanics_and_Properties_of_Matter.pdf',
+        category: MaterialCategory.volume,
         fileSize: '1.2 MB',
         tag: 'Physics',
       ),
       const StudyMaterial(
-        id: 'pq_eco',
-        title: 'JAMB Economics Past Questions & Answers',
-        subtitle: 'Micro, Macro & Applied Nigerian Economics UTME Questions',
-        subject: 'Economics',
+        id: 'physics_vol_2',
+        title: 'Physics: Volume 2',
+        subtitle: 'Waves, Sound and Light',
+        subject: 'Physics',
         assetPath:
-            'assets/materials/past_questions/JAMB-Economics-Past-Questions-and-Answers.pdf',
-        category: MaterialCategory.pastQuestion,
-        fileSize: '0.7 MB',
-        tag: 'Economics',
+            'assets/materials/volumes/JAMB_Physics_Volume_2_Waves_Sound_and_Light.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.2 MB',
+        tag: 'Physics',
       ),
       const StudyMaterial(
-        id: 'pq_gov',
-        title: 'JAMB Government Past Questions & Answers',
-        subtitle:
-            'Political Concepts, Constitutional History & International Relations',
-        subject: 'Government',
-        assetPath: 'assets/materials/past_questions/government.pdf',
-        category: MaterialCategory.pastQuestion,
-        fileSize: '0.4 MB',
-        tag: 'Government',
+        id: 'physics_vol_3',
+        title: 'Physics: Volume 3',
+        subtitle: 'Heat and Thermodynamics',
+        subject: 'Physics',
+        assetPath:
+            'assets/materials/volumes/JAMB_Physics_Volume_3_Heat_and_Thermodynamics.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.3 MB',
+        tag: 'Physics',
       ),
       const StudyMaterial(
-        id: 'pq_com',
-        title: 'JAMB Commerce Past Questions & Answers',
-        subtitle: 'Trade, Business Law, Banking & Commercial Activities',
-        subject: 'Commerce',
-        assetPath: 'assets/materials/past_questions/commerce.pdf',
-        category: MaterialCategory.pastQuestion,
-        fileSize: '0.2 MB',
-        tag: 'Commerce',
+        id: 'physics_vol_4',
+        title: 'Physics: Volume 4',
+        subtitle: 'Electricity, Magnetism and Modern Physics',
+        subject: 'Physics',
+        assetPath:
+            'assets/materials/volumes/JAMB_Physics_Volume_4_Electricity_Magnetism_and_Modern_Physics.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.3 MB',
+        tag: 'Physics',
       ),
+
+      // ── Literature in English ──
       const StudyMaterial(
-        id: 'pq_lit',
-        title: 'JAMB Literature in English Past Questions',
-        subtitle: 'Drama, Poetry, Prose & Literary Terms with Full Answers',
+        id: 'literature_in_english_vol_1',
+        title: 'Literature in English: Volume 1',
+        subtitle: 'The Principles',
         subject: 'Literature in English',
         assetPath:
-            'assets/materials/past_questions/Literature-In-English-JAMB-Past-Questions-and-Answers.pdf',
-        category: MaterialCategory.pastQuestion,
-        fileSize: '0.6 MB',
+            'assets/materials/volumes/JAMB_Literature_in_English_Volume_1_The_Principles.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.2 MB',
         tag: 'Literature',
       ),
       const StudyMaterial(
-        id: 'pq_isl',
-        title: 'JAMB Islamic Studies Past Questions',
-        subtitle: 'Tawhid, Quran, Hadith, Sirah & Islamic Jurisprudence',
-        subject: 'Islamic Studies',
-        assetPath: 'assets/materials/past_questions/Islamic-Studies.pdf',
-        category: MaterialCategory.pastQuestion,
-        fileSize: '0.4 MB',
-        tag: 'Islamic Studies',
+        id: 'literature_in_english_vol_2',
+        title: 'Literature in English: Volume 2',
+        subtitle: 'The Drama and the Prose',
+        subject: 'Literature in English',
+        assetPath:
+            'assets/materials/volumes/JAMB_Literature_in_English_Volume_2_The_Drama_and_the_Prose.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.0 MB',
+        tag: 'Literature',
       ),
       const StudyMaterial(
-        id: 'pq_acc',
-        title: 'JAMB Principles of Accounts Past Questions',
-        subtitle:
-            'Double Entry, Balance Sheets, Financial Statements & Solutions',
-        subject: 'Principles of Accounts',
+        id: 'literature_in_english_vol_3',
+        title: 'Literature in English: Volume 3',
+        subtitle: 'The Poems and the Mock Papers',
+        subject: 'Literature in English',
         assetPath:
-            'assets/materials/past_questions/Principles-of-Accounts-JAMB-Past-Questions.pdf',
-        category: MaterialCategory.pastQuestion,
-        fileSize: '0.2 MB',
-        tag: 'Accounts',
+            'assets/materials/volumes/JAMB_Literature_in_English_Volume_3_The_Poems_and_the_Mock_Papers.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.2 MB',
+        tag: 'Literature',
       ),
 
+      // ── Economics ──
+      const StudyMaterial(
+        id: 'economics_vol_1',
+        title: 'Economics: Volume 1',
+        subtitle: 'The Market',
+        subject: 'Economics',
+        assetPath:
+            'assets/materials/volumes/JAMB_Economics_Volume_1_The_Market.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.2 MB',
+        tag: 'Economics',
+      ),
+      const StudyMaterial(
+        id: 'economics_vol_2',
+        title: 'Economics: Volume 2',
+        subtitle: 'The National Economy',
+        subject: 'Economics',
+        assetPath:
+            'assets/materials/volumes/JAMB_Economics_Volume_2_The_National_Economy.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.2 MB',
+        tag: 'Economics',
+      ),
+
+      // ── Government ──
+      const StudyMaterial(
+        id: 'government_vol_1',
+        title: 'Government: Volume 1',
+        subtitle: 'The State, the Constitution and the Organs of Government',
+        subject: 'Government',
+        assetPath:
+            'assets/materials/volumes/JAMB_Government_Volume_1_The_State_the_Constitution_and_the_Organs_of_Government.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.2 MB',
+        tag: 'Government',
+      ),
+      const StudyMaterial(
+        id: 'government_vol_2',
+        title: 'Government: Volume 2',
+        subtitle: 'The Nigerian Story, Emirs, Governors and Generals',
+        subject: 'Government',
+        assetPath:
+            'assets/materials/volumes/JAMB_Government_Volume_2_The_Nigerian_Story_Emirs_Governors_and_Generals.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.2 MB',
+        tag: 'Government',
+      ),
+
+      // ── Commerce ──
+      const StudyMaterial(
+        id: 'commerce_vol_1',
+        title: 'Commerce: Volume 1',
+        subtitle: 'The Business World',
+        subject: 'Commerce',
+        assetPath:
+            'assets/materials/volumes/JAMB_Commerce_Volume_1_The_Business_World.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.1 MB',
+        tag: 'Commerce',
+      ),
+      const StudyMaterial(
+        id: 'commerce_vol_2',
+        title: 'Commerce: Volume 2',
+        subtitle: 'Money, the Market and the Wider World',
+        subject: 'Commerce',
+        assetPath:
+            'assets/materials/volumes/JAMB_Commerce_Volume_2_Money_the_Market_and_the_Wider_World.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.1 MB',
+        tag: 'Commerce',
+      ),
+
+      // ── Financial Accounting ──
+      const StudyMaterial(
+        id: 'financial_accounting_vol_1',
+        title: 'Financial Accounting: Volume 1',
+        subtitle: 'The Books, the Balances and the Statements',
+        subject: 'Financial Accounting',
+        assetPath:
+            'assets/materials/volumes/JAMB_Financial_Accounting_Volume_1_The_Books_the_Balances_and_the_Statements.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.1 MB',
+        tag: 'Accounting',
+      ),
+      const StudyMaterial(
+        id: 'financial_accounting_vol_2',
+        title: 'Financial Accounting: Volume 2',
+        subtitle: 'The Factory, the Plan and the Missing Ledger',
+        subject: 'Financial Accounting',
+        assetPath:
+            'assets/materials/volumes/JAMB_Financial_Accounting_Volume_2_The_Factory_the_Plan_and_the_Missing_Ledger.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.2 MB',
+        tag: 'Accounting',
+      ),
+
+      // ── Agricultural Science ──
+      const StudyMaterial(
+        id: 'agricultural_science_vol_1',
+        title: 'Agricultural Science: Volume 1',
+        subtitle: 'The Soil and the Crop',
+        subject: 'Agricultural Science',
+        assetPath:
+            'assets/materials/volumes/JAMB_Agricultural_Science_Volume_1_The_Soil_and_the_Crop.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.1 MB',
+        tag: 'Agriculture',
+      ),
+      const StudyMaterial(
+        id: 'agricultural_science_vol_2',
+        title: 'Agricultural Science: Volume 2',
+        subtitle: 'The Animal and the Farm Business',
+        subject: 'Agricultural Science',
+        assetPath:
+            'assets/materials/volumes/JAMB_Agricultural_Science_Volume_2_The_Animal_and_the_Farm_Business.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.1 MB',
+        tag: 'Agriculture',
+      ),
+
+      // ── Geography ──
+      const StudyMaterial(
+        id: 'geography_vol_1',
+        title: 'Geography: Volume 1',
+        subtitle: 'The Physical Environment and Map Work',
+        subject: 'Geography',
+        assetPath:
+            'assets/materials/volumes/JAMB_Geography_Volume_1_The_Physical_Environment_and_Map_Work.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '0.8 MB',
+        tag: 'Geography',
+      ),
+      const StudyMaterial(
+        id: 'geography_vol_2',
+        title: 'Geography: Volume 2',
+        subtitle: 'People, Places and the Nigerian Space',
+        subject: 'Geography',
+        assetPath:
+            'assets/materials/volumes/JAMB_Geography_Volume_2_People_Places_and_the_Nigerian_Space.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.0 MB',
+        tag: 'Geography',
+      ),
+
+      // ── Computer Studies ──
+      const StudyMaterial(
+        id: 'computer_studies_vol_1',
+        title: 'Computer Studies: Volume 1',
+        subtitle: 'Computing Fundamentals and Practical Skills',
+        subject: 'Computer Studies',
+        assetPath:
+            'assets/materials/volumes/JAMB_Computer_Studies_Volume_1_Computing_Fundamentals_and_Practical_Skills.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '0.7 MB',
+        tag: 'Computer Studies',
+      ),
+      const StudyMaterial(
+        id: 'computer_studies_vol_2',
+        title: 'Computer Studies: Volume 2',
+        subtitle: 'Problem Solving, Programming and Digital Society',
+        subject: 'Computer Studies',
+        assetPath:
+            'assets/materials/volumes/JAMB_Computer_Studies_Volume_2_Problem_Solving_Programming_and_Digital_Society.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '0.7 MB',
+        tag: 'Computer Studies',
+      ),
+
+      // ── Physical and Health Education ──
+      const StudyMaterial(
+        id: 'physical_and_health_education_vol_1',
+        title: 'Physical and Health Education: Volume 1',
+        subtitle: 'The Body, Fitness and Sport',
+        subject: 'Physical and Health Education',
+        assetPath:
+            'assets/materials/volumes/JAMB_Physical_and_Health_Education_Volume_1_The_Body_Fitness_and_Sport.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '0.7 MB',
+        tag: 'PHE',
+      ),
+      const StudyMaterial(
+        id: 'physical_and_health_education_vol_2',
+        title: 'Physical and Health Education: Volume 2',
+        subtitle: 'Personal and Community Health',
+        subject: 'Physical and Health Education',
+        assetPath:
+            'assets/materials/volumes/JAMB_Physical_and_Health_Education_Volume_2_Personal_and_Community_Health.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '0.8 MB',
+        tag: 'PHE',
+      ),
       // ══════════════════════════════════════════════════════════════
       // POST-UTME SCREENING PAST QUESTIONS (Top Nigerian Universities)
       // ══════════════════════════════════════════════════════════════
