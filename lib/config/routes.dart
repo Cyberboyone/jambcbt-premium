@@ -13,5 +13,6 @@ class AppRoutes {
   static const String activation = '/activation';
   static const String materials = '/materials';
   static const String careerPaths = '/career_paths';
+  static const String subjectChecker = '/subject_checker';
   static const String pdfViewer = '/pdf_viewer';
 }

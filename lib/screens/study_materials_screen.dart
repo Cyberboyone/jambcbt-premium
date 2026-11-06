@@ -173,14 +173,14 @@ class _StudyMaterialsScreenState extends State<StudyMaterialsScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Unlock All 40+ PDFs (₦1,000)',
+                  'Unlock All PDFs (₦1,000)',
                   style: TextStyle(
                       fontWeight: FontWeight.w800,
                       color: AppColors.textPrimary,
                       fontSize: 13.0),
                 ),
                 Text(
-                  'Syllabus volumes, past question books & Post-UTME papers',
+                  'Course-style study-note volumes & Post-UTME papers',
                   style:
                       TextStyle(fontSize: 11.0, color: AppColors.textSecondary),
                 ),
@@ -321,6 +321,11 @@ class _StudyMaterialsScreenState extends State<StudyMaterialsScreen>
 
     return GestureDetector(
       onTap: () {
+        if (isLocked) {
+          // Locked cards open the upgrade page directly.
+          Navigator.pushNamed(context, AppRoutes.activation);
+          return;
+        }
         final route = material.hasNativeContent
             ? MaterialPageRoute(
                 builder: (_) => MaterialReaderScreen(material: material),

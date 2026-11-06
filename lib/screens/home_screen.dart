@@ -392,9 +392,30 @@ class _HomeTab extends StatelessWidget {
                     icon: Icons.work_outline_rounded,
                     color: AppColors.secondary,
                     title: 'Career Paths',
-                    subtitle: 'Courses, subjects & where they lead',
-                    onTap: () =>
-                        Navigator.pushNamed(context, AppRoutes.careerPaths),
+                    subtitle: isPremium
+                        ? 'Courses, subjects & where they lead'
+                        : 'Premium · courses, careers & salaries',
+                    locked: !isPremium,
+                    onTap: () => Navigator.pushNamed(
+                      context,
+                      isPremium ? AppRoutes.careerPaths : AppRoutes.activation,
+                    ),
+                  ),
+                  _featureCard(
+                    context,
+                    icon: Icons.fact_check_rounded,
+                    color: AppColors.correct,
+                    title: 'Subject Checker',
+                    subtitle: isPremium
+                        ? 'Match your 4 UTME subjects to courses'
+                        : 'Premium · check your subject combination',
+                    locked: !isPremium,
+                    onTap: () => Navigator.pushNamed(
+                      context,
+                      isPremium
+                          ? AppRoutes.subjectChecker
+                          : AppRoutes.activation,
+                    ),
                   ),
                   _featureCard(
                     context,
@@ -499,6 +520,7 @@ class _HomeTab extends StatelessWidget {
     required String title,
     required String subtitle,
     required VoidCallback onTap,
+    bool locked = false,
   }) {
     return GestureDetector(
       onTap: onTap,
@@ -523,8 +545,12 @@ class _HomeTab extends StatelessWidget {
                   child: Icon(icon, color: color, size: 18.0),
                 ),
                 const Spacer(),
-                Icon(Icons.arrow_forward_ios_rounded,
-                    color: AppColors.textMuted, size: 12.0),
+                if (locked)
+                  const Icon(Icons.lock_rounded,
+                      color: AppColors.accent, size: 14.0)
+                else
+                  Icon(Icons.arrow_forward_ios_rounded,
+                      color: AppColors.textMuted, size: 12.0),
               ],
             ),
             const SizedBox(height: 8.0),

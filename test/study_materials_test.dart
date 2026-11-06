@@ -37,6 +37,29 @@ void main() {
       expect(volumes.any((v) => !v.isPremiumOnly), isTrue);
     });
 
+    test('Volumes are arranged by subject (A-Z), then volume number', () {
+      final volumes = service.getByCategory(MaterialCategory.volume);
+
+      final subjectOrder = volumes.map((v) => v.subject).toList();
+      final sorted = [...subjectOrder]
+        ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+      expect(subjectOrder, sorted,
+          reason: 'volumes must be grouped alphabetically by subject');
+
+      // Within a subject, volume numbers must ascend (Vol 1 before Vol 2...).
+      for (var i = 1; i < volumes.length; i++) {
+        if (volumes[i].subject != volumes[i - 1].subject) continue;
+        final prev = int.parse(volumes[i - 1].id.split('_vol_').last);
+        final current = int.parse(volumes[i].id.split('_vol_').last);
+        expect(current, greaterThan(prev),
+            reason: '${volumes[i].subject} volumes out of order');
+      }
+
+      // Exactly one free preview: Use of English Volume 1.
+      final free = volumes.where((v) => !v.isPremiumOnly).toList();
+      expect(free.map((v) => v.id), ['use_of_english_vol_1']);
+    });
+
     test('Past-question books await their replacement drop', () {
       expect(service.getByCategory(MaterialCategory.pastQuestion), isEmpty);
     });

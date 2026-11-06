@@ -17,86 +17,28 @@ class StudyMaterialsService {
       // ══════════════════════════════════════════════════════════
       // JAMB COURSE-STYLE STUDY NOTES (37 volumes, 14 subjects)
       // ══════════════════════════════════════════════════════════
-      // ── Use of English ──
+      // ── Agricultural Science ──
       const StudyMaterial(
-        id: 'use_of_english_vol_1',
-        title: 'Use of English: Volume 1',
-        subtitle: 'Structure and Lexis',
-        subject: 'Use of English',
+        id: 'agricultural_science_vol_1',
+        title: 'Agricultural Science: Volume 1',
+        subtitle: 'The Soil and the Crop',
+        subject: 'Agricultural Science',
         assetPath:
-            'assets/materials/volumes/JAMB_Use_of_English_Volume_1_Structure_and_Lexis.pdf',
+            'assets/materials/volumes/JAMB_Agricultural_Science_Volume_1_The_Soil_and_the_Crop.pdf',
         category: MaterialCategory.volume,
         fileSize: '1.1 MB',
-        tag: 'English',
-        isPremiumOnly: false, // Free preview volume!
+        tag: 'Agriculture',
       ),
       const StudyMaterial(
-        id: 'use_of_english_vol_2',
-        title: 'Use of English: Volume 2',
-        subtitle: 'Comprehension, Summary and Oral English',
-        subject: 'Use of English',
+        id: 'agricultural_science_vol_2',
+        title: 'Agricultural Science: Volume 2',
+        subtitle: 'The Animal and the Farm Business',
+        subject: 'Agricultural Science',
         assetPath:
-            'assets/materials/volumes/JAMB_Use_of_English_Volume_2_Comprehension_Summary_and_Oral_English.pdf',
+            'assets/materials/volumes/JAMB_Agricultural_Science_Volume_2_The_Animal_and_the_Farm_Business.pdf',
         category: MaterialCategory.volume,
         fileSize: '1.1 MB',
-        tag: 'English',
-      ),
-      const StudyMaterial(
-        id: 'use_of_english_vol_3',
-        title: 'Use of English: Volume 3',
-        subtitle: 'The Novel and Full Papers',
-        subject: 'Use of English',
-        assetPath:
-            'assets/materials/volumes/JAMB_Use_of_English_Volume_3_The_Novel_and_Full_Papers.pdf',
-        category: MaterialCategory.volume,
-        fileSize: '1.2 MB',
-        tag: 'English',
-      ),
-
-      // ── Mathematics ──
-      const StudyMaterial(
-        id: 'mathematics_vol_1',
-        title: 'Mathematics: Volume 1',
-        subtitle: 'Number and Numeration',
-        subject: 'Mathematics',
-        assetPath:
-            'assets/materials/volumes/JAMB_Mathematics_Volume_1_Number_and_Numeration.pdf',
-        category: MaterialCategory.volume,
-        fileSize: '2.8 MB',
-        tag: 'Mathematics',
-      ),
-      const StudyMaterial(
-        id: 'mathematics_vol_2',
-        title: 'Mathematics: Volume 2',
-        subtitle: 'Complete Algebra',
-        subject: 'Mathematics',
-        assetPath:
-            'assets/materials/volumes/JAMB_Mathematics_Volume_2_Complete_Algebra.pdf',
-        category: MaterialCategory.volume,
-        fileSize: '2.4 MB',
-        tag: 'Mathematics',
-      ),
-      const StudyMaterial(
-        id: 'mathematics_vol_3',
-        title: 'Mathematics: Volume 3',
-        subtitle: 'Geometry, Mensuration and Trigonometry',
-        subject: 'Mathematics',
-        assetPath:
-            'assets/materials/volumes/JAMB_Mathematics_Volume_3_Geometry_Mensuration_and_Trigonometry.pdf',
-        category: MaterialCategory.volume,
-        fileSize: '2.4 MB',
-        tag: 'Mathematics',
-      ),
-      const StudyMaterial(
-        id: 'mathematics_vol_4',
-        title: 'Mathematics: Volume 4',
-        subtitle: 'Calculus, Statistics and Probability',
-        subject: 'Mathematics',
-        assetPath:
-            'assets/materials/volumes/JAMB_Mathematics_Volume_4_Calculus_Statistics_and_Probability.pdf',
-        category: MaterialCategory.volume,
-        fileSize: '2.3 MB',
-        tag: 'Mathematics',
+        tag: 'Agriculture',
       ),
 
       // ── Biology ──
@@ -180,6 +122,255 @@ class StudyMaterialsService {
         tag: 'Chemistry',
       ),
 
+      // ── Commerce ──
+      const StudyMaterial(
+        id: 'commerce_vol_1',
+        title: 'Commerce: Volume 1',
+        subtitle: 'The Business World',
+        subject: 'Commerce',
+        assetPath:
+            'assets/materials/volumes/JAMB_Commerce_Volume_1_The_Business_World.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.1 MB',
+        tag: 'Commerce',
+      ),
+      const StudyMaterial(
+        id: 'commerce_vol_2',
+        title: 'Commerce: Volume 2',
+        subtitle: 'Money, the Market and the Wider World',
+        subject: 'Commerce',
+        assetPath:
+            'assets/materials/volumes/JAMB_Commerce_Volume_2_Money_the_Market_and_the_Wider_World.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.1 MB',
+        tag: 'Commerce',
+      ),
+
+      // ── Computer Studies ──
+      const StudyMaterial(
+        id: 'computer_studies_vol_1',
+        title: 'Computer Studies: Volume 1',
+        subtitle: 'Computing Fundamentals and Practical Skills',
+        subject: 'Computer Studies',
+        assetPath:
+            'assets/materials/volumes/JAMB_Computer_Studies_Volume_1_Computing_Fundamentals_and_Practical_Skills.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '0.7 MB',
+        tag: 'Computer Studies',
+      ),
+      const StudyMaterial(
+        id: 'computer_studies_vol_2',
+        title: 'Computer Studies: Volume 2',
+        subtitle: 'Problem Solving, Programming and Digital Society',
+        subject: 'Computer Studies',
+        assetPath:
+            'assets/materials/volumes/JAMB_Computer_Studies_Volume_2_Problem_Solving_Programming_and_Digital_Society.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '0.7 MB',
+        tag: 'Computer Studies',
+      ),
+
+      // ── Economics ──
+      const StudyMaterial(
+        id: 'economics_vol_1',
+        title: 'Economics: Volume 1',
+        subtitle: 'The Market',
+        subject: 'Economics',
+        assetPath:
+            'assets/materials/volumes/JAMB_Economics_Volume_1_The_Market.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.2 MB',
+        tag: 'Economics',
+      ),
+      const StudyMaterial(
+        id: 'economics_vol_2',
+        title: 'Economics: Volume 2',
+        subtitle: 'The National Economy',
+        subject: 'Economics',
+        assetPath:
+            'assets/materials/volumes/JAMB_Economics_Volume_2_The_National_Economy.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.2 MB',
+        tag: 'Economics',
+      ),
+
+      // ── Financial Accounting ──
+      const StudyMaterial(
+        id: 'financial_accounting_vol_1',
+        title: 'Financial Accounting: Volume 1',
+        subtitle: 'The Books, the Balances and the Statements',
+        subject: 'Financial Accounting',
+        assetPath:
+            'assets/materials/volumes/JAMB_Financial_Accounting_Volume_1_The_Books_the_Balances_and_the_Statements.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.1 MB',
+        tag: 'Accounting',
+      ),
+      const StudyMaterial(
+        id: 'financial_accounting_vol_2',
+        title: 'Financial Accounting: Volume 2',
+        subtitle: 'The Factory, the Plan and the Missing Ledger',
+        subject: 'Financial Accounting',
+        assetPath:
+            'assets/materials/volumes/JAMB_Financial_Accounting_Volume_2_The_Factory_the_Plan_and_the_Missing_Ledger.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.2 MB',
+        tag: 'Accounting',
+      ),
+
+      // ── Geography ──
+      const StudyMaterial(
+        id: 'geography_vol_1',
+        title: 'Geography: Volume 1',
+        subtitle: 'The Physical Environment and Map Work',
+        subject: 'Geography',
+        assetPath:
+            'assets/materials/volumes/JAMB_Geography_Volume_1_The_Physical_Environment_and_Map_Work.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '0.8 MB',
+        tag: 'Geography',
+      ),
+      const StudyMaterial(
+        id: 'geography_vol_2',
+        title: 'Geography: Volume 2',
+        subtitle: 'People, Places and the Nigerian Space',
+        subject: 'Geography',
+        assetPath:
+            'assets/materials/volumes/JAMB_Geography_Volume_2_People_Places_and_the_Nigerian_Space.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.0 MB',
+        tag: 'Geography',
+      ),
+
+      // ── Government ──
+      const StudyMaterial(
+        id: 'government_vol_1',
+        title: 'Government: Volume 1',
+        subtitle: 'The State, the Constitution and the Organs of Government',
+        subject: 'Government',
+        assetPath:
+            'assets/materials/volumes/JAMB_Government_Volume_1_The_State_the_Constitution_and_the_Organs_of_Government.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.2 MB',
+        tag: 'Government',
+      ),
+      const StudyMaterial(
+        id: 'government_vol_2',
+        title: 'Government: Volume 2',
+        subtitle: 'The Nigerian Story, Emirs, Governors and Generals',
+        subject: 'Government',
+        assetPath:
+            'assets/materials/volumes/JAMB_Government_Volume_2_The_Nigerian_Story_Emirs_Governors_and_Generals.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.2 MB',
+        tag: 'Government',
+      ),
+
+      // ── Literature in English ──
+      const StudyMaterial(
+        id: 'literature_in_english_vol_1',
+        title: 'Literature in English: Volume 1',
+        subtitle: 'The Principles',
+        subject: 'Literature in English',
+        assetPath:
+            'assets/materials/volumes/JAMB_Literature_in_English_Volume_1_The_Principles.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.2 MB',
+        tag: 'Literature',
+      ),
+      const StudyMaterial(
+        id: 'literature_in_english_vol_2',
+        title: 'Literature in English: Volume 2',
+        subtitle: 'The Drama and the Prose',
+        subject: 'Literature in English',
+        assetPath:
+            'assets/materials/volumes/JAMB_Literature_in_English_Volume_2_The_Drama_and_the_Prose.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.0 MB',
+        tag: 'Literature',
+      ),
+      const StudyMaterial(
+        id: 'literature_in_english_vol_3',
+        title: 'Literature in English: Volume 3',
+        subtitle: 'The Poems and the Mock Papers',
+        subject: 'Literature in English',
+        assetPath:
+            'assets/materials/volumes/JAMB_Literature_in_English_Volume_3_The_Poems_and_the_Mock_Papers.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '1.2 MB',
+        tag: 'Literature',
+      ),
+
+      // ── Mathematics ──
+      const StudyMaterial(
+        id: 'mathematics_vol_1',
+        title: 'Mathematics: Volume 1',
+        subtitle: 'Number and Numeration',
+        subject: 'Mathematics',
+        assetPath:
+            'assets/materials/volumes/JAMB_Mathematics_Volume_1_Number_and_Numeration.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '2.8 MB',
+        tag: 'Mathematics',
+      ),
+      const StudyMaterial(
+        id: 'mathematics_vol_2',
+        title: 'Mathematics: Volume 2',
+        subtitle: 'Complete Algebra',
+        subject: 'Mathematics',
+        assetPath:
+            'assets/materials/volumes/JAMB_Mathematics_Volume_2_Complete_Algebra.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '2.4 MB',
+        tag: 'Mathematics',
+      ),
+      const StudyMaterial(
+        id: 'mathematics_vol_3',
+        title: 'Mathematics: Volume 3',
+        subtitle: 'Geometry, Mensuration and Trigonometry',
+        subject: 'Mathematics',
+        assetPath:
+            'assets/materials/volumes/JAMB_Mathematics_Volume_3_Geometry_Mensuration_and_Trigonometry.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '2.4 MB',
+        tag: 'Mathematics',
+      ),
+      const StudyMaterial(
+        id: 'mathematics_vol_4',
+        title: 'Mathematics: Volume 4',
+        subtitle: 'Calculus, Statistics and Probability',
+        subject: 'Mathematics',
+        assetPath:
+            'assets/materials/volumes/JAMB_Mathematics_Volume_4_Calculus_Statistics_and_Probability.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '2.3 MB',
+        tag: 'Mathematics',
+      ),
+
+      // ── Physical and Health Education ──
+      const StudyMaterial(
+        id: 'physical_and_health_education_vol_1',
+        title: 'Physical and Health Education: Volume 1',
+        subtitle: 'The Body, Fitness and Sport',
+        subject: 'Physical and Health Education',
+        assetPath:
+            'assets/materials/volumes/JAMB_Physical_and_Health_Education_Volume_1_The_Body_Fitness_and_Sport.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '0.7 MB',
+        tag: 'PHE',
+      ),
+      const StudyMaterial(
+        id: 'physical_and_health_education_vol_2',
+        title: 'Physical and Health Education: Volume 2',
+        subtitle: 'Personal and Community Health',
+        subject: 'Physical and Health Education',
+        assetPath:
+            'assets/materials/volumes/JAMB_Physical_and_Health_Education_Volume_2_Personal_and_Community_Health.pdf',
+        category: MaterialCategory.volume,
+        fileSize: '0.8 MB',
+        tag: 'PHE',
+      ),
+
       // ── Physics ──
       const StudyMaterial(
         id: 'physics_vol_1',
@@ -226,231 +417,40 @@ class StudyMaterialsService {
         tag: 'Physics',
       ),
 
-      // ── Literature in English ──
+      // ── Use of English ──
       const StudyMaterial(
-        id: 'literature_in_english_vol_1',
-        title: 'Literature in English: Volume 1',
-        subtitle: 'The Principles',
-        subject: 'Literature in English',
+        id: 'use_of_english_vol_1',
+        title: 'Use of English: Volume 1',
+        subtitle: 'Structure and Lexis',
+        subject: 'Use of English',
         assetPath:
-            'assets/materials/volumes/JAMB_Literature_in_English_Volume_1_The_Principles.pdf',
-        category: MaterialCategory.volume,
-        fileSize: '1.2 MB',
-        tag: 'Literature',
-      ),
-      const StudyMaterial(
-        id: 'literature_in_english_vol_2',
-        title: 'Literature in English: Volume 2',
-        subtitle: 'The Drama and the Prose',
-        subject: 'Literature in English',
-        assetPath:
-            'assets/materials/volumes/JAMB_Literature_in_English_Volume_2_The_Drama_and_the_Prose.pdf',
-        category: MaterialCategory.volume,
-        fileSize: '1.0 MB',
-        tag: 'Literature',
-      ),
-      const StudyMaterial(
-        id: 'literature_in_english_vol_3',
-        title: 'Literature in English: Volume 3',
-        subtitle: 'The Poems and the Mock Papers',
-        subject: 'Literature in English',
-        assetPath:
-            'assets/materials/volumes/JAMB_Literature_in_English_Volume_3_The_Poems_and_the_Mock_Papers.pdf',
-        category: MaterialCategory.volume,
-        fileSize: '1.2 MB',
-        tag: 'Literature',
-      ),
-
-      // ── Economics ──
-      const StudyMaterial(
-        id: 'economics_vol_1',
-        title: 'Economics: Volume 1',
-        subtitle: 'The Market',
-        subject: 'Economics',
-        assetPath:
-            'assets/materials/volumes/JAMB_Economics_Volume_1_The_Market.pdf',
-        category: MaterialCategory.volume,
-        fileSize: '1.2 MB',
-        tag: 'Economics',
-      ),
-      const StudyMaterial(
-        id: 'economics_vol_2',
-        title: 'Economics: Volume 2',
-        subtitle: 'The National Economy',
-        subject: 'Economics',
-        assetPath:
-            'assets/materials/volumes/JAMB_Economics_Volume_2_The_National_Economy.pdf',
-        category: MaterialCategory.volume,
-        fileSize: '1.2 MB',
-        tag: 'Economics',
-      ),
-
-      // ── Government ──
-      const StudyMaterial(
-        id: 'government_vol_1',
-        title: 'Government: Volume 1',
-        subtitle: 'The State, the Constitution and the Organs of Government',
-        subject: 'Government',
-        assetPath:
-            'assets/materials/volumes/JAMB_Government_Volume_1_The_State_the_Constitution_and_the_Organs_of_Government.pdf',
-        category: MaterialCategory.volume,
-        fileSize: '1.2 MB',
-        tag: 'Government',
-      ),
-      const StudyMaterial(
-        id: 'government_vol_2',
-        title: 'Government: Volume 2',
-        subtitle: 'The Nigerian Story, Emirs, Governors and Generals',
-        subject: 'Government',
-        assetPath:
-            'assets/materials/volumes/JAMB_Government_Volume_2_The_Nigerian_Story_Emirs_Governors_and_Generals.pdf',
-        category: MaterialCategory.volume,
-        fileSize: '1.2 MB',
-        tag: 'Government',
-      ),
-
-      // ── Commerce ──
-      const StudyMaterial(
-        id: 'commerce_vol_1',
-        title: 'Commerce: Volume 1',
-        subtitle: 'The Business World',
-        subject: 'Commerce',
-        assetPath:
-            'assets/materials/volumes/JAMB_Commerce_Volume_1_The_Business_World.pdf',
+            'assets/materials/volumes/JAMB_Use_of_English_Volume_1_Structure_and_Lexis.pdf',
         category: MaterialCategory.volume,
         fileSize: '1.1 MB',
-        tag: 'Commerce',
+        tag: 'English',
+        isPremiumOnly: false, // Free preview volume!
       ),
       const StudyMaterial(
-        id: 'commerce_vol_2',
-        title: 'Commerce: Volume 2',
-        subtitle: 'Money, the Market and the Wider World',
-        subject: 'Commerce',
+        id: 'use_of_english_vol_2',
+        title: 'Use of English: Volume 2',
+        subtitle: 'Comprehension, Summary and Oral English',
+        subject: 'Use of English',
         assetPath:
-            'assets/materials/volumes/JAMB_Commerce_Volume_2_Money_the_Market_and_the_Wider_World.pdf',
+            'assets/materials/volumes/JAMB_Use_of_English_Volume_2_Comprehension_Summary_and_Oral_English.pdf',
         category: MaterialCategory.volume,
         fileSize: '1.1 MB',
-        tag: 'Commerce',
-      ),
-
-      // ── Financial Accounting ──
-      const StudyMaterial(
-        id: 'financial_accounting_vol_1',
-        title: 'Financial Accounting: Volume 1',
-        subtitle: 'The Books, the Balances and the Statements',
-        subject: 'Financial Accounting',
-        assetPath:
-            'assets/materials/volumes/JAMB_Financial_Accounting_Volume_1_The_Books_the_Balances_and_the_Statements.pdf',
-        category: MaterialCategory.volume,
-        fileSize: '1.1 MB',
-        tag: 'Accounting',
+        tag: 'English',
       ),
       const StudyMaterial(
-        id: 'financial_accounting_vol_2',
-        title: 'Financial Accounting: Volume 2',
-        subtitle: 'The Factory, the Plan and the Missing Ledger',
-        subject: 'Financial Accounting',
+        id: 'use_of_english_vol_3',
+        title: 'Use of English: Volume 3',
+        subtitle: 'The Novel and Full Papers',
+        subject: 'Use of English',
         assetPath:
-            'assets/materials/volumes/JAMB_Financial_Accounting_Volume_2_The_Factory_the_Plan_and_the_Missing_Ledger.pdf',
+            'assets/materials/volumes/JAMB_Use_of_English_Volume_3_The_Novel_and_Full_Papers.pdf',
         category: MaterialCategory.volume,
         fileSize: '1.2 MB',
-        tag: 'Accounting',
-      ),
-
-      // ── Agricultural Science ──
-      const StudyMaterial(
-        id: 'agricultural_science_vol_1',
-        title: 'Agricultural Science: Volume 1',
-        subtitle: 'The Soil and the Crop',
-        subject: 'Agricultural Science',
-        assetPath:
-            'assets/materials/volumes/JAMB_Agricultural_Science_Volume_1_The_Soil_and_the_Crop.pdf',
-        category: MaterialCategory.volume,
-        fileSize: '1.1 MB',
-        tag: 'Agriculture',
-      ),
-      const StudyMaterial(
-        id: 'agricultural_science_vol_2',
-        title: 'Agricultural Science: Volume 2',
-        subtitle: 'The Animal and the Farm Business',
-        subject: 'Agricultural Science',
-        assetPath:
-            'assets/materials/volumes/JAMB_Agricultural_Science_Volume_2_The_Animal_and_the_Farm_Business.pdf',
-        category: MaterialCategory.volume,
-        fileSize: '1.1 MB',
-        tag: 'Agriculture',
-      ),
-
-      // ── Geography ──
-      const StudyMaterial(
-        id: 'geography_vol_1',
-        title: 'Geography: Volume 1',
-        subtitle: 'The Physical Environment and Map Work',
-        subject: 'Geography',
-        assetPath:
-            'assets/materials/volumes/JAMB_Geography_Volume_1_The_Physical_Environment_and_Map_Work.pdf',
-        category: MaterialCategory.volume,
-        fileSize: '0.8 MB',
-        tag: 'Geography',
-      ),
-      const StudyMaterial(
-        id: 'geography_vol_2',
-        title: 'Geography: Volume 2',
-        subtitle: 'People, Places and the Nigerian Space',
-        subject: 'Geography',
-        assetPath:
-            'assets/materials/volumes/JAMB_Geography_Volume_2_People_Places_and_the_Nigerian_Space.pdf',
-        category: MaterialCategory.volume,
-        fileSize: '1.0 MB',
-        tag: 'Geography',
-      ),
-
-      // ── Computer Studies ──
-      const StudyMaterial(
-        id: 'computer_studies_vol_1',
-        title: 'Computer Studies: Volume 1',
-        subtitle: 'Computing Fundamentals and Practical Skills',
-        subject: 'Computer Studies',
-        assetPath:
-            'assets/materials/volumes/JAMB_Computer_Studies_Volume_1_Computing_Fundamentals_and_Practical_Skills.pdf',
-        category: MaterialCategory.volume,
-        fileSize: '0.7 MB',
-        tag: 'Computer Studies',
-      ),
-      const StudyMaterial(
-        id: 'computer_studies_vol_2',
-        title: 'Computer Studies: Volume 2',
-        subtitle: 'Problem Solving, Programming and Digital Society',
-        subject: 'Computer Studies',
-        assetPath:
-            'assets/materials/volumes/JAMB_Computer_Studies_Volume_2_Problem_Solving_Programming_and_Digital_Society.pdf',
-        category: MaterialCategory.volume,
-        fileSize: '0.7 MB',
-        tag: 'Computer Studies',
-      ),
-
-      // ── Physical and Health Education ──
-      const StudyMaterial(
-        id: 'physical_and_health_education_vol_1',
-        title: 'Physical and Health Education: Volume 1',
-        subtitle: 'The Body, Fitness and Sport',
-        subject: 'Physical and Health Education',
-        assetPath:
-            'assets/materials/volumes/JAMB_Physical_and_Health_Education_Volume_1_The_Body_Fitness_and_Sport.pdf',
-        category: MaterialCategory.volume,
-        fileSize: '0.7 MB',
-        tag: 'PHE',
-      ),
-      const StudyMaterial(
-        id: 'physical_and_health_education_vol_2',
-        title: 'Physical and Health Education: Volume 2',
-        subtitle: 'Personal and Community Health',
-        subject: 'Physical and Health Education',
-        assetPath:
-            'assets/materials/volumes/JAMB_Physical_and_Health_Education_Volume_2_Personal_and_Community_Health.pdf',
-        category: MaterialCategory.volume,
-        fileSize: '0.8 MB',
-        tag: 'PHE',
+        tag: 'English',
       ),
       // ══════════════════════════════════════════════════════════════
       // POST-UTME SCREENING PAST QUESTIONS (Top Nigerian Universities)

@@ -69,11 +69,11 @@ class MaterialLockedGate extends StatelessWidget {
                     ),
                     const SizedBox(height: 12.0),
                     _buildFeatureItem(
-                        'Complete syllabus volumes for Physics, Chem, Bio & English'),
-                    _buildFeatureItem(
-                        'Official JAMB Past Questions & Answers PDF collection'),
+                        'All 37 course-style study-note volumes (14 subjects)'),
                     _buildFeatureItem(
                         'Post-UTME screening packages (UNILAG, UI, UNILORIN, etc.)'),
+                    _buildFeatureItem(
+                        'Career Paths: 10 faculty guides, 70+ courses & 240+ careers'),
                     _buildFeatureItem(
                         '100% Offline lifetime access on your phone'),
                     _buildFeatureItem('Zero ads or interruptions forever'),
