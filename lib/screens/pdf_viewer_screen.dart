@@ -264,7 +264,7 @@ class _PdfViewerScreenState extends State<PdfViewerScreen> {
             ),
             alignment: Alignment.center,
             child: Text(
-              isLocked ? 'PREMIUM' : 'OFFLINE',
+              isLocked ? 'PREMIUM' : 'OFFLINE SECURE',
               style: TextStyle(
                 color: isLocked ? AppColors.accent : AppColors.correct,
                 fontSize: 10.5,
@@ -278,12 +278,33 @@ class _PdfViewerScreenState extends State<PdfViewerScreen> {
           ? MaterialLockedGate(material: material)
           : Stack(
               children: [
-                Column(
-                  children: [
-                    Expanded(child: _buildPdfReader()),
-                    _buildPageBar(),
-                  ],
-                ),
+                _buildPdfReader(),
+                // Floating page pill, like the Naija Course reader.
+                if (_pageCount > 0)
+                  Positioned(
+                    right: 14.0,
+                    bottom: 14.0,
+                    child: SafeArea(
+                      top: false,
+                      right: false,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 14.0, vertical: 6.0),
+                        decoration: BoxDecoration(
+                          color: Colors.black.withOpacity(0.75),
+                          borderRadius: BorderRadius.circular(20.0),
+                        ),
+                        child: Text(
+                          'Page $_currentPage / $_pageCount',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 11.0,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
                 if (_searchOpen)
                   Positioned(
                     top: 8.0,
@@ -385,80 +406,6 @@ class _PdfViewerScreenState extends State<PdfViewerScreen> {
               error.toString(),
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 12.0, color: AppColors.textSecondary),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildPageBar() {
-    final hasPages = _pageCount > 0;
-    return Container(
-      padding: const EdgeInsets.fromLTRB(8.0, 2.0, 8.0, 4.0),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        border: Border(top: BorderSide(color: AppColors.border)),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (hasPages && _pageCount > 1)
-              SliderTheme(
-                data: SliderTheme.of(context).copyWith(
-                  trackHeight: 2.0,
-                  thumbShape:
-                      const RoundSliderThumbShape(enabledThumbRadius: 6.0),
-                  overlayShape:
-                      const RoundSliderOverlayShape(overlayRadius: 14.0),
-                  activeTrackColor: AppColors.primary,
-                  inactiveTrackColor: AppColors.border,
-                  thumbColor: AppColors.primary,
-                ),
-                child: Slider(
-                  min: 1,
-                  max: _pageCount.toDouble(),
-                  value: _currentPage.clamp(1, _pageCount).toDouble(),
-                  onChanged: (value) {
-                    setState(() => _currentPage = value.round());
-                  },
-                  onChangeEnd: (value) {
-                    _controller.goToPage(pageNumber: value.round());
-                  },
-                ),
-              ),
-            Row(
-              children: [
-                IconButton(
-                  tooltip: 'Previous page',
-                  icon: const Icon(Icons.chevron_left_rounded),
-                  color: AppColors.textSecondary,
-                  onPressed: hasPages && _currentPage > 1
-                      ? () => _controller.goToPage(pageNumber: _currentPage - 1)
-                      : null,
-                ),
-                Expanded(
-                  child: Text(
-                    hasPages ? '$_currentPage / $_pageCount' : '— / —',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
-                ),
-                IconButton(
-                  tooltip: 'Next page',
-                  icon: const Icon(Icons.chevron_right_rounded),
-                  color: AppColors.textSecondary,
-                  onPressed: hasPages && _currentPage < _pageCount
-                      ? () => _controller.goToPage(pageNumber: _currentPage + 1)
-                      : null,
-                ),
-              ],
             ),
           ],
         ),

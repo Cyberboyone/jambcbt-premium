@@ -109,6 +109,32 @@ class _ActivationScreenState extends State<ActivationScreen> {
     }
   }
 
+  Future<void> _callSupport() async {
+    final url = Uri.parse('tel:${AppConstants.supportWhatsAppPhone}');
+    try {
+      if (await canLaunchUrl(url)) {
+        await launchUrl(url);
+      } else if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+                'Could not open dialer. Support number: ${AppConstants.supportWhatsAppPhone}'),
+            backgroundColor: AppColors.primary,
+          ),
+        );
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Call support: ${AppConstants.supportWhatsAppPhone}'),
+            backgroundColor: AppColors.primary,
+          ),
+        );
+      }
+    }
+  }
+
   void _requestDeviceReset() {
     final msg =
         'Hello Admin! I recently changed my phone and would like to reset my JAMB CBT Premium activation.\n\nMy New Installation ID is: $_installationId';
@@ -415,23 +441,47 @@ class _ActivationScreenState extends State<ActivationScreen> {
                             height: 1.3),
                       ),
                       const SizedBox(height: 12.0),
-                      SizedBox(
-                        width: double.infinity,
-                        height: 44.0,
-                        child: OutlinedButton.icon(
-                          onPressed: () => _openWhatsApp(),
-                          icon:
-                              const Icon(Icons.phone_android_rounded, size: 18),
-                          label:
-                              const Text('Contact Admin on WhatsApp (₦1,000)'),
-                          style: OutlinedButton.styleFrom(
-                            foregroundColor: AppColors.accent,
-                            side: const BorderSide(
-                                color: AppColors.accent, width: 1.5),
-                            shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(10.0)),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: SizedBox(
+                              height: 44.0,
+                              child: OutlinedButton.icon(
+                                onPressed: () => _openWhatsApp(),
+                                icon: const Icon(Icons.phone_android_rounded,
+                                    size: 18),
+                                label: const Text('WhatsApp'),
+                                style: OutlinedButton.styleFrom(
+                                  foregroundColor: AppColors.accent,
+                                  side: const BorderSide(
+                                      color: AppColors.accent, width: 1.5),
+                                  shape: RoundedRectangleBorder(
+                                      borderRadius:
+                                          BorderRadius.circular(10.0)),
+                                ),
+                              ),
+                            ),
                           ),
-                        ),
+                          const SizedBox(width: 10.0),
+                          Expanded(
+                            child: SizedBox(
+                              height: 44.0,
+                              child: OutlinedButton.icon(
+                                onPressed: _callSupport,
+                                icon: const Icon(Icons.call_rounded, size: 18),
+                                label: const Text('Call Admin'),
+                                style: OutlinedButton.styleFrom(
+                                  foregroundColor: AppColors.primary,
+                                  side: const BorderSide(
+                                      color: AppColors.primary, width: 1.5),
+                                  shape: RoundedRectangleBorder(
+                                      borderRadius:
+                                          BorderRadius.circular(10.0)),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
