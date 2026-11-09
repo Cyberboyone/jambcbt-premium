@@ -27,7 +27,13 @@ class PdfViewerScreen extends StatefulWidget {
 
 class _PdfViewerScreenState extends State<PdfViewerScreen> {
   final PdfViewerController _controller = PdfViewerController();
-  late final PdfTextSearcher _searcher = PdfTextSearcher(_controller);
+
+  /// Created only once the viewer reports ready. [PdfTextSearcher]'s
+  /// constructor immediately subscribes to `controller.document`, which is
+  /// null until pdfrx attaches the document — constructing it earlier
+  /// throws a null-check error and the framework replaces the whole
+  /// screen with a grey error view.
+  PdfTextSearcher? _searcher;
 
   final TextEditingController _searchController = TextEditingController();
 
@@ -38,10 +44,25 @@ class _PdfViewerScreenState extends State<PdfViewerScreen> {
 
   /// pdfrx compares viewer params by identity, so these must be stable across
   /// builds — otherwise every rebuild (e.g. each page change) forces a
-  /// full re-layout.
+  /// full re-layout. The callback delegates to the (possibly not yet
+  /// created) searcher so the list identity never changes.
   late final List<PdfViewerPagePaintCallback> _pagePaintCallbacks = [
-    _searcher.pageTextMatchPaintCallback,
+    _paintSearchMatches,
   ];
+
+  void _paintSearchMatches(Canvas canvas, Rect pageRect, PdfPage page) {
+    _searcher?.pageTextMatchPaintCallback(canvas, pageRect, page);
+  }
+
+  /// Builds the searcher on first use, once the controller is attached.
+  PdfTextSearcher? _ensureSearcher() {
+    if (_searcher == null && _controller.isReady) {
+      final searcher = PdfTextSearcher(_controller);
+      searcher.addListener(_onSearchChanged);
+      _searcher = searcher;
+    }
+    return _searcher;
+  }
 
   StudyMaterial get material => widget.material;
 
@@ -52,16 +73,21 @@ class _PdfViewerScreenState extends State<PdfViewerScreen> {
     super.initState();
     _initialPage = _readLastPage();
     _currentPage = _initialPage;
-    _searcher.addListener(_onSearchChanged);
+    EntitlementService.instance.addListener(_onEntitlementChanged);
   }
 
   @override
   void dispose() {
+    EntitlementService.instance.removeListener(_onEntitlementChanged);
     _saveLastPage(_currentPage);
-    _searcher.removeListener(_onSearchChanged);
-    _searcher.dispose();
+    _searcher?.removeListener(_onSearchChanged);
+    _searcher?.dispose();
     _searchController.dispose();
     super.dispose();
+  }
+
+  void _onEntitlementChanged() {
+    if (mounted) setState(() {});
   }
 
   // --- Resume support -------------------------------------------------------
@@ -95,19 +121,22 @@ class _PdfViewerScreenState extends State<PdfViewerScreen> {
       _searchOpen = !_searchOpen;
       if (!_searchOpen) {
         _searchController.clear();
-        _searcher.resetTextSearch();
+        _searcher?.resetTextSearch();
+      } else {
+        _ensureSearcher();
       }
     });
   }
 
   void _runSearch(String value) {
     final pattern = value.trim();
-    if (pattern.length < 2 || !_controller.isReady) {
-      _searcher.resetTextSearch();
+    final searcher = _ensureSearcher();
+    if (pattern.length < 2 || searcher == null || !_controller.isReady) {
+      searcher?.resetTextSearch();
       setState(() {});
       return;
     }
-    _searcher.startTextSearch(pattern, caseInsensitive: true);
+    searcher.startTextSearch(pattern, caseInsensitive: true);
     setState(() {});
   }
 
@@ -346,6 +375,15 @@ class _PdfViewerScreenState extends State<PdfViewerScreen> {
 
   void _onViewerReady(PdfDocument document, PdfViewerController controller) {
     if (!mounted) return;
+    // The controller is attached now — safe to build the text searcher.
+    final searcher = _ensureSearcher();
+    // Run a query typed before the document finished loading.
+    if (searcher != null && _searchOpen) {
+      final pending = _searchController.text.trim();
+      if (pending.length >= 2) {
+        searcher.startTextSearch(pending, caseInsensitive: true);
+      }
+    }
     final count = document.pages.length;
     setState(() => _pageCount = count);
     // Guard against a stale saved page from a replaced/updated PDF.
@@ -414,9 +452,11 @@ class _PdfViewerScreenState extends State<PdfViewerScreen> {
   }
 
   Widget _buildSearchBar() {
-    final matches = _searcher.matches.length;
-    final current = (_searcher.currentIndex ?? -1) + 1;
-    final statusText = _searcher.isSearching
+    final searcher = _ensureSearcher();
+    final matches = searcher?.matches.length ?? 0;
+    final current = (searcher?.currentIndex ?? -1) + 1;
+    final isSearching = searcher?.isSearching ?? false;
+    final statusText = isSearching
         ? 'Searching…'
         : (matches == 0 ? 'No matches' : '$current of $matches');
 
@@ -454,7 +494,7 @@ class _PdfViewerScreenState extends State<PdfViewerScreen> {
               style: TextStyle(
                 fontSize: 11.0,
                 fontWeight: FontWeight.w600,
-                color: matches == 0 && !_searcher.isSearching
+                color: matches == 0 && !isSearching
                     ? AppColors.textMuted
                     : AppColors.textSecondary,
               ),
@@ -463,13 +503,13 @@ class _PdfViewerScreenState extends State<PdfViewerScreen> {
               visualDensity: VisualDensity.compact,
               icon: const Icon(Icons.keyboard_arrow_up_rounded, size: 22.0),
               color: AppColors.textSecondary,
-              onPressed: matches > 0 ? () => _searcher.goToPrevMatch() : null,
+              onPressed: matches > 0 ? () => searcher?.goToPrevMatch() : null,
             ),
             IconButton(
               visualDensity: VisualDensity.compact,
               icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 22.0),
               color: AppColors.textSecondary,
-              onPressed: matches > 0 ? () => _searcher.goToNextMatch() : null,
+              onPressed: matches > 0 ? () => searcher?.goToNextMatch() : null,
             ),
             IconButton(
               visualDensity: VisualDensity.compact,

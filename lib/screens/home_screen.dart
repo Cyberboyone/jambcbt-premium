@@ -31,6 +31,25 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _currentTab = 0;
 
+  @override
+  void initState() {
+    super.initState();
+    // Rebuild the tab (premium chip, locked feature cards) the moment an
+    // activation succeeds — otherwise Home keeps routing locked features
+    // to the upgrade page until the app restarts.
+    EntitlementService.instance.addListener(_onEntitlementChanged);
+  }
+
+  void _onEntitlementChanged() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    EntitlementService.instance.removeListener(_onEntitlementChanged);
+    super.dispose();
+  }
+
   void _onTabChanged(int index) {
     setState(() {
       _currentTab = index;

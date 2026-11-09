@@ -38,10 +38,18 @@ class _StudyMaterialsScreenState extends State<StudyMaterialsScreen>
         _searchQuery = _searchController.text.trim();
       });
     });
+    // Refresh locked cards/premium badges right after an activation so the
+    // library doesn't keep routing to the upgrade page.
+    EntitlementService.instance.addListener(_onEntitlementChanged);
+  }
+
+  void _onEntitlementChanged() {
+    if (mounted) setState(() {});
   }
 
   @override
   void dispose() {
+    EntitlementService.instance.removeListener(_onEntitlementChanged);
     _tabController.dispose();
     _searchController.dispose();
     super.dispose();

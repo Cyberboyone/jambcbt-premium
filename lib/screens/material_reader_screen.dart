@@ -83,6 +83,8 @@ class _MaterialReaderScreenState extends State<MaterialReaderScreen> {
     _initialPage = _readSavedPage();
     _currentPage = _initialPage;
     _loadPreferences();
+    // Swap the paywall for the content as soon as an activation succeeds.
+    EntitlementService.instance.addListener(_onEntitlementChanged);
     final contentPath = material.contentPath;
     if (contentPath == null) {
       _future = Future.error(
@@ -98,11 +100,16 @@ class _MaterialReaderScreenState extends State<MaterialReaderScreen> {
 
   @override
   void dispose() {
+    EntitlementService.instance.removeListener(_onEntitlementChanged);
     _savePage(_currentPage);
     _searchDebounce?.cancel();
     _scrollController.dispose();
     _searchController.dispose();
     super.dispose();
+  }
+
+  void _onEntitlementChanged() {
+    if (mounted) setState(() {});
   }
 
   // --- Persistence ----------------------------------------------------------
