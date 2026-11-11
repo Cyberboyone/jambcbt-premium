@@ -71,6 +71,8 @@ class MaterialLockedGate extends StatelessWidget {
                     _buildFeatureItem(
                         'All 37 course-style study-note volumes (14 subjects)'),
                     _buildFeatureItem(
+                        '13 JAMB past-question papers (10 subjects)'),
+                    _buildFeatureItem(
                         'Post-UTME screening packages (UNILAG, UI, UNILORIN, etc.)'),
                     _buildFeatureItem(
                         'Career Paths: 10 faculty guides, 70+ courses & 240+ careers'),

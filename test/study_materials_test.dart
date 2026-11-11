@@ -37,13 +37,19 @@ void main() {
       expect(volumes.any((v) => !v.isPremiumOnly), isTrue);
     });
 
-    test('Volumes are arranged by subject (A-Z), then volume number', () {
+    test('Free preview leads the list, then volumes are A-Z by subject', () {
       final volumes = service.getByCategory(MaterialCategory.volume);
 
-      final subjectOrder = volumes.map((v) => v.subject).toList();
-      final sorted = [...subjectOrder]
+      // The one material that needs no upgrade is shown first, so a
+      // non-premium user lands on something they can actually open.
+      expect(volumes.first.id, 'use_of_english_vol_1');
+      expect(volumes.first.isPremiumOnly, isFalse);
+
+      // Everything after it stays grouped alphabetically by subject.
+      final rest = volumes.skip(1).map((v) => v.subject).toList();
+      final sorted = [...rest]
         ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
-      expect(subjectOrder, sorted,
+      expect(rest, sorted,
           reason: 'volumes must be grouped alphabetically by subject');
 
       // Within a subject, volume numbers must ascend (Vol 1 before Vol 2...).
@@ -60,8 +66,18 @@ void main() {
       expect(free.map((v) => v.id), ['use_of_english_vol_1']);
     });
 
-    test('Past-question books await their replacement drop', () {
-      expect(service.getByCategory(MaterialCategory.pastQuestion), isEmpty);
+    test('Past-question tab holds the 13-paper drop, A-Z by subject', () {
+      final papers = service.getByCategory(MaterialCategory.pastQuestion);
+      expect(papers.length, 13);
+
+      final subjects = papers.map((p) => p.subject).toList();
+      final sorted = [...subjects]
+        ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+      expect(subjects, sorted,
+          reason: 'past-question papers must be grouped alphabetically');
+
+      // Same gating as volumes: everything here needs the upgrade.
+      expect(papers.every((p) => p.isPremiumOnly), isTrue);
     });
 
     test('Catalog contains top Nigerian university Post-UTME papers', () {

@@ -70,5 +70,6 @@ flutter:
     - assets/questions/
     - assets/sounds/
     - assets/materials/volumes/
+    - assets/materials/past_questions/
     - assets/materials/post_utme/
     - assets/career_paths/

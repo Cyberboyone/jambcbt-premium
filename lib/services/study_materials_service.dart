@@ -8,8 +8,8 @@ class StudyMaterialsService {
 
   /// The bundled material catalog.
   ///
-  /// 37 course-style study-note volumes (14 subjects) plus the Post-UTME
-  /// papers. Past-question books are pending a new drop. To add a material:
+  /// 37 course-style study-note volumes (14 subjects), 13 past-question
+  /// papers (10 subjects) and the Post-UTME papers. To add a material:
   /// drop the PDF into `assets/materials/<folder>/`, declare the folder in
   /// `pubspec.yaml`, and add an entry here.
   List<StudyMaterial> getAllMaterials() {
@@ -453,6 +453,162 @@ class StudyMaterialsService {
         tag: 'English',
       ),
       // ══════════════════════════════════════════════════════════════
+      // JAMB PAST-QUESTION PAPERS (13 papers, 10 subjects)
+      // ══════════════════════════════════════════════════════════════
+      // ── Biology ──
+      const StudyMaterial(
+        id: 'pq_biology_1983',
+        title: 'Biology Past Questions 1983–2004',
+        subtitle: 'Two decades of UTME Biology questions with answers',
+        subject: 'Biology',
+        assetPath:
+            'assets/materials/past_questions/JAMB_Biology_Past_Questions_1983-2004.pdf',
+        category: MaterialCategory.pastQuestion,
+        fileSize: '1.7 MB',
+        tag: 'Biology',
+      ),
+      const StudyMaterial(
+        id: 'pq_biology_2010',
+        title: 'Biology Past Questions 2010–2018',
+        subtitle: 'Recent UTME Biology questions with answers',
+        subject: 'Biology',
+        assetPath:
+            'assets/materials/past_questions/JAMB_Biology_Past_Questions_2010-2018.pdf',
+        category: MaterialCategory.pastQuestion,
+        fileSize: '1.1 MB',
+        tag: 'Biology',
+      ),
+      // ── Chemistry ──
+      const StudyMaterial(
+        id: 'pq_chemistry_1983',
+        title: 'Chemistry Past Questions 1983–2004',
+        subtitle: 'Two decades of UTME Chemistry questions with answers',
+        subject: 'Chemistry',
+        assetPath:
+            'assets/materials/past_questions/JAMB_Chemistry_Past_Questions_1983-2004.pdf',
+        category: MaterialCategory.pastQuestion,
+        fileSize: '1.7 MB',
+        tag: 'Chemistry',
+      ),
+      // ── Commerce ──
+      const StudyMaterial(
+        id: 'pq_commerce_1994',
+        title: 'Commerce Past Questions 1994–2004',
+        subtitle: 'UTME Commerce questions with answers',
+        subject: 'Commerce',
+        assetPath:
+            'assets/materials/past_questions/JAMB_Commerce_Past_Questions_1994-2004.pdf',
+        category: MaterialCategory.pastQuestion,
+        fileSize: '0.9 MB',
+        tag: 'Commerce',
+      ),
+      // ── Economics ──
+      const StudyMaterial(
+        id: 'pq_economics_2010',
+        title: 'Economics Past Questions 2010–2018',
+        subtitle: 'Recent UTME Economics questions with answers',
+        subject: 'Economics',
+        assetPath:
+            'assets/materials/past_questions/JAMB_Economics_Past_Questions_2010-2018.pdf',
+        category: MaterialCategory.pastQuestion,
+        fileSize: '1.1 MB',
+        tag: 'Economics',
+      ),
+      // ── Financial Accounting ──
+      const StudyMaterial(
+        id: 'pq_finacc_1994',
+        title: 'Financial Accounting Past Questions 1994–2004',
+        subtitle: 'UTME Financial Accounting questions with answers',
+        subject: 'Financial Accounting',
+        assetPath:
+            'assets/materials/past_questions/JAMB_Financial_Accounting_Past_Questions_1994-2004.pdf',
+        category: MaterialCategory.pastQuestion,
+        fileSize: '1.0 MB',
+        tag: 'Accounting',
+      ),
+      // ── Government ──
+      const StudyMaterial(
+        id: 'pq_gov_1983',
+        title: 'Government Past Questions 1983–2004',
+        subtitle: 'Two decades of UTME Government questions with answers',
+        subject: 'Government',
+        assetPath:
+            'assets/materials/past_questions/JAMB_Government_Past_Questions_1983-2004.pdf',
+        category: MaterialCategory.pastQuestion,
+        fileSize: '1.1 MB',
+        tag: 'Government',
+      ),
+      const StudyMaterial(
+        id: 'pq_gov_answers',
+        title: 'Government Past Questions and Answers',
+        subtitle: 'Full UTME Government practice set with solutions',
+        subject: 'Government',
+        assetPath:
+            'assets/materials/past_questions/JAMB_Government_Past_Questions_and_Answers.pdf',
+        category: MaterialCategory.pastQuestion,
+        fileSize: '2.3 MB',
+        tag: 'Government',
+      ),
+      // ── Literature in English ──
+      const StudyMaterial(
+        id: 'pq_literature_2010',
+        title: 'Literature in English Past Questions 2010–2018',
+        subtitle: 'Recent UTME Literature questions with answers',
+        subject: 'Literature in English',
+        assetPath:
+            'assets/materials/past_questions/JAMB_Literature_in_English_Past_Questions_2010-2018.pdf',
+        category: MaterialCategory.pastQuestion,
+        fileSize: '0.9 MB',
+        tag: 'Literature',
+      ),
+      // ── Mathematics ──
+      const StudyMaterial(
+        id: 'pq_maths_1983',
+        title: 'Mathematics Past Questions 1983–2004',
+        subtitle: 'Two decades of UTME Mathematics questions with answers',
+        subject: 'Mathematics',
+        assetPath:
+            'assets/materials/past_questions/JAMB_Mathematics_Past_Questions_1983-2004.pdf',
+        category: MaterialCategory.pastQuestion,
+        fileSize: '1.7 MB',
+        tag: 'Mathematics',
+      ),
+      // ── Physics ──
+      const StudyMaterial(
+        id: 'pq_physics_1983',
+        title: 'Physics Past Questions 1983–2004',
+        subtitle: 'Two decades of UTME Physics questions with answers',
+        subject: 'Physics',
+        assetPath:
+            'assets/materials/past_questions/JAMB_Physics_Past_Questions_1983-2004.pdf',
+        category: MaterialCategory.pastQuestion,
+        fileSize: '2.0 MB',
+        tag: 'Physics',
+      ),
+      // ── Use of English ──
+      const StudyMaterial(
+        id: 'pq_english_1983',
+        title: 'Use of English Past Questions 1983–2004',
+        subtitle: 'Two decades of UTME English questions with answers',
+        subject: 'Use of English',
+        assetPath:
+            'assets/materials/past_questions/JAMB_Use_of_English_Past_Questions_1983-2004.pdf',
+        category: MaterialCategory.pastQuestion,
+        fileSize: '1.4 MB',
+        tag: 'English',
+      ),
+      const StudyMaterial(
+        id: 'pq_english_complete',
+        title: 'Use of English Past Questions — Complete',
+        subtitle: 'Full UTME English practice collection with answers',
+        subject: 'Use of English',
+        assetPath:
+            'assets/materials/past_questions/JAMB_Use_of_English_Past_Questions_Complete.pdf',
+        category: MaterialCategory.pastQuestion,
+        fileSize: '3.6 MB',
+        tag: 'English',
+      ),
+      // ══════════════════════════════════════════════════════════════
       // POST-UTME SCREENING PAST QUESTIONS (Top Nigerian Universities)
       // ══════════════════════════════════════════════════════════════
       const StudyMaterial(
@@ -628,18 +784,33 @@ class StudyMaterialsService {
   }
 
   List<StudyMaterial> getByCategory(MaterialCategory category) {
-    return getAllMaterials().where((m) => m.category == category).toList();
+    return _freeFirst(
+      getAllMaterials().where((m) => m.category == category).toList(),
+    );
+  }
+
+  /// The material that needs no upgrade always leads the list, so a
+  /// non-premium user sees the openable volume first instead of hunting
+  /// past locked cards to the bottom of the grid.
+  List<StudyMaterial> _freeFirst(List<StudyMaterial> items) {
+    final free = <StudyMaterial>[];
+    final locked = <StudyMaterial>[];
+    for (final item in items) {
+      (item.isPremiumOnly ? locked : free).add(item);
+    }
+    return [...free, ...locked];
   }
 
   List<StudyMaterial> search(String query) {
     if (query.trim().isEmpty) return getAllMaterials();
     final q = query.toLowerCase().trim();
-    return getAllMaterials().where((m) {
+    final matches = getAllMaterials().where((m) {
       return m.title.toLowerCase().contains(q) ||
           m.subtitle.toLowerCase().contains(q) ||
           m.subject.toLowerCase().contains(q) ||
           (m.institution?.toLowerCase().contains(q) ?? false) ||
           m.tag.toLowerCase().contains(q);
     }).toList();
+    return _freeFirst(matches);
   }
 }

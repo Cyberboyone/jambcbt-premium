@@ -122,6 +122,14 @@ class _StudyMaterialsScreenState extends State<StudyMaterialsScreen>
               // Tabs
               TabBar(
                 controller: _tabController,
+                // Tapping a tab while a search is active must show that
+                // tab's list — otherwise the highlight moves but the body
+                // keeps rendering search results.
+                onTap: (_) {
+                  if (_searchController.text.isNotEmpty) {
+                    _searchController.clear();
+                  }
+                },
                 indicatorColor: AppColors.primary,
                 indicatorWeight: 3.0,
                 labelColor: AppColors.primary,
@@ -188,7 +196,7 @@ class _StudyMaterialsScreenState extends State<StudyMaterialsScreen>
                       fontSize: 13.0),
                 ),
                 Text(
-                  'Course-style study-note volumes & Post-UTME papers',
+                  'Study-note volumes, past-question papers & Post-UTME papers',
                   style:
                       TextStyle(fontSize: 11.0, color: AppColors.textSecondary),
                 ),

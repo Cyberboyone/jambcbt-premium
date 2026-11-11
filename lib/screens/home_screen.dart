@@ -801,7 +801,7 @@ class _PracticeTab extends StatelessWidget {
               context,
               title: 'Study Library & Volumes',
               subtitle:
-                  'Read all 18 JAMB syllabus volumes & Post-UTME papers offline.',
+                  'Read 37 syllabus volumes, past questions & Post-UTME papers offline.',
               icon: Icons.auto_stories_rounded,
               color: AppColors.accent,
               onTap: () => Navigator.pushNamed(context, AppRoutes.materials),
