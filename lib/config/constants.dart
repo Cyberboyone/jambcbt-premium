@@ -1,4 +1,4 @@
-﻿// â”€â”€ Design Tokens â”€â”€
+// â”€â”€ Design Tokens â”€â”€
 class AppSpacing {
   static const double xs = 4.0;
   static const double sm = 8.0;
@@ -190,6 +190,8 @@ class AppConstants {
   static const String poweredBy = 'Powered by JAMB CBT';
   static const String contactEmail = 'support@jambcbt.app';
   static const String webUrl = 'https://siyayya.com';
+  static const String privacyPolicyUrl = 'https://cyberboyone.github.io/jambcbt-premium/privacy-policy';
+  static const String termsOfServiceUrl = 'https://cyberboyone.github.io/jambcbt-premium/terms-of-service';
 
   // --- AdMob ---
   static const String admobAppId = 'ca-app-pub-9529770421530115~3174038105';

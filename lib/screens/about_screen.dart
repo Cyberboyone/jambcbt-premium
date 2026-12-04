@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../config/theme.dart';
 import '../widgets/ad_banner.dart';
 import '../config/constants.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../widgets/powered_by_footer.dart';
 
 class AboutScreen extends StatelessWidget {
@@ -100,12 +101,38 @@ class AboutScreen extends StatelessWidget {
               AppConstants.contactEmail,
               style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.accent, fontSize: 14.0),
             ),
+            const SizedBox(height: 24.0),
+            const Text('Legal', style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary, fontSize: 15.0)),
+            const SizedBox(height: 8.0),
+            _buildLinkRow(context, Icons.privacy_tip_outlined, 'Privacy Policy', AppConstants.privacyPolicyUrl),
+            _buildLinkRow(context, Icons.description_outlined, 'Terms of Service', AppConstants.termsOfServiceUrl),
             
             const PoweredByFooter(),
           ],
         ),
       ),
       bottomNavigationBar: const AdBanner(),
+    );
+  }
+
+  Widget _buildLinkRow(BuildContext context, IconData icon, String title, String url) {
+    return InkWell(
+      onTap: () async {
+        final uri = Uri.parse(url);
+        await launchUrl(uri, mode: LaunchMode.externalApplication);
+      },
+      borderRadius: BorderRadius.circular(10.0),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8.0),
+        child: Row(
+          children: [
+            Icon(icon, color: AppColors.primary, size: 20.0),
+            const SizedBox(width: 10.0),
+            Expanded(child: Text(title, style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w600, fontSize: 13.5))),
+            Icon(Icons.open_in_new_rounded, color: AppColors.textMuted, size: 16.0),
+          ],
+        ),
+      ),
     );
   }
 
