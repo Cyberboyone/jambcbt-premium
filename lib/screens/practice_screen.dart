@@ -484,7 +484,6 @@ class PracticeScreen extends StatelessWidget {
           ),
         ],
       ),
-      bottomNavigationBar: const AdBanner(),
     );
   }
 }

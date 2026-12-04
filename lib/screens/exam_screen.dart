@@ -409,7 +409,6 @@ class _ExamScreenState extends State<ExamScreen> {
           ),
         ],
       ),
-      bottomNavigationBar: const AdBanner(),
     );
   }
 }

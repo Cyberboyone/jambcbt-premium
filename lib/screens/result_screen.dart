@@ -244,7 +244,8 @@ class _ResultScreenState extends State<ResultScreen> with SingleTickerProviderSt
     final minutes = (totalSeconds / 60).floor();
     final seconds = totalSeconds % 60;
     return '${minutes}m ${seconds}s';
-  }`r`n`r`n
+  }
+
   @override
   Widget build(BuildContext context) {
     AppThemeScope.of(context);

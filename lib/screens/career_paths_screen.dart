@@ -342,7 +342,6 @@ class _CourseTile extends StatelessWidget {
         ),
         trailing: Icon(Icons.chevron_right_rounded, color: AppColors.textMuted),
       ),
-      bottomNavigationBar: const AdBanner(),
     );
   }
 }
@@ -767,7 +766,6 @@ class _SectionCard extends StatelessWidget {
           ),
         ],
       ),
-      bottomNavigationBar: const AdBanner(),
     );
   }
 }
