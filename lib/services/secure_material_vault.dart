@@ -66,7 +66,7 @@ class SecureMaterialVault {
     var counter = 0;
     while (keystream.length < cipher.length) {
       keystream.addAll(
-        Hmac(sha256, key).convert([...nonce, _u32(counter)]).bytes,
+        Hmac(sha256, key).convert([...nonce, ..._u32(counter)]).bytes,
       );
       counter++;
     }
