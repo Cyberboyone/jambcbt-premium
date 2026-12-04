@@ -1,9 +1,11 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../config/theme.dart';
 import '../providers/quiz_provider.dart';
+import '../providers/settings_provider.dart';
 import '../services/ad_service.dart';
+import '../widgets/ad_banner.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'result_screen.dart';
 
@@ -165,7 +167,7 @@ class _ExamScreenState extends State<ExamScreen> {
     final currentQ = quizProvider.currentQuestion;
 
     if (activeCourse == null || quizProvider.isLoading) {
-      return Scaffold(backgroundColor: AppColors.background, body: Center(child: CircularProgressIndicator(color: AppColors.primary)));
+      return Scaffold(backgroundColor: AppColors.background, body: Center(child: CircularProgressIndicator(color: AppColors.primary)), bottomNavigationBar: const AdBanner());
     }
 
     if (questions.isEmpty || currentQ == null) {
@@ -173,7 +175,8 @@ class _ExamScreenState extends State<ExamScreen> {
         backgroundColor: AppColors.background,
         appBar: AppBar(title: Text(activeCourse.code)),
         body: const Center(child: Text('No questions loaded')),
-      );
+        bottomNavigationBar: const AdBanner(),
+    );
     }
 
     final hasAnsweredCurrent = quizProvider.examAnswers.containsKey(quizProvider.currentIndex);
@@ -406,6 +409,7 @@ class _ExamScreenState extends State<ExamScreen> {
           ),
         ],
       ),
+      bottomNavigationBar: const AdBanner(),
     );
   }
 }

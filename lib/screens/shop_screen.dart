@@ -138,6 +138,7 @@ class ShopScreen extends StatelessWidget {
           ],
         ),
       ),
+      bottomNavigationBar: const AdBanner(),
     );
   }
 
@@ -228,10 +229,6 @@ class ShopScreen extends StatelessWidget {
           Text(amount, style: const TextStyle(color: AppColors.accent, fontSize: 12.5, fontWeight: FontWeight.bold)),
         ],
       ),
-    
-      bottomNavigationBar: const AdBanner(),
+    );
   }
 }
-
-
-

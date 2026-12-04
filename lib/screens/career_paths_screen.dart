@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import '../config/theme.dart';
 import '../models/career_guide.dart';
 import '../services/career_guides_service.dart';
@@ -52,7 +52,6 @@ class _CareerPathsScreenState extends State<CareerPathsScreen> {
         elevation: 0,
         centerTitle: true,
       ),
-      bottomNavigationBar: const AdBanner(),
       body: SafeArea(
         child: faculties == null
             ? const Center(
@@ -343,6 +342,7 @@ class _CourseTile extends StatelessWidget {
         ),
         trailing: Icon(Icons.chevron_right_rounded, color: AppColors.textMuted),
       ),
+      bottomNavigationBar: const AdBanner(),
     );
   }
 }
@@ -448,6 +448,7 @@ class FacultyScreen extends StatelessWidget {
           ],
         ),
       ),
+      bottomNavigationBar: const AdBanner(),
     );
   }
 }
@@ -766,6 +767,7 @@ class _SectionCard extends StatelessWidget {
           ),
         ],
       ),
+      bottomNavigationBar: const AdBanner(),
     );
   }
 }

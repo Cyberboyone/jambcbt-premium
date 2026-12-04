@@ -332,6 +332,7 @@ class _PracticeResultScreenState extends State<PracticeResultScreen> with Single
           ],
         ),
       ),
+      bottomNavigationBar: const AdBanner(),
     );
   }
 
@@ -345,12 +346,6 @@ class _PracticeResultScreenState extends State<PracticeResultScreen> with Single
           Text(value, style: const TextStyle(color: AppColors.primary, fontSize: 13.5, fontWeight: FontWeight.w800)),
         ],
       ),
-    
-      bottomNavigationBar: const AdBanner(),
+    );
   }
 }
-
-
-
-
-

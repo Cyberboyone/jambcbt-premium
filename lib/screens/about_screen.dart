@@ -105,6 +105,7 @@ class AboutScreen extends StatelessWidget {
           ],
         ),
       ),
+      bottomNavigationBar: const AdBanner(),
     );
   }
 
@@ -128,10 +129,6 @@ class AboutScreen extends StatelessWidget {
           ),
         ],
       ),
-    
-      bottomNavigationBar: const AdBanner(),
+    );
   }
 }
-
-
-

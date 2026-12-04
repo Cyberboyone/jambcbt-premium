@@ -171,6 +171,7 @@ class LeaderboardScreen extends StatelessWidget {
           centerTitle: true,
         ),
         body: body,
+        bottomNavigationBar: const AdBanner(),
       );
     }
 
@@ -178,6 +179,7 @@ class LeaderboardScreen extends StatelessWidget {
       backgroundColor: AppColors.background,
       appBar: AppBar(title: const Text('Leaderboard', style: TextStyle(fontWeight: FontWeight.w800)), backgroundColor: Colors.transparent, elevation: 0),
       body: body,
+      bottomNavigationBar: const AdBanner(),
     );
   }
 
@@ -204,10 +206,6 @@ class LeaderboardScreen extends StatelessWidget {
           Text(label, style: TextStyle(color: AppColors.textMuted, fontSize: 12.0, fontWeight: FontWeight.bold)),
         ],
       ),
-    
-      bottomNavigationBar: const AdBanner(),
+    );
   }
 }
-
-
-

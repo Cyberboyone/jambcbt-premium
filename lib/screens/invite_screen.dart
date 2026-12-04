@@ -257,11 +257,7 @@ class _InviteScreenState extends State<InviteScreen> {
           ],
         ),
       ),
-    
       bottomNavigationBar: const AdBanner(),
+    );
   }
 }
-
-
-
-

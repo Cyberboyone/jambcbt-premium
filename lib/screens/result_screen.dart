@@ -498,6 +498,7 @@ class _ResultScreenState extends State<ResultScreen> with SingleTickerProviderSt
           ],
         ),
       ),
+      bottomNavigationBar: const AdBanner(),
     );
   }
 
@@ -511,12 +512,6 @@ class _ResultScreenState extends State<ResultScreen> with SingleTickerProviderSt
           Text(value, style: const TextStyle(color: AppColors.primary, fontSize: 13.5, fontWeight: FontWeight.w800)),
         ],
       ),
-    
-      bottomNavigationBar: const AdBanner(),
+    );
   }
 }
-
-
-
-
-

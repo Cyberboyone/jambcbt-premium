@@ -537,11 +537,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ],
         ),
       ),
-    
       bottomNavigationBar: const AdBanner(),
+    );
   }
 }
-
-
-
-

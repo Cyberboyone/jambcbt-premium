@@ -111,10 +111,7 @@ class BadgesScreen extends StatelessWidget {
           ],
         ),
       ),
-    
       bottomNavigationBar: const AdBanner(),
+    );
   }
 }
-
-
-

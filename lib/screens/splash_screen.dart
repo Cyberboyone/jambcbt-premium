@@ -149,11 +149,7 @@ class _SplashScreenState extends State<SplashScreen> {
           ],
         ),
       ),
-    
       bottomNavigationBar: const AdBanner(),
+    );
   }
 }
-
-
-
-

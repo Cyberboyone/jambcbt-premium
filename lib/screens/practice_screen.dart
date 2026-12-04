@@ -1,12 +1,14 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../config/theme.dart';
 import '../config/constants.dart';
 import '../providers/quiz_provider.dart';
 import '../providers/profile_provider.dart';
 import '../providers/course_provider.dart';
+import '../providers/settings_provider.dart';
 
 import '../services/ad_service.dart';
+import '../widgets/ad_banner.dart';
 import 'practice_result_screen.dart';
 
 class PracticeScreen extends StatelessWidget {
@@ -26,7 +28,8 @@ class PracticeScreen extends StatelessWidget {
       return Scaffold(
         backgroundColor: AppColors.background,
         body: Center(child: CircularProgressIndicator(color: AppColors.primary)),
-      );
+        bottomNavigationBar: const AdBanner(),
+    );
     }
 
     if (questions.isEmpty || currentQ == null) {
@@ -53,7 +56,8 @@ class PracticeScreen extends StatelessWidget {
             ),
           ),
         ),
-      );
+        bottomNavigationBar: const AdBanner(),
+    );
     }
 
     final isLast = quizProvider.currentIndex == questions.length - 1;
@@ -480,6 +484,7 @@ class PracticeScreen extends StatelessWidget {
           ),
         ],
       ),
+      bottomNavigationBar: const AdBanner(),
     );
   }
 }
