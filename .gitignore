@@ -73,3 +73,7 @@ backend/supabase/.temp/
 
 # Plain source PDFs (authoring only) - app ships encrypted assets in assets/secure/
 assets/materials/**/*.pdf
+android/key.properties
+android/app/*.keystore
+keystore_b64_only.txt
+
