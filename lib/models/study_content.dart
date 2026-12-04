@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/services.dart' show rootBundle;
+import '../services/secure_material_vault.dart';
 
 /// The block types a converted study volume can contain.
 ///
@@ -133,7 +133,7 @@ class StudyContent {
 
   /// Loads and decodes a bundled content asset.
   static Future<StudyContent> loadFromAsset(String assetPath) async {
-    final raw = await rootBundle.loadString(assetPath);
+    final raw = await SecureMaterialVault.instance.openText(assetPath);
     final decoded = jsonDecode(raw);
     if (decoded is! Map<String, dynamic>) {
       throw FormatException('Unexpected content format in $assetPath');

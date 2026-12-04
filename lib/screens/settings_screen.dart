@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../config/theme.dart';
+import '../widgets/ad_banner.dart';
 import '../providers/profile_provider.dart';
 import '../providers/settings_provider.dart';
 import '../services/backup_service.dart';
-import '../services/entitlement_service.dart';
 import '../widgets/powered_by_footer.dart';
 import '../config/routes.dart';
 
@@ -287,87 +287,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ),
             const SizedBox(height: 24.0),
-
-            // Direct Edition Premium Activation Status Card
-            Consumer<EntitlementService>(
-              builder: (context, entitlementService, _) {
-                final isPremium = entitlementService.isPremium;
-                return Container(
-                  decoration: BoxDecoration(
-                    color: isPremium
-                        ? AppColors.correctLight
-                        : AppColors.accent.withOpacity(0.12),
-                    borderRadius: BorderRadius.circular(16.0),
-                    border: Border.all(
-                      color: isPremium
-                          ? AppColors.correct.withOpacity(0.4)
-                          : AppColors.accent.withOpacity(0.35),
-                    ),
-                  ),
-                  padding: const EdgeInsets.all(16.0),
-                  child: Row(
-                    children: [
-                      Icon(
-                        isPremium
-                            ? Icons.verified_rounded
-                            : Icons.workspace_premium_rounded,
-                        color: isPremium ? AppColors.correct : AppColors.accent,
-                        size: 26.0,
-                      ),
-                      const SizedBox(width: 14.0),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              isPremium
-                                  ? 'JAMB CBT Premium Active'
-                                  : 'JAMB CBT Premium (₦1,000)',
-                              style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  color: AppColors.textPrimary,
-                                  fontSize: 13.5),
-                            ),
-                            const SizedBox(height: 2.0),
-                            Text(
-                              isPremium
-                                  ? 'Lifetime offline license verified on this device.'
-                                  : 'Unlock 40+ PDFs, syllabus volumes & ad-free access.',
-                              style: TextStyle(
-                                  fontSize: 11.5,
-                                  color: AppColors.textSecondary),
-                            ),
-                          ],
-                        ),
-                      ),
-                      ElevatedButton(
-                        onPressed: () {
-                          Navigator.pushNamed(context, AppRoutes.activation);
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor:
-                              isPremium ? AppColors.correct : AppColors.accent,
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 14.0, vertical: 8.0),
-                          minimumSize: Size.zero,
-                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8.0)),
-                        ),
-                        child: Text(
-                          isPremium ? 'Status' : 'Activate',
-                          style: const TextStyle(
-                              fontWeight: FontWeight.bold, fontSize: 12.0),
-                        ),
-                      )
-                    ],
-                  ),
-                );
-              },
-            ),
-            const SizedBox(height: 24.0),
-
             Text(
               'Progress Backup & Recovery',
               style: TextStyle(
@@ -618,6 +537,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ],
         ),
       ),
-    );
+    
+      bottomNavigationBar: const AdBanner(),
   }
 }
+
+
+
+

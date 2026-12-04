@@ -2,10 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import '../config/theme.dart';
 import '../config/constants.dart';
-import '../config/routes.dart';
 import '../models/study_material.dart';
 import '../services/study_materials_service.dart';
-import '../services/entitlement_service.dart';
+import '../widgets/ad_banner.dart';
 import 'pdf_viewer_screen.dart';
 import 'material_reader_screen.dart';
 
@@ -38,18 +37,10 @@ class _StudyMaterialsScreenState extends State<StudyMaterialsScreen>
         _searchQuery = _searchController.text.trim();
       });
     });
-    // Refresh locked cards/premium badges right after an activation so the
-    // library doesn't keep routing to the upgrade page.
-    EntitlementService.instance.addListener(_onEntitlementChanged);
-  }
-
-  void _onEntitlementChanged() {
-    if (mounted) setState(() {});
   }
 
   @override
   void dispose() {
-    EntitlementService.instance.removeListener(_onEntitlementChanged);
     _tabController.dispose();
     _searchController.dispose();
     super.dispose();
@@ -58,7 +49,6 @@ class _StudyMaterialsScreenState extends State<StudyMaterialsScreen>
   @override
   Widget build(BuildContext context) {
     AppThemeScope.of(context);
-    final isPremium = EntitlementService.instance.isPremium;
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -71,18 +61,6 @@ class _StudyMaterialsScreenState extends State<StudyMaterialsScreen>
         backgroundColor: Colors.transparent,
         elevation: 0,
         centerTitle: true,
-        actions: [
-          IconButton(
-            icon: Icon(
-              isPremium
-                  ? Icons.verified_rounded
-                  : Icons.workspace_premium_rounded,
-              color: isPremium ? AppColors.correct : AppColors.accent,
-            ),
-            tooltip: isPremium ? 'Premium Active' : 'Activate Premium',
-            onPressed: () => Navigator.pushNamed(context, AppRoutes.activation),
-          ),
-        ],
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(104.0),
           child: Column(
@@ -148,10 +126,10 @@ class _StudyMaterialsScreenState extends State<StudyMaterialsScreen>
           ),
         ),
       ),
+      bottomNavigationBar: const AdBanner(),
       body: SafeArea(
         child: Column(
           children: [
-            if (!isPremium) _buildUpgradeNotice(context),
             Expanded(
               child: _searchQuery.isNotEmpty
                   ? _buildSearchResults()
@@ -166,59 +144,6 @@ class _StudyMaterialsScreenState extends State<StudyMaterialsScreen>
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildUpgradeNotice(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.fromLTRB(16.0, 10.0, 16.0, 4.0),
-      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
-      decoration: BoxDecoration(
-        color: AppColors.accent.withOpacity(0.12),
-        borderRadius: BorderRadius.circular(14.0),
-        border: Border.all(color: AppColors.accent.withOpacity(0.35)),
-      ),
-      child: Row(
-        children: [
-          const Icon(Icons.lock_clock_rounded,
-              color: AppColors.accent, size: 24.0),
-          const SizedBox(width: 12.0),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Unlock All PDFs (₦1,000)',
-                  style: TextStyle(
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.textPrimary,
-                      fontSize: 13.0),
-                ),
-                Text(
-                  'Study-note volumes, past-question papers & Post-UTME papers',
-                  style:
-                      TextStyle(fontSize: 11.0, color: AppColors.textSecondary),
-                ),
-              ],
-            ),
-          ),
-          ElevatedButton(
-            onPressed: () => Navigator.pushNamed(context, AppRoutes.activation),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.accent,
-              foregroundColor: Colors.white,
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
-              minimumSize: Size.zero,
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8.0)),
-            ),
-            child: const Text('Unlock',
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12.0)),
-          ),
-        ],
       ),
     );
   }
@@ -330,18 +255,11 @@ class _StudyMaterialsScreenState extends State<StudyMaterialsScreen>
   }
 
   Widget _buildMaterialCard(BuildContext context, StudyMaterial material) {
-    final isPremium = EntitlementService.instance.isPremium;
-    final isLocked = material.isPremiumOnly && !isPremium;
     final resumePage = _savedPage(material);
     final tint = _categoryTint(material.category);
 
     return GestureDetector(
       onTap: () {
-        if (isLocked) {
-          // Locked cards open the upgrade page directly.
-          Navigator.pushNamed(context, AppRoutes.activation);
-          return;
-        }
         final route = material.hasNativeContent
             ? MaterialPageRoute(
                 builder: (_) => MaterialReaderScreen(material: material),
@@ -359,7 +277,7 @@ class _StudyMaterialsScreenState extends State<StudyMaterialsScreen>
           color: AppColors.glassBg,
           borderRadius: BorderRadius.circular(16.0),
           border: Border.all(
-            color: isLocked ? AppColors.glassBorder : tint.withOpacity(0.35),
+            color: tint.withOpacity(0.35),
             width: 1.0,
           ),
         ),
@@ -367,7 +285,7 @@ class _StudyMaterialsScreenState extends State<StudyMaterialsScreen>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Cover art with lock overlay
+            // Cover art
             Container(
               height: 84.0,
               decoration: BoxDecoration(
@@ -391,13 +309,6 @@ class _StudyMaterialsScreenState extends State<StudyMaterialsScreen>
                       size: 36.0,
                     ),
                   ),
-                  if (isLocked)
-                    const Positioned(
-                      top: 8.0,
-                      right: 8.0,
-                      child: Icon(Icons.lock_rounded,
-                          size: 15.0, color: AppColors.accent),
-                    ),
                 ],
               ),
             ),
@@ -417,22 +328,6 @@ class _StudyMaterialsScreenState extends State<StudyMaterialsScreen>
                         borderRadius: BorderRadius.circular(6.0),
                       ),
                       child: const Text('READER',
-                          style: TextStyle(
-                              color: AppColors.correct,
-                              fontSize: 8.5,
-                              fontWeight: FontWeight.bold)),
-                    ),
-                  if (material.hasNativeContent && !material.isPremiumOnly)
-                    const SizedBox(width: 6.0),
-                  if (!material.isPremiumOnly)
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 6.0, vertical: 2.0),
-                      decoration: BoxDecoration(
-                        color: AppColors.correctLight,
-                        borderRadius: BorderRadius.circular(6.0),
-                      ),
-                      child: const Text('FREE PREVIEW',
                           style: TextStyle(
                               color: AppColors.correct,
                               fontSize: 8.5,

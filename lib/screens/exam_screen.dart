@@ -1,9 +1,8 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../config/theme.dart';
 import '../providers/quiz_provider.dart';
-import '../providers/settings_provider.dart';
 import '../services/ad_service.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'result_screen.dart';
@@ -89,17 +88,10 @@ class _ExamScreenState extends State<ExamScreen> {
       );
     }
 
-    final adsRemoved = Provider.of<SettingsProvider>(context, listen: false).settings.adsRemoved;
-
-    // Always navigate to results immediately — never block on ads
     _navigateToResult();
-
-    // Show interstitial after navigation (non-blocking, no context needed)
-    if (!adsRemoved) {
-      AdService.instance.showInterstitial(onComplete: () {
-        AdService.instance.preloadInterstitial();
-      });
-    }
+    AdService.instance.showInterstitial(onComplete: () {
+      AdService.instance.preloadInterstitial();
+    });
   }
 
   void _showQuestionGrid(BuildContext context, QuizProvider quiz) {
@@ -417,3 +409,5 @@ class _ExamScreenState extends State<ExamScreen> {
     );
   }
 }
+
+

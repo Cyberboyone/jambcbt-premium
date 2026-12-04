@@ -1,9 +1,8 @@
-import 'package:flutter/material.dart';
-import '../config/routes.dart';
+﻿import 'package:flutter/material.dart';
 import '../config/theme.dart';
 import '../models/career_guide.dart';
 import '../services/career_guides_service.dart';
-import '../services/entitlement_service.dart';
+import '../widgets/ad_banner.dart';
 
 /// Entry point for the Career Paths feature: browse the bundled faculty
 /// guides or search all 70 courses and 240+ job roles.
@@ -22,8 +21,8 @@ class _CareerPathsScreenState extends State<CareerPathsScreen> {
   @override
   void initState() {
     super.initState();
-    EntitlementService.instance.addListener(_onEntitlementChanged);
     _searchController.addListener(() {
+      if (!mounted) return;
       setState(() => _query = _searchController.text.trim());
     });
     CareerGuidesService.instance.load().then((guides) {
@@ -31,22 +30,14 @@ class _CareerPathsScreenState extends State<CareerPathsScreen> {
     });
   }
 
-  /// Premium is checked in [build], so activating while this screen sits
-  /// behind the upgrade page must trigger a re-check.
-  void _onEntitlementChanged() {
-    if (mounted) setState(() {});
-  }
-
   @override
   void dispose() {
-    EntitlementService.instance.removeListener(_onEntitlementChanged);
     _searchController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final isPremium = EntitlementService.instance.isPremium;
     final faculties = _faculties;
 
     return Scaffold(
@@ -61,119 +52,50 @@ class _CareerPathsScreenState extends State<CareerPathsScreen> {
         elevation: 0,
         centerTitle: true,
       ),
+      bottomNavigationBar: const AdBanner(),
       body: SafeArea(
-        child: !isPremium
-            ? _buildLocked(context)
-            : faculties == null
-                ? const Center(
-                    child: CircularProgressIndicator(color: AppColors.primary))
-                : Column(
-                    children: [
-                      // Search
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(18.0, 6.0, 18.0, 0),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: AppColors.surface,
-                            borderRadius: BorderRadius.circular(14.0),
-                            border: Border.all(color: AppColors.border),
-                          ),
-                          child: TextField(
-                            controller: _searchController,
-                            decoration: InputDecoration(
-                              hintText: 'Search courses, careers, skills...',
-                              hintStyle: TextStyle(
-                                  fontSize: 13.0, color: AppColors.textMuted),
-                              prefixIcon: const Icon(Icons.search_rounded,
-                                  color: AppColors.primary, size: 20.0),
-                              suffixIcon: _query.isNotEmpty
-                                  ? IconButton(
-                                      icon: const Icon(Icons.clear, size: 18.0),
-                                      onPressed: _searchController.clear,
-                                    )
-                                  : null,
-                              border: InputBorder.none,
-                              contentPadding:
-                                  const EdgeInsets.symmetric(vertical: 12.0),
-                            ),
-                          ),
+        child: faculties == null
+            ? const Center(
+                child: CircularProgressIndicator(color: AppColors.primary))
+            : Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(18.0, 6.0, 18.0, 0),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: AppColors.surface,
+                        borderRadius: BorderRadius.circular(14.0),
+                        border: Border.all(color: AppColors.border),
+                      ),
+                      child: TextField(
+                        controller: _searchController,
+                        decoration: InputDecoration(
+                          hintText: 'Search courses, careers, skills...',
+                          hintStyle: TextStyle(
+                              fontSize: 13.0, color: AppColors.textMuted),
+                          prefixIcon: const Icon(Icons.search_rounded,
+                              color: AppColors.primary, size: 20.0),
+                          suffixIcon: _query.isNotEmpty
+                              ? IconButton(
+                                  icon: const Icon(Icons.clear, size: 18.0),
+                                  onPressed: _searchController.clear,
+                                )
+                              : null,
+                          border: InputBorder.none,
+                          contentPadding:
+                              const EdgeInsets.symmetric(vertical: 12.0),
                         ),
                       ),
-                      const SizedBox(height: 4.0),
-                      Expanded(
-                        child: _query.isNotEmpty
-                            ? _buildSearchResults(faculties)
-                            : _buildFacultyGrid(faculties),
-                      ),
-                    ],
+                    ),
                   ),
-      ),
-    );
-  }
-
-  /// Paywall shown in-place when a non-Premium user opens Career Paths
-  /// (the Home card routes here only for Premium users; this guards any
-  /// other entry point).
-  Widget _buildLocked(BuildContext context) {
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(26.0),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 80.0,
-              height: 80.0,
-              decoration: BoxDecoration(
-                color: AppColors.accent.withOpacity(0.15),
-                shape: BoxShape.circle,
+                  const SizedBox(height: 4.0),
+                  Expanded(
+                    child: _query.isNotEmpty
+                        ? _buildSearchResults(faculties)
+                        : _buildFacultyGrid(faculties),
+                  ),
+                ],
               ),
-              child: const Icon(Icons.lock_outline_rounded,
-                  color: AppColors.accent, size: 40.0),
-            ),
-            const SizedBox(height: 20.0),
-            Text(
-              'Career Paths is a Premium feature',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                  fontSize: 20.0,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.textPrimary),
-            ),
-            const SizedBox(height: 8.0),
-            Text(
-              'Browse all 10 faculty career guides: every course, what it '
-              'leads to, entry requirements, skills and indicative salaries.',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                  fontSize: 13.5, color: AppColors.textSecondary, height: 1.4),
-            ),
-            const SizedBox(height: 28.0),
-            SizedBox(
-              width: double.infinity,
-              height: 52.0,
-              child: ElevatedButton.icon(
-                onPressed: () {
-                  Navigator.pushNamed(context, AppRoutes.activation).then((_) {
-                    // EntitlementService also notifies; this covers any
-                    // path that grants premium without a notify.
-                    if (mounted) setState(() {});
-                  });
-                },
-                icon: const Icon(Icons.workspace_premium_rounded),
-                label: const Text(
-                  'Unlock Premium (₦1,000 One-Time)',
-                  style: TextStyle(fontSize: 15.0, fontWeight: FontWeight.bold),
-                ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14.0)),
-                ),
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -278,6 +200,7 @@ class _CareerPathsScreenState extends State<CareerPathsScreen> {
   }
 }
 
+
 IconData _facultyIcon(String id) {
   if (id.contains('health')) return Icons.medical_services_rounded;
   if (id.contains('law')) return Icons.gavel_rounded;
@@ -347,7 +270,7 @@ class _FacultyCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 3.0),
                   Text(
-                    '${faculty.courses.length} courses · ${faculty.roleCount} careers',
+                    '${faculty.courses.length} courses ┬╖ ${faculty.roleCount} careers',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -411,7 +334,7 @@ class _CourseTile extends StatelessWidget {
                 if (caption != null) caption!,
                 if (course.durationYears > 0) '${course.durationYears} years',
                 '${course.careerPaths.length} careers',
-              ].join(' · '),
+              ].join(' ┬╖ '),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(fontSize: 11.0, color: AppColors.textSecondary),
@@ -760,7 +683,7 @@ class _RoleCard extends StatelessWidget {
                         'Entry ${role.salaryEntry}',
                       if (role.salaryExperienced.isNotEmpty)
                         'Experienced ${role.salaryExperienced}',
-                    ].join('  ·  '),
+                    ].join('  ┬╖  '),
                     style: TextStyle(
                         fontSize: 11.0,
                         color: AppColors.textSecondary,
@@ -846,3 +769,4 @@ class _SectionCard extends StatelessWidget {
     );
   }
 }
+

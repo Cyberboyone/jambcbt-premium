@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../config/theme.dart';
+import '../widgets/ad_banner.dart';
 import '../config/constants.dart';
 import '../providers/profile_provider.dart';
 import '../providers/course_provider.dart';
@@ -203,6 +204,10 @@ class LeaderboardScreen extends StatelessWidget {
           Text(label, style: TextStyle(color: AppColors.textMuted, fontSize: 12.0, fontWeight: FontWeight.bold)),
         ],
       ),
-    );
+    
+      bottomNavigationBar: const AdBanner(),
   }
 }
+
+
+

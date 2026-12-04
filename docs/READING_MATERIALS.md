@@ -158,4 +158,4 @@ The 37 course-style volumes added in 2026-11 are also at their floor: a direct r
   pages are built, corrected against the scrollable's real total, then swept by viewport-sized
   steps until the target widget exists. No background warm-up pass — that pinned low-end CPUs.
 * Search is debounced 350 ms and only jumps once typing pauses.
-* The paywall (`MaterialLockedGate`) is shared by both readers; only two materials are free.
+* Materials are free in-app and decrypted only in memory; no sharing/export/device-folder writes.

@@ -26,7 +26,7 @@ class AdService {
   // low-end devices whenever data was on — so we cap the cache at 2 and
   // load them one at a time, staggered.
   final List<BannerAd> _bannerCache = [];
-  static const int _bannerCacheTarget = 2;
+  static const int _bannerCacheTarget = 3;
 
   /// First ad load happens this long after the app started — never during
   /// launch or the first navigation.
@@ -114,7 +114,7 @@ class AdService {
     }
   }
 
-  static const Duration _interstitialCooldown = Duration(minutes: 3);
+  static const Duration _interstitialCooldown = Duration(minutes: 2);
   DateTime? _lastInterstitialShown;
   bool _showingInterstitial = false;
 
@@ -227,6 +227,17 @@ class AdService {
         },
       ),
     );
+  }
+
+  Future<void> showInterstitialAsync({VoidCallback? onComplete}) {
+    final completer = Completer<void>();
+    showInterstitial(
+      onComplete: () {
+        onComplete?.call();
+        if (!completer.isCompleted) completer.complete();
+      },
+    );
+    return completer.future;
   }
 
   void showInterstitial({VoidCallback? onComplete}) {
@@ -362,3 +373,4 @@ class AdService {
     return ad;
   }
 } 
+

@@ -32,27 +32,16 @@ void main() {
             'Computer Studies',
             'Physical and Health Education',
           ]));
-
-      // One free preview so non-premium users can try the library.
-      expect(volumes.any((v) => !v.isPremiumOnly), isTrue);
     });
 
-    test('Free preview leads the list, then volumes are A-Z by subject', () {
+    test('Volumes are ordered A-Z by subject then by volume number', () {
       final volumes = service.getByCategory(MaterialCategory.volume);
-
-      // The one material that needs no upgrade is shown first, so a
-      // non-premium user lands on something they can actually open.
-      expect(volumes.first.id, 'use_of_english_vol_1');
-      expect(volumes.first.isPremiumOnly, isFalse);
-
-      // Everything after it stays grouped alphabetically by subject.
-      final rest = volumes.skip(1).map((v) => v.subject).toList();
-      final sorted = [...rest]
+      final subjects = volumes.map((v) => v.subject).toList();
+      final sorted = [...subjects]
         ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
-      expect(rest, sorted,
+      expect(subjects, sorted,
           reason: 'volumes must be grouped alphabetically by subject');
 
-      // Within a subject, volume numbers must ascend (Vol 1 before Vol 2...).
       for (var i = 1; i < volumes.length; i++) {
         if (volumes[i].subject != volumes[i - 1].subject) continue;
         final prev = int.parse(volumes[i - 1].id.split('_vol_').last);
@@ -60,10 +49,6 @@ void main() {
         expect(current, greaterThan(prev),
             reason: '${volumes[i].subject} volumes out of order');
       }
-
-      // Exactly one free preview: Use of English Volume 1.
-      final free = volumes.where((v) => !v.isPremiumOnly).toList();
-      expect(free.map((v) => v.id), ['use_of_english_vol_1']);
     });
 
     test('Past-question tab holds the 13-paper drop, A-Z by subject', () {
@@ -75,9 +60,6 @@ void main() {
         ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
       expect(subjects, sorted,
           reason: 'past-question papers must be grouped alphabetically');
-
-      // Same gating as volumes: everything here needs the upgrade.
-      expect(papers.every((p) => p.isPremiumOnly), isTrue);
     });
 
     test('Catalog contains top Nigerian university Post-UTME papers', () {
@@ -108,15 +90,15 @@ void main() {
       expect(service.search('   ').length, service.getAllMaterials().length);
     });
 
-    test('Every catalog entry points at a PDF that actually exists', () {
+    test('Every catalog entry is a PDF with an encrypted asset in manifest', () {
       expect(service.getAllMaterials(), isNotEmpty);
+      final manifest = File('assets/secure/manifest.json');
+      expect(manifest.existsSync(), isTrue, reason: 'secure manifest missing');
       for (final material in service.getAllMaterials()) {
         expect(material.assetPath, endsWith('.pdf'), reason: material.id);
-        expect(
-          File(material.assetPath).existsSync(),
-          isTrue,
-          reason: '${material.id} -> ${material.assetPath} is not bundled',
-        );
+        final enc = File('assets/secure/${material.assetPath.split('/').last}.enc');
+        expect(enc.existsSync(), isTrue,
+            reason: '${material.id} missing encrypted asset');
       }
     });
   });

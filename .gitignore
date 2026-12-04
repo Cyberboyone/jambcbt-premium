@@ -1,69 +1,75 @@
-# Flutter/Dart
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
 .dart_tool/
-.packages
-build/
 .flutter-plugins
 .flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+.flutter-plugins-dependencies
+.flutter-plugins
 
-# IDE
-.idea/
-.vscode/
-*.iml
+# Symbolication related
+app.*.symbols
 
-# OS
-.DS_Store
-Thumbs.db
+# Obfuscation related
+app.*.map.json
 
-# Opencode
-.opencode/
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
 
-# iOS
-ios/Pods/
-ios/.symlinks/
-ios/Flutter/Generated.xcconfig
-ios/Flutter/flutter_export_environment.sh
-ios/Flutter/ephemeral/
-ios/Flutter/App.framework
-ios/Flutter/Flutter.framework
-ios/Flutter/Flutter.podspec
-ios/Runner/GeneratedPluginRegistrant.*
+*.apk
+*.aab
+*.zip
+*.hprof
 
-# Android
-android/.gradle/
-android/local.properties
-android/app/debug/
-android/app/profile/
-android/app/release/
-android/key.properties
-*.keystore
-*.jks
-*.p12
-keystore_base64.txt
+/backend/node_modules/
 
-# Firebase (download from console)
-ios/Runner/GoogleService-Info.plist
+# Google Cloud Platform (Service Account Keys)
+*.json
+!assets/**/*.json
+!**/google-services.json
+!**/GoogleService-Info.plist
+!**/firebase_options.dart
+!assets/secure/manifest.json
+!pubspec.lock
+!package.json
+!package-lock.json
+!tsconfig.json
+!analysis_options.json
 
-# Misc
-agency-agents/
-job_log*.txt
-*.ps1
-build_log.txt
-keystore_secrets.txt
-
-# Secrets & Environment
-.env
-*.env
-*.env.*
-*.key
-*.pem
-*private_key*
-*signing_key*
-backend/admin/generated_codes_*.txt
-backend/admin/.env
-
-android/.kotlin/
+# Generated question/curriculum tools
+/tools/gen_*.py
+/tools/full_curriculum.txt
 backend/supabase/.temp/
 
-# Python tooling (tools/*.py)
-__pycache__/
-*.pyc
+# Large local source media
+/CBT TEST 2/
+
+# Plain source PDFs (authoring only) - app ships encrypted assets in assets/secure/
+assets/materials/**/*.pdf

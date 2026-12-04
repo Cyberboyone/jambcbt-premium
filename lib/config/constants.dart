@@ -1,4 +1,4 @@
-// ── Design Tokens ──
+﻿// â”€â”€ Design Tokens â”€â”€
 class AppSpacing {
   static const double xs = 4.0;
   static const double sm = 8.0;
@@ -48,31 +48,7 @@ class AppConstants {
   // Hive Keys
   static const String profileKey = 'user_profile';
   static const String settingsKey = 'user_settings';
-  static const String entitlementKey = 'premium_entitlement';
-  static const String installationIdKey = 'device_installation_id';
-
-  // Direct Edition Configuration & Pricing
-  static const String directEditionPrice = '₦1,000';
-  static const String supportWhatsAppPhone = '+2348145455720';
-  static const String supportWhatsAppDefaultMessage =
-      'Hello! I would like to purchase an activation code for JAMB CBT Premium Direct Edition (₦1,000).';
-
-  // Supabase Configuration (Public client endpoints - no secret keys)
-  static const String supabaseUrl = String.fromEnvironment(
-    'SUPABASE_URL',
-    defaultValue: 'https://jqprjftgswmealibxizi.supabase.co',
-  );
-  static const String supabaseAnonKey = String.fromEnvironment(
-    'SUPABASE_ANON_KEY',
-    defaultValue: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpxcHJqZnRnc3dtZWFsaWJ4aXppIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMwOTUzNDIsImV4cCI6MjEwODY3MTM0Mn0.gCyo443N5X7FKMQqCfMl5iddXhc3SJcZEd5gTCOdxlc',
-  );
-
-  // Ed25519 Entitlement Verification Public Key (Public - safe to embed in APK)
-  // Matching private key is configured strictly on Supabase server.
-  static const String entitlementPublicKeyHex =
-      'd729244e5c757a05c8d75e30e0b0af2aa04b0727de8fd644801032bec26deac1';
-
-  // Gameplay Settings
+  static const String installationIdKey = 'device_installation_id';  // Gameplay Settings
   static const int dailyGoalQuestions = 10;
   static const int coinsPerCorrectAnswer = 1;
   static const int coinsForHint = 5;
@@ -93,14 +69,14 @@ class AppConstants {
 
   // Level System: XP thresholds
   static const List<Map<String, dynamic>> levels = [
-    {'xp': 0, 'title': 'Freshman', 'icon': '🌱'},
-    {'xp': 100, 'title': 'Sophomore', 'icon': '📖'},
-    {'xp': 500, 'title': 'Junior', 'icon': '🎓'},
-    {'xp': 1000, 'title': 'Senior', 'icon': '📚'},
-    {'xp': 2500, 'title': 'Graduate', 'icon': '🏅'},
-    {'xp': 5000, 'title': 'Master', 'icon': '👨‍🎓'},
-    {'xp': 10000, 'title': 'Scholar', 'icon': '🏆'},
-    {'xp': 25000, 'title': 'Legend', 'icon': '👑'},
+    {'xp': 0, 'title': 'Freshman', 'icon': 'ðŸŒ±'},
+    {'xp': 100, 'title': 'Sophomore', 'icon': 'ðŸ“–'},
+    {'xp': 500, 'title': 'Junior', 'icon': 'ðŸŽ“'},
+    {'xp': 1000, 'title': 'Senior', 'icon': 'ðŸ“š'},
+    {'xp': 2500, 'title': 'Graduate', 'icon': 'ðŸ…'},
+    {'xp': 5000, 'title': 'Master', 'icon': 'ðŸ‘¨â€ðŸŽ“'},
+    {'xp': 10000, 'title': 'Scholar', 'icon': 'ðŸ†'},
+    {'xp': 25000, 'title': 'Legend', 'icon': 'ðŸ‘‘'},
   ];
 
   // Badge Catalog
@@ -109,97 +85,97 @@ class AppConstants {
       'id': 'first_steps',
       'name': 'First Steps',
       'description': 'Complete your first practice session',
-      'icon': '🌱'
+      'icon': 'ðŸŒ±'
     },
     {
       'id': 'perfect_score',
       'name': 'Perfect Score',
       'description': 'Score 100% on any exam',
-      'icon': '💯'
+      'icon': 'ðŸ’¯'
     },
     {
       'id': 'speed_demon',
       'name': 'Speed Demon',
       'description': 'Complete a practice session in under 2 minutes',
-      'icon': '⚡'
+      'icon': 'âš¡'
     },
     {
       'id': 'streak_starter',
       'name': 'Streak Starter',
       'description': 'Maintain a 3-day streak',
-      'icon': '🔥'
+      'icon': 'ðŸ”¥'
     },
     {
       'id': 'streak_master',
       'name': 'Streak Master',
       'description': 'Maintain a 7-day streak',
-      'icon': '💪'
+      'icon': 'ðŸ’ª'
     },
     {
       'id': 'streak_legend',
       'name': 'Streak Legend',
       'description': 'Maintain a 30-day streak',
-      'icon': '🏅'
+      'icon': 'ðŸ…'
     },
     {
       'id': 'centurion',
       'name': 'Centurion',
       'description': 'Answer 100 questions correctly total',
-      'icon': '🎯'
+      'icon': 'ðŸŽ¯'
     },
     {
       'id': 'scholar_badge',
       'name': 'Scholar',
       'description': 'Reach 5,000 XP',
-      'icon': '🎓'
+      'icon': 'ðŸŽ“'
     },
     {
       'id': 'legend_badge',
       'name': 'Legendary',
       'description': 'Reach 25,000 XP',
-      'icon': '👑'
+      'icon': 'ðŸ‘‘'
     },
     {
       'id': 'quiz_addict',
       'name': 'Quiz Addict',
       'description': 'Attempt 500 questions total',
-      'icon': '🧠'
+      'icon': 'ðŸ§ '
     },
     {
       'id': 'all_rounder',
       'name': 'All-Rounder',
       'description': 'Practice every course at least once',
-      'icon': '🌟'
+      'icon': 'ðŸŒŸ'
     },
     {
       'id': 'coin_collector',
       'name': 'Coin Collector',
       'description': 'Earn 500 coins total',
-      'icon': '🪙'
+      'icon': 'ðŸª™'
     },
     {
       'id': 'combo_king',
       'name': 'Combo King',
       'description': 'Get 10 correct answers in a row',
-      'icon': '👑'
+      'icon': 'ðŸ‘‘'
     },
     {
       'id': 'daily_devotee',
       'name': 'Daily Devotee',
       'description': 'Complete daily goal 7 days in a row',
-      'icon': '📅'
+      'icon': 'ðŸ“…'
     },
     {
       'id': 'exam_pro',
       'name': 'Exam Pro',
       'description': 'Pass 5 different exams',
-      'icon': '📝'
+      'icon': 'ðŸ“'
     },
     {
       'id': 'full_house',
       'name': 'Full House',
       'description': 'Get 100% on every course',
-      'icon': '🏠'
+      'icon': 'ðŸ '
     },
   ];
 
@@ -209,20 +185,20 @@ class AppConstants {
   static const int practiceMaxQuestions = 50;
 
   // App Metadata
-  static const String appVersion = '1.0.1';
-  static const String appName = 'JAMB CBT Premium';
-  static const String poweredBy = 'Powered by JAMB CBT Premium Direct Edition';
+  static const String appVersion = '1.0.2+4';
+  static const String appName = 'JAMB CBT';
+  static const String poweredBy = 'Powered by JAMB CBT';
   static const String contactEmail = 'support@jambcbt.app';
   static const String webUrl = 'https://siyayya.com';
 
   // --- AdMob ---
-  static const String admobAppId = 'ca-app-pub-9529770421530115~9117049442';
+  static const String admobAppId = 'ca-app-pub-9529770421530115~3174038105';
   static const String admobBannerUnitId =
-      'ca-app-pub-9529770421530115/6490886102';
+      'ca-app-pub-9529770421530115/6179475398';
   static const String admobInterstitialUnitId =
-      'ca-app-pub-9529770421530115/7260937093';
+      'ca-app-pub-9529770421530115/7804207391';
   static const String admobRewardedUnitId =
-      'ca-app-pub-9529770421530115/8267886682';
+      'ca-app-pub-9529770421530115/7612635708';
 
   // Static helpers
   static int getLevelForXp(int xp) {
@@ -262,4 +238,9 @@ class AppConstants {
     return 1.0;
   }
 }
+
+
+
+
+
 

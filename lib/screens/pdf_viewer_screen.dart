@@ -1,13 +1,14 @@
+﻿import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:pdfrx/pdfrx.dart';
-import 'package:printing/printing.dart';
 import '../config/constants.dart';
 import '../config/theme.dart';
 import '../models/study_material.dart';
-import '../services/entitlement_service.dart';
-import '../widgets/material_locked_gate.dart';
+import '../services/secure_material_vault.dart';
+import '../widgets/ad_banner.dart';
 
 /// In-app reader for bundled PDF materials.
 ///
@@ -41,6 +42,8 @@ class _PdfViewerScreenState extends State<PdfViewerScreen> {
   int _pageCount = 0;
   int _initialPage = 1;
   bool _searchOpen = false;
+  Uint8List? _pdfBytes;
+  String? _loadError;
 
   /// pdfrx compares viewer params by identity, so these must be stable across
   /// builds — otherwise every rebuild (e.g. each page change) forces a
@@ -73,21 +76,22 @@ class _PdfViewerScreenState extends State<PdfViewerScreen> {
     super.initState();
     _initialPage = _readLastPage();
     _currentPage = _initialPage;
-    EntitlementService.instance.addListener(_onEntitlementChanged);
+    SecureMaterialVault.instance.open(material.assetPath).then((bytes) {
+      if (!mounted) return;
+      setState(() => _pdfBytes = bytes);
+    }).catchError((Object error) {
+      if (!mounted) return;
+      setState(() => _loadError = error.toString());
+    });
   }
 
   @override
   void dispose() {
-    EntitlementService.instance.removeListener(_onEntitlementChanged);
     _saveLastPage(_currentPage);
     _searcher?.removeListener(_onSearchChanged);
     _searcher?.dispose();
     _searchController.dispose();
     super.dispose();
-  }
-
-  void _onEntitlementChanged() {
-    if (mounted) setState(() {});
   }
 
   // --- Resume support -------------------------------------------------------
@@ -201,28 +205,11 @@ class _PdfViewerScreenState extends State<PdfViewerScreen> {
     await _controller.goToPage(pageNumber: target);
   }
 
-  Future<void> _sharePdf() async {
-    try {
-      final data = await rootBundle.load(material.assetPath);
-      await Printing.sharePdf(
-        bytes: data.buffer.asUint8List(),
-        filename: '${material.title.replaceAll(' ', '_')}.pdf',
-      );
-    } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not export this document: $e')),
-      );
-    }
-  }
-
   // --- Build ----------------------------------------------------------------
 
   @override
   Widget build(BuildContext context) {
     AppThemeScope.of(context);
-    final isPremium = EntitlementService.instance.isPremium;
-    final isLocked = material.isPremiumOnly && !isPremium;
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -238,7 +225,7 @@ class _PdfViewerScreenState extends State<PdfViewerScreen> {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
-            if (!isLocked && _pageCount > 0)
+            if (_pageCount > 0)
               Text(
                 'Page $_currentPage of $_pageCount',
                 style: TextStyle(
@@ -256,46 +243,31 @@ class _PdfViewerScreenState extends State<PdfViewerScreen> {
           onPressed: () => Navigator.pop(context),
         ),
         actions: [
-          if (!isLocked) ...[
-            IconButton(
-              tooltip: 'Search in document',
-              icon: Icon(
-                Icons.search_rounded,
-                color:
-                    _searchOpen ? AppColors.primary : AppColors.textSecondary,
-              ),
-              onPressed: _toggleSearch,
+          IconButton(
+            tooltip: 'Search in document',
+            icon: Icon(
+              Icons.search_rounded,
+              color: _searchOpen ? AppColors.primary : AppColors.textSecondary,
             ),
-            IconButton(
-              tooltip: 'Jump to page',
-              icon:
-                  Icon(Icons.menu_book_rounded, color: AppColors.textSecondary),
-              onPressed: _jumpToPage,
-            ),
-            if (!material.isPremiumOnly)
-              IconButton(
-                tooltip: 'Share',
-                icon: Icon(Icons.ios_share_rounded,
-                    color: AppColors.textSecondary),
-                onPressed: _sharePdf,
-              ),
-            const SizedBox(width: 4.0),
-          ],
+            onPressed: _toggleSearch,
+          ),
+          IconButton(
+            tooltip: 'Jump to page',
+            icon: Icon(Icons.menu_book_rounded, color: AppColors.textSecondary),
+            onPressed: _jumpToPage,
+          ),
           Container(
             margin: const EdgeInsets.only(right: 14.0),
-            padding:
-                const EdgeInsets.symmetric(horizontal: 10.0, vertical: 4.0),
+            padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 4.0),
             decoration: BoxDecoration(
-              color: isLocked
-                  ? AppColors.accent.withOpacity(0.15)
-                  : AppColors.correctLight,
+              color: AppColors.correctLight,
               borderRadius: BorderRadius.circular(8.0),
             ),
             alignment: Alignment.center,
-            child: Text(
-              isLocked ? 'PREMIUM' : 'OFFLINE SECURE',
+            child: const Text(
+              'IN-APP ONLY',
               style: TextStyle(
-                color: isLocked ? AppColors.accent : AppColors.correct,
+                color: AppColors.correct,
                 fontSize: 10.5,
                 fontWeight: FontWeight.bold,
               ),
@@ -303,9 +275,8 @@ class _PdfViewerScreenState extends State<PdfViewerScreen> {
           ),
         ],
       ),
-      body: isLocked
-          ? MaterialLockedGate(material: material)
-          : Stack(
+      bottomNavigationBar: const AdBanner(),
+      body: Stack(
               children: [
                 _buildPdfReader(),
                 // Floating page pill, like the Naija Course reader.
@@ -347,8 +318,25 @@ class _PdfViewerScreenState extends State<PdfViewerScreen> {
   }
 
   Widget _buildPdfReader() {
-    return PdfViewer.asset(
-      material.assetPath,
+    final bytes = _pdfBytes;
+    if (_loadError != null) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24.0),
+          child: Text(
+            'Could not open this material: $_loadError',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: AppColors.textSecondary, fontSize: 13.0),
+          ),
+        ),
+      );
+    }
+    if (bytes == null) {
+      return const Center(child: CircularProgressIndicator(color: AppColors.primary));
+    }
+    return PdfViewer.data(
+      bytes,
+      sourceName: material.title,
       controller: _controller,
       initialPageNumber: _initialPage,
       params: PdfViewerParams(
@@ -523,3 +511,4 @@ class _PdfViewerScreenState extends State<PdfViewerScreen> {
     );
   }
 }
+

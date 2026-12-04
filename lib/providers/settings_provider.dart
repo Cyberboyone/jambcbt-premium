@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../models/settings.dart';
 import '../services/hive_service.dart';
 
@@ -30,14 +30,9 @@ class SettingsProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> setAdsRemoved(bool value) async {
-    _settings = _settings.copyWith(adsRemoved: value);
-    await _hiveService.saveSettings(_settings);
-    notifyListeners();
-  }
-
   Future<void> refresh() async {
     _settings = _hiveService.getSettings();
     notifyListeners();
   }
 }
+

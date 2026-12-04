@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import '../config/theme.dart';
@@ -11,7 +11,6 @@ import '../providers/course_provider.dart';
 import '../providers/quiz_provider.dart';
 import '../providers/settings_provider.dart';
 import '../services/ad_service.dart';
-import '../services/entitlement_service.dart';
 import '../widgets/progress_ring.dart';
 import '../widgets/streak_card.dart';
 import '../widgets/course_card.dart';
@@ -30,25 +29,6 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _currentTab = 0;
-
-  @override
-  void initState() {
-    super.initState();
-    // Rebuild the tab (premium chip, locked feature cards) the moment an
-    // activation succeeds — otherwise Home keeps routing locked features
-    // to the upgrade page until the app restarts.
-    EntitlementService.instance.addListener(_onEntitlementChanged);
-  }
-
-  void _onEntitlementChanged() {
-    if (mounted) setState(() {});
-  }
-
-  @override
-  void dispose() {
-    EntitlementService.instance.removeListener(_onEntitlementChanged);
-    super.dispose();
-  }
 
   void _onTabChanged(int index) {
     setState(() {
@@ -85,8 +65,6 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 
 class _HomeTab extends StatelessWidget {
-  /// Switches the shell to another bottom-nav tab
-  /// (0 Home, 1 Library, 2 Practice, 3 Ranks).
   final ValueChanged<int> onNavigate;
 
   const _HomeTab({required this.onNavigate});
@@ -106,7 +84,6 @@ class _HomeTab extends StatelessWidget {
 
     final levelInfo = profileProvider.levelInfo;
     final levelProgress = profileProvider.levelProgress;
-    final isPremium = EntitlementService.instance.isPremium;
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -119,7 +96,6 @@ class _HomeTab extends StatelessWidget {
             children: [
               const SizedBox(height: 8.0),
 
-              // Header
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -170,87 +146,35 @@ class _HomeTab extends StatelessWidget {
                       ),
                     ],
                   ),
-                  Row(
-                    children: [
-                      // Direct Edition Premium Chip
-                      GestureDetector(
-                        onTap: () =>
-                            Navigator.pushNamed(context, AppRoutes.activation),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 10.0, vertical: 6.0),
-                          decoration: BoxDecoration(
-                            color: isPremium
-                                ? AppColors.correctLight
-                                : AppColors.accent.withOpacity(0.15),
-                            borderRadius: BorderRadius.circular(16.0),
-                            border: Border.all(
-                              color: isPremium
-                                  ? AppColors.correct.withOpacity(0.4)
-                                  : AppColors.accent.withOpacity(0.4),
-                            ),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                isPremium
-                                    ? Icons.verified_rounded
-                                    : Icons.workspace_premium_rounded,
-                                color: isPremium
-                                    ? AppColors.correct
-                                    : AppColors.accent,
-                                size: 16.0,
-                              ),
-                              const SizedBox(width: 4.0),
-                              Text(
-                                isPremium ? 'PREMIUM' : 'UPGRADE',
-                                style: TextStyle(
-                                  color: isPremium
-                                      ? AppColors.correct
-                                      : AppColors.accent,
-                                  fontSize: 11.0,
-                                  fontWeight: FontWeight.w900,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
+                  GestureDetector(
+                    onTap: () {
+                      final settingsProvider =
+                          Provider.of<SettingsProvider>(context, listen: false);
+                      settingsProvider
+                          .toggleDarkMode(!AppThemeScope.of(context));
+                    },
+                    child: Container(
+                      width: 38.0,
+                      height: 38.0,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: AppColors.glassBg,
+                        border: Border.all(color: AppColors.glassBorder),
                       ),
-                      const SizedBox(width: 8.0),
-                      GestureDetector(
-                        onTap: () {
-                          final settingsProvider =
-                              Provider.of<SettingsProvider>(context,
-                                  listen: false);
-                          settingsProvider
-                              .toggleDarkMode(!AppThemeScope.of(context));
-                        },
-                        child: Container(
-                          width: 38.0,
-                          height: 38.0,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: AppColors.glassBg,
-                            border: Border.all(color: AppColors.glassBorder),
-                          ),
-                          alignment: Alignment.center,
-                          child: Icon(
-                            AppThemeScope.of(context)
-                                ? Icons.dark_mode_outlined
-                                : Icons.light_mode_outlined,
-                            color: AppColors.primary,
-                            size: 18.0,
-                          ),
-                        ),
+                      alignment: Alignment.center,
+                      child: Icon(
+                        AppThemeScope.of(context)
+                            ? Icons.dark_mode_outlined
+                            : Icons.light_mode_outlined,
+                        color: AppColors.primary,
+                        size: 18.0,
                       ),
-                    ],
+                    ),
                   ),
                 ],
               ),
               const SizedBox(height: 18.0),
 
-              // Level Card
               Container(
                 decoration: BoxDecoration(
                   gradient: AppColors.primaryGradient,
@@ -323,7 +247,6 @@ class _HomeTab extends StatelessWidget {
               ),
               const SizedBox(height: 16.0),
 
-              // Today's Goal Ring
               Container(
                 decoration: BoxDecoration(
                   color: AppColors.glassBg,
@@ -378,9 +301,10 @@ class _HomeTab extends StatelessWidget {
                   ],
                 ),
               ),
+              const SizedBox(height: 16.0),
+              const _BannerAdWidget(key: ValueKey('home_top_banner')),
               const SizedBox(height: 24.0),
 
-              // Explore: feature cards
               Text(
                 'Explore',
                 style: TextStyle(
@@ -411,30 +335,18 @@ class _HomeTab extends StatelessWidget {
                     icon: Icons.work_outline_rounded,
                     color: AppColors.secondary,
                     title: 'Career Paths',
-                    subtitle: isPremium
-                        ? 'Courses, subjects & where they lead'
-                        : 'Premium · courses, careers & salaries',
-                    locked: !isPremium,
-                    onTap: () => Navigator.pushNamed(
-                      context,
-                      isPremium ? AppRoutes.careerPaths : AppRoutes.activation,
-                    ),
+                    subtitle: 'Courses, subjects & where they lead',
+                    onTap: () =>
+                        Navigator.pushNamed(context, AppRoutes.careerPaths),
                   ),
                   _featureCard(
                     context,
                     icon: Icons.fact_check_rounded,
                     color: AppColors.correct,
                     title: 'Subject Checker',
-                    subtitle: isPremium
-                        ? 'Match your 4 UTME subjects to courses'
-                        : 'Premium · check your subject combination',
-                    locked: !isPremium,
-                    onTap: () => Navigator.pushNamed(
-                      context,
-                      isPremium
-                          ? AppRoutes.subjectChecker
-                          : AppRoutes.activation,
-                    ),
+                    subtitle: 'Pick a course and see requirements',
+                    onTap: () =>
+                        Navigator.pushNamed(context, AppRoutes.subjectChecker),
                   ),
                   _featureCard(
                     context,
@@ -462,7 +374,6 @@ class _HomeTab extends StatelessWidget {
               ),
               const SizedBox(height: 24.0),
 
-              // Streak Section
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 textBaseline: TextBaseline.alphabetic,
@@ -490,9 +401,10 @@ class _HomeTab extends StatelessWidget {
               ),
               const SizedBox(height: 12.0),
               StreakCard(streakCount: profile.streakCount),
+              const SizedBox(height: 16.0),
+              const _BannerAdWidget(key: ValueKey('home_streak_banner')),
               const SizedBox(height: 26.0),
 
-              // Courses Section
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 textBaseline: TextBaseline.alphabetic,
@@ -518,7 +430,6 @@ class _HomeTab extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 12.0),
-
               const SizedBox(height: 20.0),
 
               ..._buildCourseListWithBanners(
@@ -539,7 +450,6 @@ class _HomeTab extends StatelessWidget {
     required String title,
     required String subtitle,
     required VoidCallback onTap,
-    bool locked = false,
   }) {
     return GestureDetector(
       onTap: onTap,
@@ -564,12 +474,8 @@ class _HomeTab extends StatelessWidget {
                   child: Icon(icon, color: color, size: 18.0),
                 ),
                 const Spacer(),
-                if (locked)
-                  const Icon(Icons.lock_rounded,
-                      color: AppColors.accent, size: 14.0)
-                else
-                  Icon(Icons.arrow_forward_ios_rounded,
-                      color: AppColors.textMuted, size: 12.0),
+                Icon(Icons.arrow_forward_ios_rounded,
+                    color: AppColors.textMuted, size: 12.0),
               ],
             ),
             const SizedBox(height: 8.0),
@@ -599,11 +505,6 @@ class _HomeTab extends StatelessWidget {
   List<Widget> _buildCourseListWithBanners(BuildContext context,
       CourseProvider courseProvider, List<Course> filteredCourses) {
     final List<Widget> widgets = [];
-    final isPremium = EntitlementService.instance.isPremium;
-    final adsRemoved = isPremium ||
-        Provider.of<SettingsProvider>(context, listen: false)
-            .settings
-            .adsRemoved;
 
     for (int i = 0; i < filteredCourses.length; i++) {
       final course = filteredCourses[i];
@@ -616,8 +517,8 @@ class _HomeTab extends StatelessWidget {
         ),
       );
 
-      // Show banner after every 4 courses ONLY IF ads are NOT removed and NOT Premium
-      if ((i + 1) % 4 == 0 && i < filteredCourses.length - 1 && !adsRemoved) {
+      // Show banner after every 4 courses (ads priority).
+      if ((i + 1) % 4 == 0 && i < filteredCourses.length - 1) {
         widgets.add(
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 12.0),
@@ -640,7 +541,9 @@ class _HomeTab extends StatelessWidget {
             mode: QuizMode.practice,
             soundOn: settingsProvider.settings.soundOn)
         .then((_) {
-      Navigator.pushNamed(context, AppRoutes.practice);
+      if (context.mounted) {
+        Navigator.pushNamed(context, AppRoutes.practice);
+      }
     });
   }
 
@@ -712,11 +615,12 @@ class _BannerAdWidgetState extends State<_BannerAdWidget> {
       listener: BannerAdListener(
         onAdLoaded: (ad) {
           debugPrint('[Banner] Loaded');
-          if (mounted)
+          if (mounted) {
             setState(() {
               _bannerAd = ad as BannerAd;
               _loaded = true;
             });
+          }
         },
         onAdFailedToLoad: (ad, error) {
           debugPrint('[Banner] Failed: $error - retry ${_retryCount + 1}/3');
@@ -771,6 +675,8 @@ class _PracticeTab extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.symmetric(horizontal: 22.0, vertical: 8.0),
           children: [
+            const _BannerAdWidget(key: ValueKey('practice_top_banner')),
+            const SizedBox(height: 12.0),
             Text(
               'Select untimed practice with instant step-by-step explanations, or take a full timed JAMB CBT exam simulation.',
               style: TextStyle(
@@ -806,6 +712,8 @@ class _PracticeTab extends StatelessWidget {
               color: AppColors.accent,
               onTap: () => Navigator.pushNamed(context, AppRoutes.materials),
             ),
+            const SizedBox(height: 16.0),
+            const _BannerAdWidget(key: ValueKey('practice_mid_banner')),
             const SizedBox(height: 28.0),
             Text(
               'Quick Stats',

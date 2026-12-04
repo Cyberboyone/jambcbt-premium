@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import 'package:share_plus/share_plus.dart';
 import '../config/theme.dart';
+import '../widgets/ad_banner.dart';
 import '../config/constants.dart';
 import '../providers/profile_provider.dart';
 import '../services/hive_service.dart';
@@ -27,12 +27,6 @@ class _InviteScreenState extends State<InviteScreen> {
     super.dispose();
   }
 
-  void _shareReferral(String code) {
-    final msg = 'Join me on JAMB CBT to practice and pass your UTME subjects offline!\n'
-        'Use my invite code: $code to unlock 20 bonus coins instantly.\n'
-        'Download the app now!';
-    Share.share(msg);
-  }
 
   void _copyCode(String code) {
     Clipboard.setData(ClipboardData(text: code)).then((_) {
@@ -182,7 +176,7 @@ class _InviteScreenState extends State<InviteScreen> {
                     width: double.infinity,
                     height: 50.0,
                     child: ElevatedButton.icon(
-                      onPressed: () => _shareReferral(code),
+                      onPressed: () => _copyCode(code),
                       icon: const Icon(Icons.share_rounded, size: 18),
                       label: const Text('Share Code via WhatsApp / SMS'),
                     ),
@@ -263,6 +257,11 @@ class _InviteScreenState extends State<InviteScreen> {
           ],
         ),
       ),
-    );
+    
+      bottomNavigationBar: const AdBanner(),
   }
 }
+
+
+
+

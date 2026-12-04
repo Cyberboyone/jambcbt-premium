@@ -43,7 +43,6 @@ android {
     }
 
     defaultConfig {
-        // Direct Edition distinct Application ID so it coexists cleanly on user phones
         applicationId = "com.nakudin.jambcbtpremium"
         minSdkVersion = flutter.minSdkVersion
         targetSdk = 36
@@ -78,7 +77,10 @@ android {
 
     buildTypes {
         release {
-            signingConfig hasReleaseSigning ? signingConfigs.release : signingConfigs.debug
+            if (!hasReleaseSigning) {
+                throw new GradleException('Release signing is required. Set KEYSTORE_PATH/KEY_ALIAS/KEY_PASSWORD/KEYSTORE_PASSWORD or android/key.properties.')
+            }
+            signingConfig signingConfigs.release
         }
     }
 }
@@ -86,3 +88,4 @@ android {
 flutter {
     source = "../.."
 }
+

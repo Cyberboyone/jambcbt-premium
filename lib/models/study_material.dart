@@ -1,4 +1,4 @@
-enum MaterialCategory {
+﻿enum MaterialCategory {
   volume,
   pastQuestion,
   postUtme,
@@ -13,7 +13,6 @@ class StudyMaterial {
   final String assetPath;
   final MaterialCategory category;
   final String? institution;
-  final bool isPremiumOnly;
   final String fileSize;
   final String tag;
 
@@ -30,7 +29,6 @@ class StudyMaterial {
     required this.assetPath,
     required this.category,
     this.institution,
-    this.isPremiumOnly = true,
     this.fileSize = '1 MB',
     this.tag = 'JAMB',
     this.contentPath,
@@ -50,3 +48,4 @@ class StudyMaterial {
   /// Whether the material opens in the native reader instead of the PDF viewer.
   bool get hasNativeContent => contentPath != null;
 }
+

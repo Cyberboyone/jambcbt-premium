@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:share_plus/share_plus.dart';
-import 'package:printing/printing.dart';
-import 'package:pdf/pdf.dart';
-import 'package:pdf/widgets.dart' as pw;
 import 'package:audioplayers/audioplayers.dart';
 import '../config/theme.dart';
+import '../widgets/ad_banner.dart';
 import '../config/constants.dart';
 import '../config/routes.dart';
 import '../providers/profile_provider.dart';
@@ -84,160 +81,7 @@ class _PracticeResultScreenState extends State<PracticeResultScreen> with Single
     final minutes = (totalSeconds / 60).floor();
     final seconds = totalSeconds % 60;
     return '${minutes}m ${seconds}s';
-  }
-
-  void _shareResults(String nickname) {
-    final msg = 'Hey! I just completed a ${widget.courseCode} Practice Session on JAMB CBT.\n'
-        'Score: $_scorePercentage% (${widget.correctAnswers}/${widget.totalQuestions} correct)\n'
-        'Best Combo: ${widget.bestCombo}x \u{1F525}\n'
-        'XP Earned: +${widget.xpEarned} | Coins: +${widget.coinsEarned}\n'
-        'Download the app to test your prep!';
-    Share.share(msg);
-  }
-
-  Future<void> _printResult(String nickname) async {
-    final doc = pw.Document();
-    final now = DateTime.now();
-    final dateStr = '${now.day}/${now.month}/${now.year}';
-    final timeStr = '${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}';
-
-    final theme = pw.ThemeData.withFont(
-      base: await PdfGoogleFonts.nunitoRegular(),
-      bold: await PdfGoogleFonts.nunitoBold(),
-    );
-
-    doc.addPage(
-      pw.Page(
-        pageFormat: PdfPageFormat.a4,
-        build: (pw.Context context) => pw.Column(
-          crossAxisAlignment: pw.CrossAxisAlignment.start,
-          children: [
-            pw.Row(
-              mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-              children: [
-                pw.Column(
-                  crossAxisAlignment: pw.CrossAxisAlignment.start,
-                  children: [
-                    pw.Text('JAMB CBT - Practice Result', style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 20, color: PdfColors.indigo700)),
-                    pw.SizedBox(height: 4),
-                    pw.Text('Powered by JAMB CBT', style: pw.TextStyle(fontSize: 10, color: PdfColors.grey600)),
-                  ],
-                ),
-                pw.Column(
-                  crossAxisAlignment: pw.CrossAxisAlignment.end,
-                  children: [
-                    pw.Text(dateStr, style: pw.TextStyle(fontSize: 11, color: PdfColors.grey600)),
-                    pw.Text(timeStr, style: pw.TextStyle(fontSize: 11, color: PdfColors.grey600)),
-                  ],
-                ),
-              ],
-            ),
-            pw.SizedBox(height: 20),
-            pw.Divider(color: PdfColors.indigo200),
-            pw.SizedBox(height: 12),
-            pw.Container(
-              padding: pw.EdgeInsets.all(12),
-              decoration: pw.BoxDecoration(
-                color: PdfColors.grey100,
-                borderRadius: pw.BorderRadius.circular(8),
-              ),
-              child: pw.Row(
-                children: [
-                  pw.Expanded(
-                    child: pw.Column(
-                      crossAxisAlignment: pw.CrossAxisAlignment.start,
-                      children: [
-                        pw.Text('Student', style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 12, color: PdfColors.grey700)),
-                        pw.SizedBox(height: 2),
-                        pw.Text(nickname, style: pw.TextStyle(fontSize: 14)),
-                      ],
-                    ),
-                  ),
-                  pw.Expanded(
-                    child: pw.Column(
-                      crossAxisAlignment: pw.CrossAxisAlignment.start,
-                      children: [
-                        pw.Text('Course', style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 12, color: PdfColors.grey700)),
-                        pw.SizedBox(height: 2),
-                        pw.Text(widget.courseCode, style: pw.TextStyle(fontSize: 14)),
-                      ],
-                    ),
-                  ),
-                  pw.Expanded(
-                    child: pw.Column(
-                      crossAxisAlignment: pw.CrossAxisAlignment.start,
-                      children: [
-                        pw.Text('Session Type', style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 12, color: PdfColors.grey700)),
-                        pw.SizedBox(height: 2),
-                        pw.Text('Practice', style: pw.TextStyle(fontSize: 14)),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            pw.SizedBox(height: 20),
-            pw.Center(
-              child: pw.Container(
-                padding: pw.EdgeInsets.all(20),
-                decoration: pw.BoxDecoration(
-                  color: PdfColors.indigo50,
-                  borderRadius: pw.BorderRadius.circular(12),
-                ),
-                child: pw.Column(
-                  children: [
-                    pw.Text('$_scorePercentage%', style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 48, color: PdfColors.indigo700)),
-                    pw.SizedBox(height: 4),
-                    pw.Text(
-                      _scorePercentage >= 80 ? 'Excellent!' : (_scorePercentage >= 60 ? 'Good Job!' : (_scorePercentage >= 45 ? 'Passed' : 'Keep Practicing')),
-                      style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 14, color: PdfColors.indigo700),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            pw.SizedBox(height: 20),
-            pw.Text('Session Summary', style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 16, color: PdfColors.indigo700)),
-            pw.SizedBox(height: 10),
-            pw.Table.fromTextArray(
-              headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 11),
-              cellStyle: pw.TextStyle(fontSize: 11),
-              cellHeight: 30,
-              cellAlignments: {0: pw.Alignment.centerLeft, 1: pw.Alignment.centerRight},
-              headerAlignments: {0: pw.Alignment.centerLeft, 1: pw.Alignment.centerRight},
-              data: [
-                ['Metric', 'Value'],
-                ['Course', widget.courseCode],
-                ['Questions Attempted', '${widget.totalQuestions}'],
-                ['Correct Answers', '${widget.correctAnswers}'],
-                ['Score', '$_scorePercentage%'],
-                ['Best Combo', '${widget.bestCombo}x'],
-                ['XP Earned', '+${widget.xpEarned}'],
-                ['Coins Earned', '+${widget.coinsEarned}'],
-                if (widget.multiplier > 1.0)
-                  ['Multiplier', 'x${widget.multiplier.toStringAsFixed(1)}'],
-              ],
-            ),
-            pw.SizedBox(height: 20),
-            pw.Divider(color: PdfColors.grey300),
-            pw.SizedBox(height: 8),
-            pw.Center(
-              child: pw.Text(
-                'Generated by JAMB CBT - ${dateStr} ${timeStr}',
-                style: pw.TextStyle(fontSize: 9, color: PdfColors.grey500),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-
-    await Printing.layoutPdf(
-      onLayout: (PdfPageFormat format) async => doc.save(),
-      name: 'CBT_Practice_${widget.courseCode}_$dateStr',
-    );
-  }
-
+  }`r`n`r`n
   @override
   Widget build(BuildContext context) {
     AppThemeScope.of(context);
@@ -446,7 +290,7 @@ class _PracticeResultScreenState extends State<PracticeResultScreen> with Single
               width: double.infinity,
               height: 50.0,
               child: OutlinedButton.icon(
-                onPressed: () => _printResult(nickname),
+                onPressed: () => Navigator.pushNamed(context, AppRoutes.home),
                 icon: const Icon(Icons.print_rounded, color: AppColors.primary, size: 18),
                 label: const Text('Print Result', style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold)),
               ),
@@ -459,7 +303,7 @@ class _PracticeResultScreenState extends State<PracticeResultScreen> with Single
                   child: SizedBox(
                     height: 50.0,
                     child: OutlinedButton.icon(
-                      onPressed: () => _shareResults(nickname),
+                      onPressed: () => Navigator.pushNamed(context, AppRoutes.practice),
                       icon: const Icon(Icons.share_rounded, color: AppColors.accent, size: 18),
                       label: const Text('Share', style: TextStyle(color: AppColors.accent, fontWeight: FontWeight.bold)),
                     ),
@@ -501,6 +345,12 @@ class _PracticeResultScreenState extends State<PracticeResultScreen> with Single
           Text(value, style: const TextStyle(color: AppColors.primary, fontSize: 13.5, fontWeight: FontWeight.w800)),
         ],
       ),
-    );
+    
+      bottomNavigationBar: const AdBanner(),
   }
 }
+
+
+
+
+

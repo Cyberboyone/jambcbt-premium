@@ -1,6 +1,7 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../config/theme.dart';
+import '../widgets/ad_banner.dart';
 import '../config/constants.dart';
 import '../providers/profile_provider.dart';
 import '../widgets/powered_by_footer.dart';
@@ -110,6 +111,10 @@ class BadgesScreen extends StatelessWidget {
           ],
         ),
       ),
-    );
+    
+      bottomNavigationBar: const AdBanner(),
   }
 }
+
+
+

@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../config/theme.dart';
 import '../config/constants.dart';
 import '../providers/quiz_provider.dart';
 import '../providers/profile_provider.dart';
 import '../providers/course_provider.dart';
-import '../providers/settings_provider.dart';
+
 import '../services/ad_service.dart';
 import 'practice_result_screen.dart';
 
@@ -211,15 +211,10 @@ class PracticeScreen extends StatelessWidget {
                         child: OutlinedButton.icon(
                           onPressed: () {
                             final profile = Provider.of<ProfileProvider>(context, listen: false);
-                            final adsRemoved = Provider.of<SettingsProvider>(context, listen: false).settings.adsRemoved;
                             if (profile.profile!.coins >= AppConstants.coinsForHint) {
-                              _showHintConfirmDialog(context, profile, quizProvider, adsRemoved: adsRemoved);
-                            } else if (!adsRemoved) {
-                              _showRewardedHintDialog(context, quizProvider);
+                              _showHintConfirmDialog(context, profile, quizProvider);
                             } else {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(content: Text('Not enough coins for a hint! Need 5 coins.')),
-                              );
+                              _showRewardedHintDialog(context, quizProvider);
                             }
                           },
                           icon: const Text('\u{1F4A1}', style: TextStyle(fontSize: 14.0)),
@@ -254,7 +249,7 @@ class PracticeScreen extends StatelessWidget {
     );
   }
 
-  void _showHintConfirmDialog(BuildContext context, ProfileProvider profile, QuizProvider quiz, {bool adsRemoved = false}) {
+  void _showHintConfirmDialog(BuildContext context, ProfileProvider profile, QuizProvider quiz) {
     final optionCount = quiz.currentQuestion?.options.length ?? 4;
     final eliminateCount = ((optionCount - 1) / 2).ceil();
     showDialog(
@@ -266,14 +261,13 @@ class PracticeScreen extends StatelessWidget {
         content: Text('This will eliminate $eliminateCount wrong answer(s) for ${AppConstants.coinsForHint} coins.', style: TextStyle(color: AppColors.textSecondary)),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel', style: TextStyle(color: AppColors.primary))),
-          if (!adsRemoved)
-            TextButton(
-              onPressed: () {
-                Navigator.pop(ctx);
-                _showRewardedHintDialog(context, quiz);
-              },
-              child: const Text('Watch Ad', style: TextStyle(color: AppColors.correct, fontWeight: FontWeight.bold)),
-            ),
+          TextButton(
+            onPressed: () {
+              Navigator.pop(ctx);
+              _showRewardedHintDialog(context, quiz);
+            },
+            child: const Text('Watch Ad', style: TextStyle(color: AppColors.correct, fontWeight: FontWeight.bold)),
+          ),
           TextButton(
             onPressed: () async {
               Navigator.pop(ctx);
@@ -489,3 +483,7 @@ class PracticeScreen extends StatelessWidget {
     );
   }
 }
+
+
+
+

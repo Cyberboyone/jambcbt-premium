@@ -6,11 +6,10 @@ import '../config/constants.dart';
 import '../config/theme.dart';
 import '../models/study_content.dart';
 import '../models/study_material.dart';
-import '../services/entitlement_service.dart';
-import '../widgets/material_locked_gate.dart';
+import '../widgets/ad_banner.dart';
 
 /// Reading surface for materials that ship as structured content instead of
-/// PDFs (`assets/materials/content/*.json`).
+/// bundled PDFs. Any future content JSON should also be kept app-private.
 class MaterialReaderScreen extends StatefulWidget {
   final StudyMaterial material;
 
@@ -83,8 +82,6 @@ class _MaterialReaderScreenState extends State<MaterialReaderScreen> {
     _initialPage = _readSavedPage();
     _currentPage = _initialPage;
     _loadPreferences();
-    // Swap the paywall for the content as soon as an activation succeeds.
-    EntitlementService.instance.addListener(_onEntitlementChanged);
     final contentPath = material.contentPath;
     if (contentPath == null) {
       _future = Future.error(
@@ -100,16 +97,11 @@ class _MaterialReaderScreenState extends State<MaterialReaderScreen> {
 
   @override
   void dispose() {
-    EntitlementService.instance.removeListener(_onEntitlementChanged);
     _savePage(_currentPage);
     _searchDebounce?.cancel();
     _scrollController.dispose();
     _searchController.dispose();
     super.dispose();
-  }
-
-  void _onEntitlementChanged() {
-    if (mounted) setState(() {});
   }
 
   // --- Persistence ----------------------------------------------------------
@@ -452,8 +444,6 @@ class _MaterialReaderScreenState extends State<MaterialReaderScreen> {
   @override
   Widget build(BuildContext context) {
     AppThemeScope.of(context);
-    final isPremium = EntitlementService.instance.isPremium;
-    final isLocked = material.isPremiumOnly && !isPremium;
     final palette = _palette;
 
     return Scaffold(
@@ -470,7 +460,7 @@ class _MaterialReaderScreenState extends State<MaterialReaderScreen> {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
-            if (!isLocked && _content != null)
+            if (_content != null)
               Text(
                 'Page $_currentPage of ${_content!.pages.length}',
                 style: TextStyle(
@@ -488,120 +478,96 @@ class _MaterialReaderScreenState extends State<MaterialReaderScreen> {
           onPressed: () => Navigator.pop(context),
         ),
         actions: [
-          if (!isLocked) ...[
-            IconButton(
-              tooltip: 'Search',
-              icon: Icon(
-                Icons.search_rounded,
-                color:
-                    _searchOpen ? AppColors.primary : AppColors.textSecondary,
-              ),
-              onPressed: _toggleSearch,
+          IconButton(
+            tooltip: 'Search',
+            icon: Icon(
+              Icons.search_rounded,
+              color: _searchOpen ? AppColors.primary : AppColors.textSecondary,
             ),
-            IconButton(
-              tooltip: 'Contents',
-              icon: Icon(Icons.format_list_bulleted_rounded,
-                  color: AppColors.textSecondary),
-              onPressed: _openToc,
-            ),
-            PopupMenuButton<_ReaderAction>(
-              tooltip: 'Reading options',
-              icon: Icon(Icons.text_fields_rounded,
-                  color: AppColors.textSecondary),
-              color: AppColors.surface,
-              onSelected: (action) {
-                switch (action) {
-                  case _ReaderAction.smallerText:
-                    _changeFontSize(-1);
-                  case _ReaderAction.largerText:
-                    _changeFontSize(1);
-                  case _ReaderAction.tighterSpacing:
-                    _changeLineHeight(-0.1);
-                  case _ReaderAction.looserSpacing:
-                    _changeLineHeight(0.1);
-                  case _ReaderAction.appTheme:
-                    _setTheme(ReaderTheme.app);
-                  case _ReaderAction.darkTheme:
-                    _setTheme(ReaderTheme.dark);
-                  case _ReaderAction.sepiaTheme:
-                    _setTheme(ReaderTheme.sepia);
-                }
-              },
-              itemBuilder: (menuContext) => [
-                const PopupMenuItem(
-                  value: _ReaderAction.smallerText,
-                  child: ListTile(
-                    leading: Icon(Icons.text_decrease_rounded),
-                    title: Text('Smaller text'),
-                    contentPadding: EdgeInsets.zero,
-                  ),
-                ),
-                const PopupMenuItem(
-                  value: _ReaderAction.largerText,
-                  child: ListTile(
-                    leading: Icon(Icons.text_increase_rounded),
-                    title: Text('Larger text'),
-                    contentPadding: EdgeInsets.zero,
-                  ),
-                ),
-                const PopupMenuItem(
-                  value: _ReaderAction.tighterSpacing,
-                  child: ListTile(
-                    leading: Icon(Icons.vertical_align_center_rounded),
-                    title: Text('Tighter spacing'),
-                    contentPadding: EdgeInsets.zero,
-                  ),
-                ),
-                const PopupMenuItem(
-                  value: _ReaderAction.looserSpacing,
-                  child: ListTile(
-                    leading: Icon(Icons.expand_circle_down_rounded),
-                    title: Text('Looser spacing'),
-                    contentPadding: EdgeInsets.zero,
-                  ),
-                ),
-                const PopupMenuDivider(),
-                PopupMenuItem(
-                  value: _ReaderAction.appTheme,
-                  child: _themeItem('App theme', ReaderTheme.app),
-                ),
-                PopupMenuItem(
-                  value: _ReaderAction.darkTheme,
-                  child: _themeItem('Dark', ReaderTheme.dark),
-                ),
-                PopupMenuItem(
-                  value: _ReaderAction.sepiaTheme,
-                  child: _themeItem('Sepia', ReaderTheme.sepia),
-                ),
-              ],
-            ),
-            const SizedBox(width: 4.0),
-          ],
-          Container(
-            margin: const EdgeInsets.only(right: 14.0),
-            padding:
-                const EdgeInsets.symmetric(horizontal: 10.0, vertical: 4.0),
-            decoration: BoxDecoration(
-              color: isLocked
-                  ? AppColors.accent.withOpacity(0.15)
-                  : AppColors.correctLight,
-              borderRadius: BorderRadius.circular(8.0),
-            ),
-            alignment: Alignment.center,
-            child: Text(
-              isLocked ? 'PREMIUM' : 'READER',
-              style: TextStyle(
-                color: isLocked ? AppColors.accent : AppColors.correct,
-                fontSize: 10.5,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
+            onPressed: _toggleSearch,
           ),
+          IconButton(
+            tooltip: 'Contents',
+            icon: Icon(Icons.format_list_bulleted_rounded,
+                color: AppColors.textSecondary),
+            onPressed: _openToc,
+          ),
+          PopupMenuButton<_ReaderAction>(
+            tooltip: 'Reading options',
+            icon:
+                Icon(Icons.text_fields_rounded, color: AppColors.textSecondary),
+            color: AppColors.surface,
+            onSelected: (action) {
+              switch (action) {
+                case _ReaderAction.smallerText:
+                  _changeFontSize(-1);
+                case _ReaderAction.largerText:
+                  _changeFontSize(1);
+                case _ReaderAction.tighterSpacing:
+                  _changeLineHeight(-0.1);
+                case _ReaderAction.looserSpacing:
+                  _changeLineHeight(0.1);
+                case _ReaderAction.appTheme:
+                  _setTheme(ReaderTheme.app);
+                case _ReaderAction.darkTheme:
+                  _setTheme(ReaderTheme.dark);
+                case _ReaderAction.sepiaTheme:
+                  _setTheme(ReaderTheme.sepia);
+              }
+            },
+            itemBuilder: (menuContext) => [
+              const PopupMenuItem(
+                value: _ReaderAction.smallerText,
+                child: ListTile(
+                  leading: Icon(Icons.text_decrease_rounded),
+                  title: Text('Smaller text'),
+                  contentPadding: EdgeInsets.zero,
+                ),
+              ),
+              const PopupMenuItem(
+                value: _ReaderAction.largerText,
+                child: ListTile(
+                  leading: Icon(Icons.text_increase_rounded),
+                  title: Text('Larger text'),
+                  contentPadding: EdgeInsets.zero,
+                ),
+              ),
+              const PopupMenuItem(
+                value: _ReaderAction.tighterSpacing,
+                child: ListTile(
+                  leading: Icon(Icons.vertical_align_center_rounded),
+                  title: Text('Tighter spacing'),
+                  contentPadding: EdgeInsets.zero,
+                ),
+              ),
+              const PopupMenuItem(
+                value: _ReaderAction.looserSpacing,
+                child: ListTile(
+                  leading: Icon(Icons.expand_circle_down_rounded),
+                  title: Text('Looser spacing'),
+                  contentPadding: EdgeInsets.zero,
+                ),
+              ),
+              const PopupMenuDivider(),
+              PopupMenuItem(
+                value: _ReaderAction.appTheme,
+                child: _themeItem('App theme', ReaderTheme.app),
+              ),
+              PopupMenuItem(
+                value: _ReaderAction.darkTheme,
+                child: _themeItem('Dark', ReaderTheme.dark),
+              ),
+              PopupMenuItem(
+                value: _ReaderAction.sepiaTheme,
+                child: _themeItem('Sepia', ReaderTheme.sepia),
+              ),
+            ],
+          ),
+          const SizedBox(width: 4.0),
         ],
       ),
-      body: isLocked
-          ? MaterialLockedGate(material: material)
-          : Stack(
+      bottomNavigationBar: const AdBanner(),
+      body: Stack(
               children: [
                 Column(
                   children: [
