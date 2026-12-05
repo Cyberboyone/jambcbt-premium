@@ -14,10 +14,8 @@ class StudyMaterialsService {
   /// `pubspec.yaml`, and add an entry here.
   List<StudyMaterial> getAllMaterials() {
     return [
-      // Ã¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢Â
       // JAMB COURSE-STYLE STUDY NOTES (37 volumes, 14 subjects)
-      // Ã¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢Â
-      // Ã¢â€â‚¬Ã¢â€â‚¬ Agricultural Science Ã¢â€â‚¬Ã¢â€â‚¬
+      // --- Agricultural Science ---
       const StudyMaterial(
         id: 'agricultural_science_vol_1',
         title: 'Agricultural Science: Volume 1',
@@ -41,7 +39,7 @@ class StudyMaterialsService {
         tag: 'Agriculture',
       ),
 
-      // Ã¢â€â‚¬Ã¢â€â‚¬ Biology Ã¢â€â‚¬Ã¢â€â‚¬
+      // --- Biology ---
       const StudyMaterial(
         id: 'biology_vol_1',
         title: 'Biology: Volume 1',
@@ -76,7 +74,7 @@ class StudyMaterialsService {
         tag: 'Biology',
       ),
 
-      // Ã¢â€â‚¬Ã¢â€â‚¬ Chemistry Ã¢â€â‚¬Ã¢â€â‚¬
+      // --- Chemistry ---
       const StudyMaterial(
         id: 'chemistry_vol_1',
         title: 'Chemistry: Volume 1',
@@ -122,7 +120,7 @@ class StudyMaterialsService {
         tag: 'Chemistry',
       ),
 
-      // Ã¢â€â‚¬Ã¢â€â‚¬ Commerce Ã¢â€â‚¬Ã¢â€â‚¬
+      // --- Commerce ---
       const StudyMaterial(
         id: 'commerce_vol_1',
         title: 'Commerce: Volume 1',
@@ -146,7 +144,6 @@ class StudyMaterialsService {
         tag: 'Commerce',
       ),
 
-      // Ã¢â€â‚¬Ã¢â€â‚¬ Computer Studies Ã¢â€â‚¬Ã¢â€â‚¬
       const StudyMaterial(
         id: 'computer_studies_vol_1',
         title: 'Computer Studies: Volume 1',
@@ -170,7 +167,7 @@ class StudyMaterialsService {
         tag: 'Computer Studies',
       ),
 
-      // Ã¢â€â‚¬Ã¢â€â‚¬ Economics Ã¢â€â‚¬Ã¢â€â‚¬
+      // --- Economics ---
       const StudyMaterial(
         id: 'economics_vol_1',
         title: 'Economics: Volume 1',
@@ -194,7 +191,6 @@ class StudyMaterialsService {
         tag: 'Economics',
       ),
 
-      // Ã¢â€â‚¬Ã¢â€â‚¬ Financial Accounting Ã¢â€â‚¬Ã¢â€â‚¬
       const StudyMaterial(
         id: 'financial_accounting_vol_1',
         title: 'Financial Accounting: Volume 1',
@@ -218,7 +214,7 @@ class StudyMaterialsService {
         tag: 'Accounting',
       ),
 
-      // Ã¢â€â‚¬Ã¢â€â‚¬ Geography Ã¢â€â‚¬Ã¢â€â‚¬
+      // --- Geography ---
       const StudyMaterial(
         id: 'geography_vol_1',
         title: 'Geography: Volume 1',
@@ -242,7 +238,7 @@ class StudyMaterialsService {
         tag: 'Geography',
       ),
 
-      // Ã¢â€â‚¬Ã¢â€â‚¬ Government Ã¢â€â‚¬Ã¢â€â‚¬
+      // --- Government ---
       const StudyMaterial(
         id: 'government_vol_1',
         title: 'Government: Volume 1',
@@ -266,7 +262,6 @@ class StudyMaterialsService {
         tag: 'Government',
       ),
 
-      // Ã¢â€â‚¬Ã¢â€â‚¬ Literature in English Ã¢â€â‚¬Ã¢â€â‚¬
       const StudyMaterial(
         id: 'literature_in_english_vol_1',
         title: 'Literature in English: Volume 1',
@@ -301,7 +296,6 @@ class StudyMaterialsService {
         tag: 'Literature',
       ),
 
-      // Ã¢â€â‚¬Ã¢â€â‚¬ Mathematics Ã¢â€â‚¬Ã¢â€â‚¬
       const StudyMaterial(
         id: 'mathematics_vol_1',
         title: 'Mathematics: Volume 1',
@@ -347,7 +341,6 @@ class StudyMaterialsService {
         tag: 'Mathematics',
       ),
 
-      // Ã¢â€â‚¬Ã¢â€â‚¬ Physical and Health Education Ã¢â€â‚¬Ã¢â€â‚¬
       const StudyMaterial(
         id: 'physical_and_health_education_vol_1',
         title: 'Physical and Health Education: Volume 1',
@@ -371,7 +364,7 @@ class StudyMaterialsService {
         tag: 'PHE',
       ),
 
-      // Ã¢â€â‚¬Ã¢â€â‚¬ Physics Ã¢â€â‚¬Ã¢â€â‚¬
+      // --- Physics ---
       const StudyMaterial(
         id: 'physics_vol_1',
         title: 'Physics: Volume 1',
@@ -417,7 +410,6 @@ class StudyMaterialsService {
         tag: 'Physics',
       ),
 
-      // Ã¢â€â‚¬Ã¢â€â‚¬ Use of English Ã¢â€â‚¬Ã¢â€â‚¬
       const StudyMaterial(
         id: 'use_of_english_vol_1',
         title: 'Use of English: Volume 1',
@@ -452,10 +444,7 @@ class StudyMaterialsService {
         fileSize: '1.2 MB',
         tag: 'English',
       ),
-      // Ã¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢Â
       // JAMB PAST-QUESTION PAPERS (13 papers, 10 subjects)
-      // Ã¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢Â
-      // Ã¢â€â‚¬Ã¢â€â‚¬ Biology Ã¢â€â‚¬Ã¢â€â‚¬
       const StudyMaterial(
         id: 'pq_biology_1983',
         title: 'Biology Past Questions 1983Ã¢â‚¬â€œ2004',
@@ -478,7 +467,6 @@ class StudyMaterialsService {
         fileSize: '1.1 MB',
         tag: 'Biology',
       ),
-      // Ã¢â€â‚¬Ã¢â€â‚¬ Chemistry Ã¢â€â‚¬Ã¢â€â‚¬
       const StudyMaterial(
         id: 'pq_chemistry_1983',
         title: 'Chemistry Past Questions 1983Ã¢â‚¬â€œ2004',
@@ -490,7 +478,6 @@ class StudyMaterialsService {
         fileSize: '1.7 MB',
         tag: 'Chemistry',
       ),
-      // Ã¢â€â‚¬Ã¢â€â‚¬ Commerce Ã¢â€â‚¬Ã¢â€â‚¬
       const StudyMaterial(
         id: 'pq_commerce_1994',
         title: 'Commerce Past Questions 1994Ã¢â‚¬â€œ2004',
@@ -502,7 +489,6 @@ class StudyMaterialsService {
         fileSize: '0.9 MB',
         tag: 'Commerce',
       ),
-      // Ã¢â€â‚¬Ã¢â€â‚¬ Economics Ã¢â€â‚¬Ã¢â€â‚¬
       const StudyMaterial(
         id: 'pq_economics_2010',
         title: 'Economics Past Questions 2010Ã¢â‚¬â€œ2018',
@@ -514,7 +500,6 @@ class StudyMaterialsService {
         fileSize: '1.1 MB',
         tag: 'Economics',
       ),
-      // Ã¢â€â‚¬Ã¢â€â‚¬ Financial Accounting Ã¢â€â‚¬Ã¢â€â‚¬
       const StudyMaterial(
         id: 'pq_finacc_1994',
         title: 'Financial Accounting Past Questions 1994Ã¢â‚¬â€œ2004',
@@ -526,7 +511,6 @@ class StudyMaterialsService {
         fileSize: '1.0 MB',
         tag: 'Accounting',
       ),
-      // Ã¢â€â‚¬Ã¢â€â‚¬ Government Ã¢â€â‚¬Ã¢â€â‚¬
       const StudyMaterial(
         id: 'pq_gov_1983',
         title: 'Government Past Questions 1983Ã¢â‚¬â€œ2004',
@@ -549,7 +533,6 @@ class StudyMaterialsService {
         fileSize: '2.3 MB',
         tag: 'Government',
       ),
-      // Ã¢â€â‚¬Ã¢â€â‚¬ Literature in English Ã¢â€â‚¬Ã¢â€â‚¬
       const StudyMaterial(
         id: 'pq_literature_2010',
         title: 'Literature in English Past Questions 2010Ã¢â‚¬â€œ2018',
@@ -561,7 +544,6 @@ class StudyMaterialsService {
         fileSize: '0.9 MB',
         tag: 'Literature',
       ),
-      // Ã¢â€â‚¬Ã¢â€â‚¬ Mathematics Ã¢â€â‚¬Ã¢â€â‚¬
       const StudyMaterial(
         id: 'pq_maths_1983',
         title: 'Mathematics Past Questions 1983Ã¢â‚¬â€œ2004',
@@ -573,7 +555,6 @@ class StudyMaterialsService {
         fileSize: '1.7 MB',
         tag: 'Mathematics',
       ),
-      // Ã¢â€â‚¬Ã¢â€â‚¬ Physics Ã¢â€â‚¬Ã¢â€â‚¬
       const StudyMaterial(
         id: 'pq_physics_1983',
         title: 'Physics Past Questions 1983Ã¢â‚¬â€œ2004',
@@ -585,7 +566,6 @@ class StudyMaterialsService {
         fileSize: '2.0 MB',
         tag: 'Physics',
       ),
-      // Ã¢â€â‚¬Ã¢â€â‚¬ Use of English Ã¢â€â‚¬Ã¢â€â‚¬
       const StudyMaterial(
         id: 'pq_english_1983',
         title: 'Use of English Past Questions 1983Ã¢â‚¬â€œ2004',
@@ -608,9 +588,7 @@ class StudyMaterialsService {
         fileSize: '3.6 MB',
         tag: 'English',
       ),
-      // Ã¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢Â
       // POST-UTME SCREENING PAST QUESTIONS (Top Nigerian Universities)
-      // Ã¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢ÂÃ¢â€¢Â
       const StudyMaterial(
         id: 'putme_unilag_gen',
         title: 'UNILAG Post-UTME General Paper',

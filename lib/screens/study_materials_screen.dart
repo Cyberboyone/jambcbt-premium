@@ -101,7 +101,7 @@ class _StudyMaterialsScreenState extends State<StudyMaterialsScreen>
               TabBar(
                 controller: _tabController,
                 // Tapping a tab while a search is active must show that
-                // tab's list — otherwise the highlight moves but the body
+                // tab's list - otherwise the highlight moves but the body
                 // keeps rendering search results.
                 onTap: (_) {
                   if (_searchController.text.isNotEmpty) {
@@ -373,7 +373,7 @@ class _StudyMaterialsScreenState extends State<StudyMaterialsScreen>
                         fontWeight: FontWeight.w600),
                   ),
                   TextSpan(
-                    text: '  •  ',
+                    text: '  |  ',
                     style:
                         TextStyle(fontSize: 10.5, color: AppColors.textMuted),
                   ),
@@ -386,7 +386,7 @@ class _StudyMaterialsScreenState extends State<StudyMaterialsScreen>
                   ),
                   if (resumePage != null && resumePage > 1)
                     TextSpan(
-                      text: '  •  Continue p. $resumePage',
+                      text: '  |  Continue p. $resumePage',
                       style: const TextStyle(
                           fontSize: 10.5,
                           color: AppColors.correct,

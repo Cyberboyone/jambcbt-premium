@@ -100,7 +100,9 @@ class SecureMaterialVault {
       for (var round = 1; round < _iterations; round++) {
         final next = hmac.convert(t).bytes;
         for (var i = 0; i < t.length; i++) {
-          t[i] ^= next[i];
+          // Must match tools/secure_materials.dart PBKDF2 exactly. Using
+          // XOR here made every bundled material fail its integrity check.
+          t[i] = next[i];
         }
       }
       out.add(t);
